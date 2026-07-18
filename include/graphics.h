@@ -3414,5 +3414,7 @@ extern const u32 gItemIcon_NCandy[];
 extern const u16 gItemIconPalette_NCandy[];
 extern const u32 gItemIcon_StatusPowder[];
 extern const u16 gItemIconPalette_StatusPowder[];
+extern const u32 gItemIcon_EvolutionBooster[];
+extern const u16 gItemIconPalette_EvolutionBooster[];
 
 #endif //GUARD_GRAPHICS_H

@@ -14671,6 +14671,20 @@ const struct Item gItemsInfo[] =
         .iconPic = gItemIcon_StatusPowder,
         .iconPalette = gItemIconPalette_StatusPowder,
     },
+
+    [ITEM_EVOLUTION_BOOSTER] =
+    {
+        .name = ITEM_NAME("Evo. Booster"),
+        .price = 0,
+        .description = sEvolutionStoneDesc,
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_STONE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .iconPic = gItemIcon_EvolutionBooster,
+        .iconPalette = gItemIconPalette_EvolutionBooster,
+    },
 };
 
 #undef ITEM_NAME

@@ -1000,11 +1000,12 @@
 #define ITEM_G_REPEL 831
 #define ITEM_N_CANDY 832
 #define ITEM_STATUS_POWDER 833
+#define ITEM_EVOLUTION_BOOSTER 834
 
 // HOPO BERRY
 // LEGEND PLATE
 
-#define ITEMS_COUNT 834
+#define ITEMS_COUNT 835
 #define ITEM_FIELD_ARROW ITEMS_COUNT
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations

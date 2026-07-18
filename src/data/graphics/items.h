@@ -2116,3 +2116,6 @@ const u16 gItemIconPalette_NCandy[] = INCBIN_U16("graphics/items/icon_palettes/n
 
 const u32 gItemIcon_StatusPowder[] = INCBIN_U32("graphics/items/icons/status_powder.4bpp.smol"); 
 const u16 gItemIconPalette_StatusPowder[] = INCBIN_U16("graphics/items/icon_palettes/status_powder.gbapal"); 
+
+const u32 gItemIcon_EvolutionBooster[] = INCBIN_U32("graphics/items/icons/evolution_booster.4bpp.smol"); 
+const u16 gItemIconPalette_EvolutionBooster[] = INCBIN_U16("graphics/items/icon_palettes/evolution_booster.gbapal"); 
