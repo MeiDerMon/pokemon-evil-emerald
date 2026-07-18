@@ -4729,15 +4729,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Slash
 
 === TRAINER_PHOEBE ===
-Name: PHOEBE
+Name: MAX
 Class: Elite Four
-Pic: Elite Four Phoebe
-Gender: Female
+Pic: Cooltrainer M
+Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
-Mugshot: Green
+Mugshot: Pink
 
 Dusclops
 Level: 48
