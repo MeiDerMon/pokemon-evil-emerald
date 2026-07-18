@@ -1,7 +1,6 @@
 #include "global.h"
 #include "malloc.h"
 #include "bg.h"
-#include "swsh_summary_screen.h"
 #include "data.h"
 #include "decompress.h"
 #include "dma3.h"
@@ -3747,17 +3746,11 @@ static void Task_ChangeScreen(u8 taskId)
         FreePokeStorageData();
         if (mode == SUMMARY_MODE_NORMAL && boxMons == &sSavedMovingMon.box)
         {
-            if (SWSH_SUMMARY_SCREEN)
-                ShowPokemonSummaryScreenHandleDeoxys_SwSh(mode, boxMons, monIndex, maxMonIndex, CB2_ReturnToPokeStorage);
-            else
-                ShowPokemonSummaryScreenHandleDeoxys(mode, boxMons, monIndex, maxMonIndex, CB2_ReturnToPokeStorage);
+            ShowPokemonSummaryScreenHandleDeoxys(mode, boxMons, monIndex, maxMonIndex, CB2_ReturnToPokeStorage);
         }
         else
         {            
-            if (SWSH_SUMMARY_SCREEN)
-                ShowPokemonSummaryScreen_SwSh(mode, boxMons, monIndex, maxMonIndex, CB2_ReturnToPokeStorage);
-            else
-                ShowPokemonSummaryScreen(mode, boxMons, monIndex, maxMonIndex, CB2_ReturnToPokeStorage);
+            ShowPokemonSummaryScreen(mode, boxMons, monIndex, maxMonIndex, CB2_ReturnToPokeStorage);
         }
         break;
     case SCREEN_CHANGE_NAME_BOX:
