@@ -12,7 +12,8 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Nuzlocke | Optional mode, chosen at New Game, enforced by the game (faints and encounters) | Decided |
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
-| Moves | Upstream power and accuracy (expansion 1.16.2). The earlier "100 accuracy, less power" pass is dropped | Decided, in code |
+| Moves | Upstream power and accuracy (expansion 1.18.0). The earlier "100 accuracy, less power" pass is dropped | Decided, in code |
+| Generation | `GEN_LATEST` stays `GEN_9`: no Pokémon Champions move data or mechanics (`GEN_CHAMPIONS`, offered since 1.17) | Decided, in code |
 | Protection moves | 1 PP: Protect, Detect, Endure, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark. Wide Guard, Quick Guard, Mat Block and Crafty Shield keep their PP. Protect is in every level-up learnset at Lv12, or earlier where upstream has it | Decided, in code |
 | EVs | Player gains none (`EV_CAP_NO_GAIN`), trainers have none | In code |
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it | In code |
@@ -40,7 +41,8 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
 5. Each boss teaches or tests one doubles idea (spread pressure, speed control, redirection, weather, Trick Room ...).
 
 ## To do (decided, not in the code yet)
-1. **Re-check trainer damage calcs** after the move data revert to upstream power and accuracy.
+1. **Trainer calcs with current move data**: new and reworked teams are built with the current move data (upstream power and accuracy).
+   Existing teams are not recalculated.
 2. **Wild doubles**: `WE_FLAG_FORCE_DOUBLE_WILD` (`include/config/wild_encounter.h`) set to `FLAG_ALWAYS_SET`. Poké Balls stay blocked while two wild
    Pokémon are alive (`GetBallThrowableState`, `src/item_use.c`), which is intended. Decide open question 1 first.
 3. **Nuzlocke mode at New Game**, with the wild pair as the encounter of the map.
@@ -67,5 +69,5 @@ Remove an entry when it is fixed.
    Four order are changed.
 5. No script gives the player a Tera Orb, N. Candy, Status Powder or Evo. Booster.
 6. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
-7. **Expansion is two minor versions behind.** A trial merge of 1.18.0 conflicted in only four files (`include/config/battle.h`,
-   `include/config/item.h`, `src/data/moves_info.h`, `src/party_menu.c`). 1.18 adds target coordination for the doubles AI.
+7. **Rare Candy and Exp. Candies show the N Candy menu** ("Single Level / Level Cap"): `ItemUseCB_RareCandy` (`src/party_menu.c`)
+   asks whenever `candyChoice` is -1, without checking for `EXP_N`. Found by reading the code, not in game.
