@@ -12,7 +12,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Nuzlocke | Optional mode, chosen at New Game, enforced by the game (faints and encounters) | Decided |
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
-| Moves | Upstream power and accuracy. The earlier "100 accuracy, less power" pass is dropped | Decided, not built |
+| Moves | Upstream power and accuracy (expansion 1.16.2). The earlier "100 accuracy, less power" pass is dropped | Decided, in code |
 | Protection moves | 1 PP for all of them, Protect is in every level-up learnset at Lv12 | Decided, only Protect built |
 | EVs | Player gains none (`EV_CAP_NO_GAIN`), trainers have none | In code |
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it | In code |
@@ -40,8 +40,7 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
 5. Each boss teaches or tests one doubles idea (spread pressure, speed control, redirection, weather, Trick Room ...).
 
 ## To do (decided, not in the code yet)
-1. **Revert move power and accuracy** in `src/data/moves_info.h` to the values of the merged upstream version, keeping `B_UPDATED_MOVE_DATA`
-   expressions. Keep only the PP changes. This also removes most of the merge conflicts in that file. Re-check trainer calcs afterwards.
+1. **Re-check trainer damage calcs** after the move data revert to upstream power and accuracy.
 2. **1 PP for every protection move**: Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark.
    Max Guard is irrelevant without Dynamax. For Wide Guard and similar moves see open question 2.
 3. **Wild doubles**: `WE_FLAG_FORCE_DOUBLE_WILD` (`include/config/wild_encounter.h`) set to `FLAG_ALWAYS_SET`. Poké Balls stay blocked while two wild
