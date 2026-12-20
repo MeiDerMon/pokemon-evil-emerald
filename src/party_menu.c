@@ -6023,7 +6023,7 @@ static const u8 *const sStatusShortNames[] = {sText_Status_None, sText_Status_PS
 
 void ItemUseCB_StatusPowder(u8 taskId, TaskFunc task)
 {
-    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
 
     if (gPartyMenu.candyChoice == -1)
     {
