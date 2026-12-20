@@ -74,9 +74,8 @@ Remove an entry when it is fixed.
 2. **777 of 856 trainers are still single battles** (`dex.py check-trainers --summary`).
 3. **`TRAINER_HOWDYGAUDI`** has no levels (so Lv100) and gives Swampert an ability it does not have, which triggers an engine
    assert. `LittlerootTown_EventScript_HowdyGaudi` starts `TRAINER_CYNTHIA_1` instead, and no map object uses that script.
-4. **Test setup partly active**: the truck now drops a new game in Littleroot, but `InsideOfTruck/scripts.inc` still sets the respawn point
-   to `HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE`, so a whiteout before the first heal sends the player to the League. The League
-   warps and Elite Four order were changed for testing too (not re-checked).
+4. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
+   upstream (Littleroot, respawn in the player's house).
 5. No script gives the player a Tera Orb, N. Candy, Status Powder or Evo. Booster.
 6. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
 7. **Rare Candy and Exp. Candies show the N Candy menu** ("Single Level / Level Cap"): `ItemUseCB_RareCandy` (`src/party_menu.c`)
