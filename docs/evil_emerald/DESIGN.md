@@ -13,7 +13,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
 | Moves | Upstream power and accuracy (expansion 1.16.2). The earlier "100 accuracy, less power" pass is dropped | Decided, in code |
-| Protection moves | 1 PP for all of them, Protect is in every level-up learnset at Lv12 | Decided, only Protect built |
+| Protection moves | 1 PP: Protect, Detect, Endure, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark. Wide Guard, Quick Guard, Mat Block and Crafty Shield keep their PP. Protect is in every level-up learnset at Lv12, or earlier where upstream has it | Decided, in code |
 | EVs | Player gains none (`EV_CAP_NO_GAIN`), trainers have none | In code |
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it | In code |
 | Tera Orb | Always charged (`FLAG_ALWAYS_SET`) | In code |
@@ -41,23 +41,19 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
 
 ## To do (decided, not in the code yet)
 1. **Re-check trainer damage calcs** after the move data revert to upstream power and accuracy.
-2. **1 PP for every protection move**: Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark.
-   Max Guard is irrelevant without Dynamax. For Wide Guard and similar moves see open question 2.
-3. **Wild doubles**: `WE_FLAG_FORCE_DOUBLE_WILD` (`include/config/wild_encounter.h`) set to `FLAG_ALWAYS_SET`. Poké Balls stay blocked while two wild
+2. **Wild doubles**: `WE_FLAG_FORCE_DOUBLE_WILD` (`include/config/wild_encounter.h`) set to `FLAG_ALWAYS_SET`. Poké Balls stay blocked while two wild
    Pokémon are alive (`GetBallThrowableState`, `src/item_use.c`), which is intended. Decide open question 1 first.
-4. **Nuzlocke mode at New Game**, with the wild pair as the encounter of the map.
+3. **Nuzlocke mode at New Game**, with the wild pair as the encounter of the map.
 
 ## Open questions
 1. **First battles with one Pokémon.** 1 vs 2, a second starter, or a partner? `setwildbattle` with two species is documented as
    buggy when the player has only one Pokémon.
-2. **Side-wide guards and Endure.** Do Wide Guard, Quick Guard, Mat Block, Crafty Shield and Endure count as protection moves? Proposed: keep
-   Wide Guard and Quick Guard at normal PP, as they are the main answer to spread moves and priority and do not stop single-target attacks.
-3. **Nuzlocke details**: dupes clause (what if one or both of the wild pair are dupes?), shiny clause, gifts and statics, what happens to the dead,
+2. **Nuzlocke details**: dupes clause (what if one or both of the wild pair are dupes?), shiny clause, gifts and statics, what happens to the dead,
    Revives, whiteout = game over or back to the last save?
-4. **Bag and battle style in trainer battles.** `B_VAR_NO_BAG_USE` is 0 and the default style is Shift. Run & Bun forbids items and
+3. **Bag and battle style in trainer battles.** `B_VAR_NO_BAG_USE` is 0 and the default style is Shift. Run & Bun forbids items and
    forces Set. Same here, at least in Nuzlocke mode?
-5. **Badge 2** has no cap of its own (24 covers badges 2 and 3). Deliberate?
-6. **Regional dex**: which species are obtainable, and are legendaries allowed for the player or for bosses?
+4. **Badge 2** has no cap of its own (24 covers badges 2 and 3). Deliberate?
+5. **Regional dex**: which species are obtainable, and are legendaries allowed for the player or for bosses?
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
