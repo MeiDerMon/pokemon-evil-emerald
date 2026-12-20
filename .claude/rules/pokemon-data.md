@@ -6,7 +6,7 @@ paths:
   - "src/data/wild_encounters.json"
 ---
 # Pokémon, moves, items, encounters
-- Learnsets: only `level_up_learnsets/gen_9.h` is compiled (`P_LVL_UP_LEARNSETS`). Do not edit the other generations. Entries must
+- Learnsets: only `level_up_learnsets/gen_9.h` is compiled (`P_LVL_UP_LEARNSETS`). The other generations stay at the upstream state. Entries must
   ascend by level (`dex.py check-learnsets`).
 - Moves use upstream power and accuracy. Every deliberate change is listed in DESIGN.md. Protection moves have 1 PP. Before changing a move,
   check who learns it with `dex.py move X --learners`.

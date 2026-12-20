@@ -10,6 +10,8 @@ A very hard Nuzlocke ROM hack of Pokémon Emerald in which **every battle is a d
 3. `docs/evil_emerald/ENGINE_NOTES.md`: what the battle AI can and cannot do in doubles. Read it before trainer or AI work.
 4. Decided is not the same as built: DESIGN.md lists decisions that the code does not have yet under "To do". `dex.py` shows the code.
 5. Upstream docs in `docs/tutorials/` (check there before inventing a mechanism) and `docs/STYLEGUIDE.md`.
+6. Before changing files covered by `.claude/rules/`, read the matching rule. Path-scoped rules do not load automatically in
+   cloud threads or when files are edited by script.
 
 Look facts up with the project's own dex, which reads the sources through the preprocessor:
 
