@@ -19,9 +19,9 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it | In code |
 | Tera Orb | Always charged (`FLAG_ALWAYS_SET`) | In code |
 | TMs, relearners | TMs reusable, egg/TM/tutor relearners on, HMs forgettable | In code |
-| QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster | In code |
+| QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster (no species uses it since Aron went back to upstream) | In code |
 | Obedience, affection | Off | In code |
-| Pokémon data | Species data (stats, types, abilities) matches upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values | Decided |
+| Pokémon data | Species data (stats, types, abilities) matches upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values. Intended exceptions: Kakuna is named "Beedle"; Ralts and Kirlia are female only ("Ralts♀", "Kirlia♀") so the player cannot get Gallade | Decided, in code |
 | Bag in trainer battles | Disabled, except Poké Balls. In code the whole Bag is locked (`B_VAR_NO_BAG_USE`), see To do | Decided |
 | Critical Capture | Off (`B_CRITICAL_CAPTURE`) | Decided, in code |
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
@@ -56,7 +56,6 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
 5. **Poké Balls in trainer battles**: the Bag is locked completely, but Poké Balls should stay usable (`IsAllowedToUseBag`, `src/battle_util.c`).
 6. **`B_VAR_NO_BAG_USE` is set to the value 1 instead of a var ID.** It works only because `VarGet` returns ids below `VARS_START`
    unchanged; `VarSet` in `src/overworld.c` and the debug menu toggle do nothing. Rename a `VAR_UNUSED_*` and set it to `NO_BAG_AGAINST_TRAINER`.
-7. **Species data back to upstream**: revert the remaining deviations of species data from upstream (list in PR #5).
 
 ## Open questions
 2. **Nuzlocke details**: dupes clause (what if one or both of the wild pair are dupes?), shiny clause, gifts and statics, what happens to the dead,
