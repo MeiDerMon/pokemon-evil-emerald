@@ -1623,7 +1623,8 @@ static void OpenContextMenu(u8 taskId)
     case ITEMMENULOCATION_BATTLE:
     case ITEMMENULOCATION_WALLY:
     case ITEMMENULOCATION_RAIDEND:
-        if (GetItemBattleUsage(gSpecialVar_ItemId))
+        if (GetItemBattleUsage(gSpecialVar_ItemId)
+         && (!B_BAG_BALLS_ONLY || gBagPosition.location != ITEMMENULOCATION_BATTLE || GetItemPocket(gSpecialVar_ItemId) == POCKET_POKE_BALLS))
         {
             gBagMenu->contextMenuItemsPtr = sContextMenuItems_BattleUse;
             gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BattleUse);

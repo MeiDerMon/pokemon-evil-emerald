@@ -22,7 +22,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster | In code |
 | Obedience, affection | Off | In code |
 | Pokémon data | Species data (stats, types, abilities) matches upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values | Decided |
-| Bag in trainer battles | Disabled, except Poké Balls. In code the whole Bag is locked (`B_VAR_NO_BAG_USE`), see To do | Decided |
+| Bag in battle | Only Poké Balls, in every battle: the Bag is locked in trainer battles (`B_VAR_NO_BAG_USE`), and in wild battles only Poké Balls offer "Use" (`B_BAG_BALLS_ONLY`, `OpenContextMenu` in `src/item_menu.c`) | Decided, in code |
 | Critical Capture | Off (`B_CRITICAL_CAPTURE`) | Decided, in code |
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
 | Bag size | Items pocket holds 60 slots (`BAG_ITEMS_COUNT`). Changes the SaveBlock: older saves do not load | Decided, in code |
@@ -53,9 +53,6 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
    Pokémon are alive (`GetBallThrowableState`, `src/item_use.c`), which is intended. Needs the starter duo (item 4) first.
 3. **Nuzlocke mode at New Game**, with the wild pair as the encounter of the map.
 4. **Starter duo**: the player picks two starters instead of one, so the first double battles are 2 vs 2.
-5. **Poké Balls in trainer battles**: the Bag is locked completely, but Poké Balls should stay usable (`IsAllowedToUseBag`, `src/battle_util.c`).
-6. **`B_VAR_NO_BAG_USE` is set to the value 1 instead of a var ID.** It works only because `VarGet` returns ids below `VARS_START`
-   unchanged; `VarSet` in `src/overworld.c` and the debug menu toggle do nothing. Rename a `VAR_UNUSED_*` and set it to `NO_BAG_AGAINST_TRAINER`.
 7. **Species data back to upstream**: revert the remaining deviations of species data from upstream (list in PR #5).
 
 ## Open questions

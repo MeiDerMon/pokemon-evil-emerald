@@ -308,7 +308,9 @@
 #define NO_BAG_IN_BATTLE         2
 #define NO_BAG_INVALID_VALUE     3
 
-#define B_VAR_NO_BAG_USE         1     // If set to 1, the ability to use the Bag is disabled in Trainer battles. If set to 2, it is also disabled in wild battles.
+// Evil Emerald: a value instead of a var ID works as a constant, because VarGet returns ids below VARS_START unchanged, so a whiteout cannot reset it.
+#define B_VAR_NO_BAG_USE         NO_BAG_AGAINST_TRAINER     // If set to 1, the ability to use the Bag is disabled in Trainer battles. If set to 2, it is also disabled in wild battles.
+#define B_BAG_BALLS_ONLY         TRUE  // Evil Emerald: if TRUE, only Poké Balls can be used from the Bag in battles that allow the Bag.
 
 // Sky Battles
 #define B_FLAG_SKY_BATTLE                 0     // If this flag has a value, the player will be able to engage in scripted Sky Battles.
