@@ -58,19 +58,14 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
 
-1. **Protect is out of order in about 1,450 level-up learnsets.** It was appended at the end of each table after higher levels.
-   `GiveBoxMonInitialMoveset` and the level-up relearner (`GetRelearnerLevelUpMoves`) stop at the first move above the current
-   level, so a Pokémon caught at Lv20 does not get it, cannot relearn it, and trainers with default moves never have it. A Pokémon
-   that already has a Lv12 move is not offered it at Lv12 either. Fix: sort every table by level, and drop the second entry where
-   the species already learned Protect. Check with `dex.py check-learnsets`.
-2. **Nothing sets `FLAG_NUZLOCKE`**, and there is no encounter or permadeath logic. With the flag on, `HealBoxPokemon`
+1. **Nothing sets `FLAG_NUZLOCKE`**, and there is no encounter or permadeath logic. With the flag on, `HealBoxPokemon`
    (`src/pokemon.c`) skips every boxed Pokémon, including living ones, which then keep their damage.
-3. **777 of 856 trainers are still single battles** (`dex.py check-trainers --summary`).
-4. **`TRAINER_HOWDYGAUDI`** has no levels (so Lv100) and gives Swampert an ability it does not have, which triggers an engine
+2. **777 of 856 trainers are still single battles** (`dex.py check-trainers --summary`).
+3. **`TRAINER_HOWDYGAUDI`** has no levels (so Lv100) and gives Swampert an ability it does not have, which triggers an engine
    assert. `LittlerootTown_EventScript_HowdyGaudi` starts `TRAINER_CYNTHIA_1` instead, and no map object uses that script.
-5. **Test setup still active**: `InsideOfTruck/scripts.inc` sends a new game to the Pokémon League, and the League warps and Elite
+4. **Test setup still active**: `InsideOfTruck/scripts.inc` sends a new game to the Pokémon League, and the League warps and Elite
    Four order are changed.
-6. No script gives the player a Tera Orb, N. Candy, Status Powder or Evo. Booster.
-7. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
-8. **Expansion is two minor versions behind.** A trial merge of 1.18.0 conflicted in only four files (`include/config/battle.h`,
+5. No script gives the player a Tera Orb, N. Candy, Status Powder or Evo. Booster.
+6. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
+7. **Expansion is two minor versions behind.** A trial merge of 1.18.0 conflicted in only four files (`include/config/battle.h`,
    `include/config/item.h`, `src/data/moves_info.h`, `src/party_menu.c`). 1.18 adds target coordination for the doubles AI.
