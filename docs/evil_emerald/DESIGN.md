@@ -19,9 +19,9 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it | In code |
 | Tera Orb | Always charged (`FLAG_ALWAYS_SET`) | In code |
 | TMs, relearners | TMs reusable, egg/TM/tutor relearners on, HMs forgettable | In code |
-| QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster | In code |
+| QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster (no species uses it since Aron went back to upstream) | In code |
 | Obedience, affection | Off | In code |
-| Pokémon data | Species data (stats, types, abilities) matches upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values | Decided |
+| Pokémon data | Species data (stats, types, abilities) matches upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values. Intended exceptions: Kakuna is named "Beedle"; Ralts and Kirlia are female only ("Ralts♀", "Kirlia♀") so the player cannot get Gallade | Decided, in code |
 | Bag in battle | Only Poké Balls, in every battle: the Bag is locked in trainer battles (`B_VAR_NO_BAG_USE`), and in wild battles only Poké Balls offer "Use" (`B_BAG_BALLS_ONLY`, `OpenContextMenu` in `src/item_menu.c`) | Decided, in code |
 | Critical Capture | Off (`B_CRITICAL_CAPTURE`) | Decided, in code |
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
@@ -53,7 +53,6 @@ Run & Bun is hard but respected because losses are explainable. For every boss:
    Pokémon are alive (`GetBallThrowableState`, `src/item_use.c`), which is intended. Needs the starter duo (item 4) first.
 3. **Nuzlocke mode at New Game**, with the wild pair as the encounter of the map.
 4. **Starter duo**: the player picks two starters instead of one, so the first double battles are 2 vs 2.
-7. **Species data back to upstream**: revert the remaining deviations of species data from upstream (list in PR #5).
 
 ## Open questions
 2. **Nuzlocke details**: dupes clause (what if one or both of the wild pair are dupes?), shiny clause, gifts and statics, what happens to the dead,
@@ -71,9 +70,8 @@ Remove an entry when it is fixed.
 2. **777 of 856 trainers are still single battles** (`dex.py check-trainers --summary`).
 3. **`TRAINER_HOWDYGAUDI`** has no levels (so Lv100) and gives Swampert an ability it does not have, which triggers an engine
    assert. `LittlerootTown_EventScript_HowdyGaudi` starts `TRAINER_CYNTHIA_1` instead, and no map object uses that script.
-4. **Test setup partly active**: the truck now drops a new game in Littleroot, but `InsideOfTruck/scripts.inc` still sets the respawn point
-   to `HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE`, so a whiteout before the first heal sends the player to the League. The League
-   warps and Elite Four order were changed for testing too (not re-checked).
+4. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
+   upstream (Littleroot, respawn in the player's house).
 5. No script gives the player a Tera Orb, N. Candy, Status Powder or Evo. Booster.
 6. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
 7. **Rare Candy and Exp. Candies show the N Candy menu** ("Single Level / Level Cap"): `ItemUseCB_RareCandy` (`src/party_menu.c`)
