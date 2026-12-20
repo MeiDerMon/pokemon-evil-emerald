@@ -876,6 +876,12 @@ void ItemUseOutOfBattle_Mint(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+void ItemUseOutOfBattle_TeraShard(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_TeraShard;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_ResetEVs(u8 taskId)
 {
     gItemUseCB = ItemUseCB_ResetEVs;
@@ -992,12 +998,8 @@ static void ItemUseOnFieldCB_GRepel(u8 taskId)
 
 void ItemUseOutOfBattle_PocketCenter(u8 taskId)
 {
-    if (Overworld_IsBikingAllowed()) {
-        sItemUseOnFieldCB = ItemUseOnFieldCB_PocketCenter;
-        SetUpItemUseOnFieldCallback(taskId);
-    } else {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
-    }
+    sItemUseOnFieldCB = ItemUseOnFieldCB_PocketCenter;
+    SetUpItemUseOnFieldCallback(taskId);
 }
 
 static void ItemUseOnFieldCB_PocketCenter(u8 taskId)
