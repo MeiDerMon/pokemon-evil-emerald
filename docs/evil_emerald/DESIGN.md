@@ -153,7 +153,8 @@ First the structure of the whole game, then one sprint per badge.
    Poké Balls stay blocked while two wild Pokémon are alive, `GetBallThrowableState` in `src/item_use.c`, which is intended), Nuzlocke logic
    and its activation in Oldale, static encounter logic, Running Shoes, starter duo choice, Poké Balls, May and the Pokédex in Oldale,
    optional tutorial, Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
-   as a starting status for Winona, random Elite Four teams. For every skipped event, check that every flag later events need is still
+   as a starting status for Winona, random Elite Four teams, and AI Tera timing in doubles (today the first Pokémon with a Tera Type uses it
+   as soon as it attacks, see ENGINE_NOTES.md), so that 2 gimmick uses are not spent on the leads. For every skipped event, check that every flag later events need is still
    set (for example Wally). Trees in Littleroot Outcove without collision: the owner does this in Porymap.
 
 **Phase 2: one sprint per badge**, in this order inside each sprint (step 0: the owner adapts the overworld maps in Porymap first). Redesigns of weak Pokémon come up here, from the encounter lists and
