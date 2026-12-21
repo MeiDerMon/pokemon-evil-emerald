@@ -92,8 +92,7 @@ Evolutions outside the normal methods. Add every new one here.
 
 | From | To | Trigger | Details | Status |
 |---|---|---|---|---|
-| Mismagius | Flutter Mane | Booster Energy | Exactly 1 Booster Energy in the game, not before badge 5. It is not used up by the evolution, can be held afterwards (Protosynthesis), but does not trigger another evolution | Decided |
-| The model species of each Paradox Pokémon | That Paradox Pokémon | Booster Energy | The same mechanism for every Paradox Pokémon (pairs to be listed). With one Booster Energy, the player gets one Paradox Pokémon per run | Decided |
+| Every species that has a Paradox form (for example Mismagius) | Its Paradox form (Flutter Mane) | Booster Energy | Exactly 1 Booster Energy in the game, not before badge 5. A species with two Paradox forms becomes one or the other by gender. The item is not used up by the evolution and can be held afterwards (Protosynthesis, Quark Drive). The player can use it as an evolution item only once per run (needs a flag). Species list to be made with `dex.py` | Decided |
 
 ## To do (decided, not in the code yet)
 First the structure of the whole game, then one sprint per badge.
@@ -101,9 +100,8 @@ First the structure of the whole game, then one sprint per badge.
 **Phase 1: structure**
 1. **Game structure**: the type or theme of every gym leader, Elite Four member, rival and new mini boss, and where the mini bosses
    stand. First, because every sprint builds on it.
-2. **Redesign list**: which Pokémon get adjusted and in which direction (ability, moveset, typing, base stats), from a rough ranking in the
-   context of these rules (doubles, no EVs, no setup or weather moves, no hidden abilities, new levels), backed by `dex.py` data. Includes the
-   hidden-slot decisions for weather abilities and the abilities of weather Megas. Exact numbers per sprint.
+2. **Weather abilities**: the hidden-slot decision for every species with a weather ability, and new abilities for the weather Megas.
+   No full ranking up front: the owner builds encounter lists and teams from Pokémon he likes, and redesigns come up in the sprints.
 3. **Level scaling**: the curve in `src/caps.c` and the conversion function (level evolutions, level-up learnsets including the relearner
    and the starting moveset of wild Pokémon). Before the sprints, because every level in them depends on it.
 4. **Rules in the data**: weather abilities into the hidden slot; setup and weather moves out of every player source (level-up, TM, tutor,
@@ -117,13 +115,16 @@ First the structure of the whole game, then one sprint per badge.
    optional tutorial, Evo. Booster changed to work on any species. For every skipped event, check that every flag later events need is still
    set (for example Wally). Trees in Littleroot Outcove without collision: the owner does this in Porymap.
 
-**Phase 2: one sprint per badge**, in this order inside each sprint:
+**Phase 2: one sprint per badge**, in this order inside each sprint. Redesigns of weak Pokémon come up here, from the encounter lists and
+teams, judged in the context of these rules (doubles, no EVs, no setup or weather moves, no hidden abilities, new levels) with `dex.py` data.
 1. The gym leader's team (6 Pokémon, 31 IVs). It defines the question of the split.
 2. What the player can have: starters (sprint 1), wild encounters, statics, gifts, held items found on the maps, the Evo. Boosters from
    Cynthia where they fall in this split. Wild levels follow the new caps.
 3. Route trainers, rivals and mini bosses of the split, with IVs by class, and their milestone caps.
 4. Re-check the gym leader against fairness rule 1 (two team plans from step 2, `nuzlocke-tester`), because the player's options were
    fixed after the team.
+5. From the second sprint on, re-check every earlier split against the new one (shared encounters, items, redesigns, cap changes) and
+   adjust earlier splits where needed.
 
 ## Open questions
 1. **Starter duo**: which pairs (the owner has ideas, comes with sprint 1). Decided so far: 3 pairs, the pair does not count as an
