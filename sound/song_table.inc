@@ -485,7 +485,6 @@ gSongTable::
 	song mus_vs_trainer, MUSIC_PLAYER_BGM, 0
 	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0
 	song mus_vs_champion, MUSIC_PLAYER_BGM, 0
-	song mus_vs_cynthia_champion, MUSIC_PLAYER_BGM, 0
 	song mus_vs_regi, MUSIC_PLAYER_BGM, 0
 	song mus_vs_kyogre_groudon, MUSIC_PLAYER_BGM, 0
 	song mus_vs_rival, MUSIC_PLAYER_BGM, 0
@@ -617,6 +616,9 @@ gSongTable::
 	song ph_nurse_blend, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
+	song mus_vs_cynthia_champion, MUSIC_PLAYER_BGM, 0
+	song mus_vs_cynthia, MUSIC_PLAYER_BGM, 0
+	song mus_encounter_cynthia, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:
