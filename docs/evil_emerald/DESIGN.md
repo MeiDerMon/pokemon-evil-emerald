@@ -17,7 +17,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Generation | `GEN_LATEST` stays `GEN_9`: no Pokémon Champions move data or mechanics (`GEN_CHAMPIONS`, offered since 1.17) | Decided, in code |
 | Protection moves | 1 PP: Protect, Detect, Endure, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark. Wide Guard, Quick Guard, Mat Block and Crafty Shield keep their PP. Protect is in every level-up learnset at Lv12 (Lv14 after level scaling), or earlier where upstream has it | Decided, in code |
 | EVs | Player gains none (`EV_CAP_NO_GAIN`), trainers have none | In code |
-| IVs | Player IVs stay random. Trainer IVs by class: early route trainers 10, later route trainers 20, rivals, admins and mini bosses 25, gym leaders, Elite Four and Champion 31 in every stat. Exception: optimized IVs, such as 0 Attack on a special attacker, are allowed | Decided |
+| IVs | Player IVs stay random. Trainer IVs by class: early route trainers 10, later route trainers 20, rivals, admins and mini bosses 25, gym leaders, Cynthia, Elite Four and Champion 31 in every stat. Exception: optimized IVs, such as 0 Attack on a special attacker, are allowed | Decided |
 | Trainer levels | Every trainer's Pokémon are at the level cap that applies when the battle is fought, so every battle is a challenge. Never above the cap | Decided |
 | Trainer aces | A trainer's ace is symbolic only. No trainer uses the `Ace Pokemon` or `Double Ace Pokemon` AI flag, so the ace may come out before the last slot | Decided |
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it. On a Pokémon at the cap, Rare Candy and N. Candy start a pending level evolution instead (the N. Candy is not used up) | In code |
@@ -115,6 +115,9 @@ Five battles. The first three each give one Evo. Booster, the fourth gives the B
 test of strength shortly before the Elite Four.
 1. In front of the Rustboro gym: when the player tries to enter, Cynthia comes out and challenges them. She already has a Gabite,
    because she used an Evo. Booster herself, so the player can evolve something before Roxanne.
+   Team in code (`TRAINER_CYNTHIA_1`, Lv15): Roselia, Riolu, Togepi, Gabite as her symbolic ace. Gabite's Bulldoze hits her own
+   partners on purpose. Several moves are not learnable at Lv15 (intended, `check-trainers` warns). The event at the gym door is
+   not built yet (after the owner's Rustboro map).
 2. Fallarbor Town.
 3. Not decided yet.
 4. Not decided yet (after badge 5).
