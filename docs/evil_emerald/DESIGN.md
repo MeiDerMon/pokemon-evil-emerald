@@ -71,6 +71,41 @@ Old level caps in `src/caps.c` (the first flag not yet set decides):
 | Badge 4 | 29 | | Champion | 58 |
 | Badge 5 | 31 | | | |
 
+## Game structure (Decided unless marked)
+
+### Gyms
+Gym leaders use Evo. Boosters too, so their Pokémon can be evolved earlier than the level allows (for example Roxanne's Gliscor).
+Field effects last the whole battle, for the gym trainers as well (stated by the owner for Roxanne; the other gyms are assumed the same
+until confirmed). Most are a per-trainer `Starting Status:` in `trainers.party` (`STARTING_STATUS_*`, `include/constants/battle.h`).
+
+| Badge | Leader | Type | Field effect | Engine |
+|---|---|---|---|---|
+| 1 | Roxanne | Ground (was Rock) | Sandstorm | `STARTING_STATUS_WEATHER_SANDSTORM` |
+| 2 | Brawly | Dark (was Fighting) | none | |
+| 3 | Wattson | Electric | Electric Terrain | `STARTING_STATUS_ELECTRIC_TERRAIN` |
+| 4 | Flannery | Fire | Sun | `STARTING_STATUS_WEATHER_SUN` |
+| 5 | Norman | Normal | none | |
+| 6 | Winona | Flying | Delta Stream (strong winds) | No starting status for strong winds: needs code |
+| 7 | Tate & Liza | Psychic | Psychic Terrain | `STARTING_STATUS_PSYCHIC_TERRAIN` |
+| 8 | Juan | Water | Rain | `STARTING_STATUS_WEATHER_RAIN` |
+
+### Cynthia
+Three battles, each won battle gives one Evo. Booster.
+1. In front of the Rustboro gym: when the player tries to enter, Cynthia comes out and challenges them. She already has a Gabite,
+   because she used an Evo. Booster herself, so the player can evolve something before Roxanne.
+2. Fallarbor Town.
+3. Not decided yet.
+
+### Mini bosses
+New mini bosses get their own level-cap milestones. Ideas so far: Shelly in Meteor Falls, Steven in Granite Cave 1F (back). More come
+from sprint planning. Badge 4 to 5 (cap 29 to 43) has no story battle in between yet.
+
+### League
+1. **Gym leader gauntlet** before the Elite Four: the player beats every gym leader again in double battles against two leaders at once.
+   The engine splits the enemy party between two trainers, so each leader brings 3 Pokémon unless code changes that.
+2. **Elite Four and Champion**: each has 2 teams, one chosen at random per run (32 combinations). The roll is made once and stored, so a
+   soft reset cannot change it. A hint in the Pokémon Center before the Elite Four tells the player which combination this run has.
+
 ## Fairness rules for this difficulty (Proposed)
 Run & Bun is hard but respected because losses are explainable. For every boss:
 1. It can be beaten with what is obtainable before the cap, by **at least two different** team plans. Prove it with `dex.py`.
@@ -115,7 +150,7 @@ First the structure of the whole game, then one sprint per badge.
    optional tutorial, Evo. Booster changed to work on any species. For every skipped event, check that every flag later events need is still
    set (for example Wally). Trees in Littleroot Outcove without collision: the owner does this in Porymap.
 
-**Phase 2: one sprint per badge**, in this order inside each sprint. Redesigns of weak Pokémon come up here, from the encounter lists and
+**Phase 2: one sprint per badge**, in this order inside each sprint (step 0: the owner adapts the overworld maps in Porymap first). Redesigns of weak Pokémon come up here, from the encounter lists and
 teams, judged in the context of these rules (doubles, no EVs, no setup or weather moves, no hidden abilities, new levels) with `dex.py` data.
 1. The gym leader's team (6 Pokémon, 31 IVs). It defines the question of the split.
 2. What the player can have: starters (sprint 1), wild encounters, statics, gifts, held items found on the maps, the Evo. Boosters from
@@ -131,6 +166,11 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    encounter, and no starter from the Treecko or Bulbasaur lines, so there are no dupes with the Littleroot Outcove static.
 2. **Battle style in trainer battles.** The default style is Shift. Run & Bun forces Set. Same here, at least in Nuzlocke mode?
    (The Bag part is decided, see Rules.)
+3. **Cynthia's third battle**: where?
+4. **Gym leader gauntlet**: 3 Pokémon per leader (engine default) or 6 per leader (needs code, 12 against 6)? Which leaders are paired?
+5. **Evasion in permanent weather**: Sand Veil and Snow Cloak on bosses in permanent sand or snow make losses depend on misses. Allowed
+   or banned for trainers?
+6. **Permanent terrain**: may the player overwrite Electric or Psychic Terrain with their own terrain move (terrain moves are allowed)?
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
