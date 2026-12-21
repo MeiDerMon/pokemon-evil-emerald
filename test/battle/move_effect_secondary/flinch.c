@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Headbutt flinches the target if attacker is faster")
 SINGLE_BATTLE_TEST("Protect always works when used after flinching")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(5); MovesWithPP({MOVE_PROTECT, 5}, {MOVE_SCRATCH, 35}); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); MOVE(opponent, MOVE_HEADBUTT); }

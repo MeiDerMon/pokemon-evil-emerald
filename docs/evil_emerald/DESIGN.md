@@ -207,6 +207,10 @@ Remove an entry when it is fixed.
 4. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
    upstream (Littleroot, respawn in the player's house).
 5. No script gives the player a Tera Orb, Mega Ring, N. Candy, Status Powder or Evo. Booster (planned: see Gimmick unlocks and Cynthia).
-6. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
-7. **Rare Candy and Exp. Candies show the N Candy menu** ("Single Level / Level Cap"): `ItemUseCB_RareCandy` (`src/party_menu.c`)
+6. **Rare Candy and Exp. Candies show the N Candy menu** ("Single Level / Level Cap"): `ItemUseCB_RareCandy` (`src/party_menu.c`)
    asks whenever `candyChoice` is -1, without checking for `EXP_N`. Found by reading the code, not in game.
+
+Test baseline: the full `make check` has no failing test. Upstream tests that clash with the rules above are adapted to them, not
+listed as failing: protection moves get more PP with `MovesWithPP`, Exp. tests set `FLAG_IS_CHAMPION` (level cap 100) and expect
+the bonus Exp. below the cap, battle messages use "Ralts♀", `test/save.c` holds this fork's SaveBlock sizes. The Embargo EV test is
+skipped with `ASSUME`, because nobody gains EVs. Any failing test is a new problem.

@@ -67,7 +67,7 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Counter is affected by Protect effects if it
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
         PLAYER(SPECIES_WYNAUT) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); MovesWithPP({move, 5}, {MOVE_POUND, 35}); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponentLeft, move); MOVE(playerLeft, MOVE_COUNTER); }

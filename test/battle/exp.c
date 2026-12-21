@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "caps.h"
 
 WILD_BATTLE_TEST("Pokemon gain experience after catching a Pokemon (Gen6+)")
 {
@@ -35,6 +36,7 @@ WILD_BATTLE_TEST("Higher leveled Pokemon give more exp", s32 exp)
     PARAMETRIZE { level = 10; }
 
     GIVEN {
+        FLAG_SET(FLAG_IS_CHAMPION); // Level cap 100, so the hard cap does not stop the Exp.
         PLAYER(SPECIES_WOBBUFFET) { Level(20); }
         OPPONENT(SPECIES_CATERPIE) { Level(level); HP(1); }
     } WHEN {
@@ -103,6 +105,7 @@ WILD_BATTLE_TEST("Large exp gains are supported", s32 exp) // #1455
     PARAMETRIZE { level = MAX_LEVEL; }
 
     GIVEN {
+        FLAG_SET(FLAG_IS_CHAMPION); // Level cap 100, so the hard cap does not stop the Exp.
         PLAYER(SPECIES_WOBBUFFET) { Level(1); Item(ITEM_LUCKY_EGG); OTName("Test"); } // OT Name is different so it gets more exp as a traded mon
         OPPONENT(SPECIES_BLISSEY) { Level(level); HP(1); }
     } WHEN {
@@ -141,6 +144,7 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_TRANSFORM_BATTLE_REWARDS, gen);
+        FLAG_SET(FLAG_IS_CHAMPION); // Level cap 100, so the hard cap does not stop the Exp.
         PLAYER(SPECIES_BLISSEY) { Level(1); Moves(MOVE_MEMENTO);}
         OPPONENT(SPECIES_DITTO) { Level(7); Ability(ABILITY_IMPOSTER); }
     } WHEN {
@@ -148,9 +152,10 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     } SCENE {
         EXPERIENCE_BAR(player, captureGainedExp: &gainedExp);
     } THEN {
-        EXPECT_EQ(gainedExp, gSpeciesInfo[speciesExp].expYield);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), 1 + gSpeciesInfo[speciesExp].expYield);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), gSpeciesInfo[speciesExp].evYield_HP);
+        // Below the level cap the Exp. is raised by B_LEVEL_CAP_EXP_UP, and B_EV_CAP_TYPE can stop EV gains
+        EXPECT_EQ(gainedExp, GetSoftLevelCapExpValue(1, gSpeciesInfo[speciesExp].expYield));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), 1 + GetSoftLevelCapExpValue(1, gSpeciesInfo[speciesExp].expYield));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), B_EV_CAP_TYPE == EV_CAP_NO_GAIN ? 0 : gSpeciesInfo[speciesExp].evYield_HP);
     }
 }
 
@@ -164,6 +169,7 @@ WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not partici
     PARAMETRIZE { item = ITEM_EXP_SHARE; }
 
     GIVEN {
+        FLAG_SET(FLAG_IS_CHAMPION); // Level cap 100, so the hard cap does not stop the Exp.
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT) { Level(40); Item(item); }
         OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
@@ -187,6 +193,7 @@ WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not partici
 AI_DOUBLE_BATTLE_TEST("Both player Pokemon gain experience in double battles")
 {
     GIVEN {
+        FLAG_SET(FLAG_IS_CHAMPION); // Level cap 100, so the hard cap does not stop the Exp.
         PLAYER(SPECIES_WOBBUFFET) { Level(99); }
         PLAYER(SPECIES_DITTO) { Level(1); }
         OPPONENT(SPECIES_BRELOOM) { Moves(MOVE_MEMENTO); }
@@ -217,9 +224,11 @@ AI_TWO_VS_ONE_BATTLE_TEST("Partner Pokemon do not gain experience")
 AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle against two opponents")
 {
     u32 expectedXp = 1; // level 1 xp
-    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7; // level (100) * scaling multipler (1 / 7)
-    expectedXp += gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7;
+    // Far below the level cap, B_LEVEL_CAP_EXP_UP raises the Exp. the same way at every level
+    expectedXp += GetSoftLevelCapExpValue(1, gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7); // level (100) * scaling multipler (1 / 7)
+    expectedXp += GetSoftLevelCapExpValue(1, gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7);
     GIVEN {
+        FLAG_SET(FLAG_IS_CHAMPION);
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
         PLAYER(SPECIES_METAPOD) { Level(1); Speed(3); }
