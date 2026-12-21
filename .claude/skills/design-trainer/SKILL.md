@@ -9,7 +9,8 @@ argument-hint: "[trainer or split]"
 - Read `docs/evil_emerald/DESIGN.md` and `ENGINE_NOTES.md`. Level cap from `src/caps.c`.
 - `dex.py trainer <ID>` for the current team, and the teams before and after it: each boss should ask a different question.
 - What the player can have: `dex.py roles --wild --level <cap> --maps <maps reachable so far>` plus gifts.
-- Decide the importance: route trainer (1 idea, 2-3 Pokémon), mini boss (4-5), boss (6, with items and one gimmick).
+- Decide the importance: route trainer (1 idea, 2-3 Pokémon), mini boss (4-5), boss (6, with items and one gimmick). Every gym leader
+  has 6 Pokémon. Every trainer is a mandatory battle that blocks the path, so the player cannot skip a fight to avoid it.
 
 If the owner did not give a theme, offer two or three concepts of one sentence each, with the question each asks the player and your
 recommendation. For a single route trainer, just choose.
@@ -25,10 +26,11 @@ Use one archetype from the `vgc-knowledge` skill as the plan and adapt it to the
 - **Tera Type on one Pokémon only**, because in doubles the AI uses Tera at the first opportunity. Use that: a lead with Tera is an
   opening punch, a Tera ace is a finale. At most one Mega Stone.
 - **Moves** should be learnable in this ROM at that level. Exceptions are fine for signature bosses if they are intentional and documented.
+  Setup moves, weather moves and Hidden Abilities are banned for the player only: trainers may use them freely.
 - **Items** scale with progress: none, berries, type boosters, then Sitrus, Focus Sash, Life Orb, Choice, Assault Vest. No duplicates on bosses.
 - **Levels**: the ace at the cap, the rest 1-3 below. Never above the cap.
 - `AI: Double Trainer` for normal trainers, `Double Elite Trainer` for bosses.
-- No EVs. Natures and IVs are fine: 31 for bosses, lower on early routes.
+- No EVs. Natures are fine. IVs by trainer class (DESIGN.md); gym leaders always have 31 in every stat.
 
 ```
 === TRAINER_EXAMPLE_1 ===

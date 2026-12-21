@@ -15,10 +15,12 @@ Normal tier lists do not transfer: they assume singles, EVs, Protect and officia
 | Protection moves have 1 PP | Fake Out, Wide Guard, pivoting, bulk, resist berries | Scouting, stalling Trick Room, Tailwind or weather, Protect plus partner KO |
 | No EVs | High base stats, natures, abilities that act as stats | Specialists that need a spread to survive or outspeed |
 | Permadeath | Reliability: bulk, immunities, recovery, early full evolution | Glass cannons, recoil, sacrifice plays |
-| Hard caps | Early evolvers, early key moves | Late bloomers (Lv40+ evolutions until that split) |
+| Hard caps | Early evolvers, early key moves | Late bloomers (evolutions late on the cap curve until that split) |
+| No self-boosting status moves, no weather moves, no Hidden Abilities for the player | Attacks with a boost effect, partner support, terrain, Tailwind, Trick Room, strong regular abilities | Setup sweepers, weather teams, species whose value is the Hidden Ability |
 
 ## Rating a Pokémon
-Run `dex.py mon X --level <cap>` and `dex.py roles X --level <cap>`, then judge **per split**, not once for the whole game:
+Run `dex.py mon X --level <cap>` and `dex.py roles X --level <cap>`, then judge **per split**, not once for the whole game. Rate only what the
+player can have: ignore the hidden ability, self-boosting status moves and weather moves, even if the data still lists them:
 1. **Arrival**: map, encounter chance, level, how many splits it is usable. A 5 % slot is not a plan.
 2. **Job in doubles**: what does it do on turn 1? What does its partner gain?
 3. **Matchups**: the next two or three bosses via `dex.py trainer` and `dex.py calc`. Does it enter safely? How often is it hit by spread moves?
@@ -42,6 +44,8 @@ Give the splits with the rating ("A until Wattson, then C") and the two facts th
 - Count dupes: with a species clause, lines repeated over many routes make later encounters controllable. Use that deliberately.
 - Place power in rare slots carefully, because resetting for it costs the player only time.
 - Wild battles are doubles and the player keeps at most one of the pair. Design routes as "which one do you knock out?": check which pairs a table produces.
+- A static encounter replaces the route encounter of its location. It should be stronger than the rest of the route, but not an obvious pick
+  every run takes: give it a counterweight, such as weak early and strong only later, or a type the player often already has.
 
 ## Changing balance
 Change one number at a time, show before and after, and name who else is affected (`dex.py move X --learners`, `dex.py find --ability Y`).
