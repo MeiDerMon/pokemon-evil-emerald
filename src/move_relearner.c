@@ -926,7 +926,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
             if (GetScaledLevel(learnset[i].level) > level)
                 break;
 
-            if (BoxMonKnowsMove(mon, learnset[i].move))
+            if (BoxMonKnowsMove(mon, learnset[i].move) || IsMoveBannedForPlayer(learnset[i].move))
                 continue;
 
             bool32 alreadyInList = FALSE;
@@ -959,7 +959,7 @@ static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves)
 
     for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
     {
-        if (!BoxMonKnowsMove(mon, eggMoves[i]))
+        if (!BoxMonKnowsMove(mon, eggMoves[i]) && !IsMoveBannedForPlayer(eggMoves[i]))
             moves[numMoves++] = eggMoves[i];
     }
 
@@ -1048,7 +1048,7 @@ static bool32 HasRelearnerLevelUpMoves(struct BoxPokemon *boxMon)
             if (GetScaledLevel(learnset[i].level) > level)
                 break;
 
-            if (!BoxMonKnowsMove(boxMon, learnset[i].move))
+            if (!BoxMonKnowsMove(boxMon, learnset[i].move) && !IsMoveBannedForPlayer(learnset[i].move))
                 return TRUE;
         }
 
@@ -1072,7 +1072,7 @@ static bool32 HasRelearnerEggMoves(struct BoxPokemon *boxMon)
 
     for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
     {
-        if (!BoxMonKnowsMove(boxMon, eggMoves[i]))
+        if (!BoxMonKnowsMove(boxMon, eggMoves[i]) && !IsMoveBannedForPlayer(eggMoves[i]))
             return TRUE;
     }
 

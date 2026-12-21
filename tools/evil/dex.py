@@ -159,7 +159,7 @@ def load():
     files = [p for d in ("src/data/pokemon", "include/config") for p in sorted((ROOT / d).rglob("*.h"))]
     files += [ROOT / "src/data" / f for f in ("moves_info.h", "types_info.h", "wild_encounters.json")]
     files += [ROOT / "include/constants" / f for f in ("species.h", "items.h", "tms_hms.h")]
-    files += [ROOT / "src/data/pokemon/teachable_learnsets.h", ROOT / "src/caps.c", Path(__file__)]
+    files += [ROOT / "src/data/pokemon/teachable_learnsets.h", ROOT / "src/caps.c", ROOT / "src/pokemon.c", Path(__file__)]
     key = hashlib.md5("".join(f"{p}{p.stat().st_mtime_ns}" for p in files if p.exists()).encode()).hexdigest()
     cache = Path(tempfile.gettempdir()) / f"evil_dex_{key}.pkl"
     if cache.exists():
@@ -257,7 +257,11 @@ def build():
                         rod = "old rod" if i < 2 else "good rod" if i < 5 else "super rod"
                         wild[m["species"]].append((e["map"], rod if kind == "fishing_mons" else kind.replace("_mons", ""), m["min_level"], m["max_level"],
                                                    r[i] if i < len(r) else 0, e["base_label"]))
-    return {"moves": moves, "mons": mons, "alias": alias, "items": items, "chart": chart, "wild": dict(wild)}
+    # The player move bans are a runtime filter (IsMoveBannedForPlayer), the learnsets above stay upstream.
+    ban = re.search(r"bool32 IsMoveBannedForPlayer\(.*?\n}", (ROOT / "src/pokemon.c").read_text(), re.S)
+    banned = set(re.findall(r"case (MOVE_\w+):", ban[0])) if ban else set()
+    return {"moves": moves, "mons": mons, "alias": alias, "items": items, "chart": chart, "wild": dict(wild),
+            "banned": banned}
 
 
 # ---------------------------------------------------------------- lookups
@@ -322,11 +326,15 @@ class Dex:
         return math.prod(self.chart[atk].get(t, 1) for t in types)
 
 
+def mv_name(d, k):
+    return nice(k) + (" (trainer only)" if k in d.banned else "")
+
+
 def move_line(d, k):
     m = d.moves[k]
     tgt = " spread" if m["target"] in SPREAD else f" {m['target'][7:].lower()}" if m["target"] != "TARGET_SELECTED" else ""
     extra = f" | {m['extra']}{' ' + str(m['chance']) + '%' if m['chance'] else ''}" if m["extra"] else ""
-    return (f"{nice(k)}: {m['type'].title()} {m['cat'].title()} BP {m['power'] or '-'} Acc {m['acc'] or '-'} PP {m['pp']}"
+    return (f"{mv_name(d, k)}: {m['type'].title()} {m['cat'].title()} BP {m['power'] or '-'} Acc {m['acc'] or '-'} PP {m['pp']}"
             f"{' prio %+d' % m['prio'] if m['prio'] else ''}{tgt} [{m['effect']}]{extra}")
 
 
@@ -349,10 +357,10 @@ def cmd_mon(d, a):
             print("Evolves from: " + nice(d.line(k)[1]))
         for how, arg, to in m["evos"]:
             print(f"Evolves: {nice(d.resolve(to))} ({how} {arg})")
-        print("Level-up: " + ", ".join(f"{l} {nice(x)}" for l, x in m["level"] if not a.level or l <= a.level))
+        print("Level-up: " + ", ".join(f"{l} {mv_name(d, x)}" for l, x in m["level"] if not a.level or l <= a.level))
         if not a.brief:
-            print("Egg: " + (", ".join(map(nice, m["egg"])) or "-"))
-            print("TM/tutor: " + (", ".join(map(nice, m["teach"])) or "-"))
+            print("Egg: " + (", ".join(mv_name(d, x) for x in m["egg"]) or "-"))
+            print("TM/tutor: " + (", ".join(nice(x) for x in m["teach"] if x not in d.banned) or "-"))
         where = defaultdict(list)
         for s in d.line(k):
             for mp, kind, lo, hi, rate, lab in d.wild.get(s, []):

@@ -492,7 +492,7 @@ static void AssignDefaultMove(enum Species species, u32 level, enum Move *moves,
     {
         if (learnset[j].level > level)
             break;
-        if (learnset[j].level == 0)
+        if (learnset[j].level == 0 || IsMoveBannedForPlayer(learnset[j].move))
             continue;
 
         if (!IS_DUPLICATE_MOVE(learnset[j].move))

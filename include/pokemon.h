@@ -794,6 +794,7 @@ void SetBoxMonMoveSlot(struct BoxPokemon *mon, enum Move move, enum MoveSlot slo
 void SetBattleMonMoveSlot(struct BattlePokemon *mon, enum Move move, enum MoveSlot slot);
 void GiveMonInitialMoveset(struct Pokemon *mon);
 void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon);
+void GiveMonTrainerInitialMoveset(struct Pokemon *mon);
 void GiveMonDefaultMove(struct Pokemon *mon, enum MoveSlot slot);
 void GiveBoxMonDefaultMove(struct BoxPokemon *boxMon, enum MoveSlot slot);
 enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u32 level);
@@ -898,6 +899,7 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
 void MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies);
 u16 GetMonEVCount(struct Pokemon *mon);
 bool8 TryIncrementMonLevel(struct Pokemon *mon);
+bool32 IsMoveBannedForPlayer(enum Move move);
 bool32 CanLearnTeachableMove(enum Species species, enum Move move);
 u16 SpeciesToPokedexNum(enum Species species);
 bool32 IsSpeciesInRegionalDex(enum Species species);
