@@ -19,6 +19,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | EVs | Player gains none (`EV_CAP_NO_GAIN`), trainers have none | In code |
 | IVs | Player IVs stay random. Trainer IVs by class: early route trainers 10, later route trainers 20, rivals, admins and mini bosses 25, gym leaders, Elite Four and Champion 31 in every stat. Exception: optimized IVs, such as 0 Attack on a special attacker, are allowed | Decided |
 | Trainer levels | Every trainer's Pokémon are at the level cap that applies when the battle is fought, so every battle is a challenge. Never above the cap | Decided |
+| Trainer aces | A trainer's ace is symbolic only. No trainer uses the `Ace Pokemon` or `Double Ace Pokemon` AI flag, so the ace may come out before the last slot | Decided |
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it. On a Pokémon at the cap, Rare Candy and N. Candy start a pending level evolution instead (the N. Candy is not used up) | In code |
 | Level curve | The player reaches level cap 100 at the Elite Four. Curve A (table below): the early caps stay, so the player keeps unevolved Pokémon longer. Badge 3 to 4 is the long stretch (most content), badge 4 to 5 the short one. Story boss battles between badges are milestones with their own cap. The cap is the one after the last milestone beaten, so a skipped milestone never holds it down | Decided, in code |
 | Level scaling | Level evolutions and level-up moves are delayed in the same ratio by a conversion function in code: a level from the upstream data is mapped through the cap curve to the new level. `species_info` and `gen_9.h` keep upstream values, so expansion updates do not cause thousands of conflicts. Covers the relearner and the starting moves of wild Pokémon too. The early game is shifted by one gym, so starters do not evolve before badge 2. Anchors and examples below the cap table (`GetScaledLevel`, `src/caps.c`, config `B_LEVEL_SCALING`) | Decided, in code |
@@ -94,7 +95,7 @@ Field effects last the whole battle, for the gym trainers as well. The player ma
 move. Sand Veil and Snow Cloak are allowed on trainers in permanent sand or snow, but used sparingly (stated by the owner for Roxanne; the other gyms are assumed the same
 until confirmed). Most are a per-trainer `Starting Status:` in `trainers.party` (`STARTING_STATUS_*`, `include/constants/battle.h`).
 
-Roxanne's team is in code (Shellos, Numel, Toedscool, Rhyhorn, Sandygast, Gliscor, all Lv15, permanent Sandstorm). Several of her
+Roxanne's team is in code (Shellos, Numel, Toedscool, Rhyhorn, Sandygast, Gliscor as her symbolic ace, all Lv15, permanent Sandstorm). Several of her
 moves are not learnable at Lv15 in this ROM (for example Mud Shot on Toedscool, U-turn on Gliscor): intended, `check-trainers` warns
 about them. Her gym trainers get the Sandstorm with their new teams.
 

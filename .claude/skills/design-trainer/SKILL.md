@@ -21,7 +21,7 @@ Use one archetype from the `vgc-knowledge` skill as the plan and adapt it to the
 - **Leads are a pair.** They must threaten something on turn 1 that the player can see and answer.
 - **The AI is bad at**: defensive switching, saving Tera, coordinating targets, baiting Protect. **It is good at**: damage, KOs, speed
   control it can score, spread moves. So give it redundancy instead of finesse: two sources of speed control, good moves in every slot.
-- **Order**: positions 1 and 2 lead. The ace goes last with `Ace Pokemon`, or the last two with `Double Ace Pokemon`.
+- **Order**: positions 1 and 2 lead. The ace is symbolic only: no `Ace Pokemon` or `Double Ace Pokemon` flag, it may come out early (DESIGN.md, "Trainer aces").
 - **Spread moves must not kill the partner.** Earthquake, Surf, Discharge, Explosion: pair with immunity, resistance or Telepathy.
 - **Tera Type on one Pokémon only**, because in doubles the AI uses Tera at the first opportunity. Use that: a lead with Tera is an
   opening punch, a Tera ace is a finale. At most one Mega Stone.
