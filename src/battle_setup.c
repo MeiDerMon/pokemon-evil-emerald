@@ -1226,7 +1226,8 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
 
     PUSH       (EventSnippet_Lock)
     PUSH_IF_SET(EventSnippet_FacePlayer, battleParams->params.facePlayer)
-    PUSH       (EventSnippet_RevealTrainer)
+    // Cutscenes started by a trigger tile (e.g. the Petalburg Woods grunt) have no talked-to object to reveal.
+    PUSH_IF_SET(EventSnippet_RevealTrainer, gSpecialVar_LastTalked != LOCALID_NONE)
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
 
