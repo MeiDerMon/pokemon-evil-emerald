@@ -1564,12 +1564,14 @@ void SetBattleMonMoveSlot(struct BattlePokemon *mon, enum Move move, enum MoveSl
     mon->pp[slot] = GetMovePP(move);
 }
 
+static void GiveBoxMonLevelUpMoveset(struct BoxPokemon *boxMon, bool32 skipPlayerBannedMoves);
+
 void GiveMonInitialMoveset(struct Pokemon *mon)
 {
     GiveBoxMonInitialMoveset(&mon->box);
 }
 
-void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEduardo
+static void GiveBoxMonLevelUpMoveset(struct BoxPokemon *boxMon, bool32 skipPlayerBannedMoves) //Credit: AsparagusEduardo
 {
     enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
     s32 level = GetLevelFromBoxMonExp(boxMon);
@@ -1586,6 +1588,8 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
         if (GetScaledLevel(learnset[i].level) > level)
             break;
         if (learnset[i].level == 0)
+            continue;
+        if (skipPlayerBannedMoves && IsMoveBannedForPlayer(learnset[i].move))
             continue;
 
         for (j = 0; j < addedMoves; j++)
@@ -1618,6 +1622,17 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
         u32 pp = GetMovePP(moves[i]);
         SetBoxMonData(boxMon, MON_DATA_PP1 + i, &pp);
     }
+}
+
+void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
+{
+    GiveBoxMonLevelUpMoveset(boxMon, TRUE);
+}
+
+// Trainer Pokémon without listed moves may still get setup and weather moves.
+void GiveMonTrainerInitialMoveset(struct Pokemon *mon)
+{
+    GiveBoxMonLevelUpMoveset(&mon->box, FALSE);
 }
 
 void GiveMonDefaultMove(struct Pokemon *mon, enum MoveSlot slot)
@@ -1706,6 +1721,8 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
     {
         gMoveToLearn = learnset[sLearningMoveTableID].move;
         sLearningMoveTableID++;
+        if (IsMoveBannedForPlayer(gMoveToLearn))
+            return MON_ALREADY_KNOWS_MOVE;
         retVal = GiveMoveToMon(mon, gMoveToLearn);
     }
 
@@ -5038,10 +5055,76 @@ bool8 TryIncrementMonLevel(struct Pokemon *mon)
     }
 }
 
+// Evil Emerald: the player cannot get status moves that raise the user's own stats, or weather moves (DESIGN.md, "Player move bans").
+// Trainers keep them. tools/evil/dex.py reads this list.
+bool32 IsMoveBannedForPlayer(enum Move move)
+{
+    switch (move)
+    {
+    case MOVE_SWORDS_DANCE:
+    case MOVE_MEDITATE:
+    case MOVE_SHARPEN:
+    case MOVE_AGILITY:
+    case MOVE_ROCK_POLISH:
+    case MOVE_AUTOTOMIZE:
+    case MOVE_DOUBLE_TEAM:
+    case MOVE_MINIMIZE:
+    case MOVE_HARDEN:
+    case MOVE_WITHDRAW:
+    case MOVE_DEFENSE_CURL:
+    case MOVE_BARRIER:
+    case MOVE_ACID_ARMOR:
+    case MOVE_IRON_DEFENSE:
+    case MOVE_SHELTER:
+    case MOVE_COTTON_GUARD:
+    case MOVE_STUFF_CHEEKS:
+    case MOVE_AMNESIA:
+    case MOVE_CHARGE:
+    case MOVE_COSMIC_POWER:
+    case MOVE_DEFEND_ORDER:
+    case MOVE_STOCKPILE:
+    case MOVE_GROWTH:
+    case MOVE_WORK_UP:
+    case MOVE_HONE_CLAWS:
+    case MOVE_BULK_UP:
+    case MOVE_CALM_MIND:
+    case MOVE_TAKE_HEART:
+    case MOVE_DRAGON_DANCE:
+    case MOVE_NASTY_PLOT:
+    case MOVE_TAIL_GLOW:
+    case MOVE_COIL:
+    case MOVE_QUIVER_DANCE:
+    case MOVE_SHIFT_GEAR:
+    case MOVE_VICTORY_DANCE:
+    case MOVE_TIDY_UP:
+    case MOVE_SHELL_SMASH:
+    case MOVE_BELLY_DRUM:
+    case MOVE_FILLET_AWAY:
+    case MOVE_NO_RETREAT:
+    case MOVE_CLANGOROUS_SOUL:
+    case MOVE_GEOMANCY:
+    case MOVE_HOWL:
+    case MOVE_CURSE:
+    case MOVE_ACUPRESSURE:
+    case MOVE_GEAR_UP:
+    case MOVE_MAGNETIC_FLUX:
+    case MOVE_FOCUS_ENERGY:
+    case MOVE_RAIN_DANCE:
+    case MOVE_SUNNY_DAY:
+    case MOVE_SANDSTORM:
+    case MOVE_HAIL:
+    case MOVE_SNOWSCAPE:
+    case MOVE_CHILLY_RECEPTION:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 bool32 CanLearnTeachableMove(enum Species species, enum Move move)
 {
     const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
-    if (species == SPECIES_EGG)
+    if (species == SPECIES_EGG || IsMoveBannedForPlayer(move))
         return FALSE;
     for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
     {
@@ -6229,6 +6312,8 @@ u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
         {
             gMoveToLearn = learnset[sLearningMoveTableID].move;
             sLearningMoveTableID++;
+            if (IsMoveBannedForPlayer(gMoveToLearn))
+                return MON_ALREADY_KNOWS_MOVE;
             return GiveMoveToMon(mon, gMoveToLearn);
         }
         sLearningMoveTableID++;

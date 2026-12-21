@@ -28,7 +28,7 @@ static void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct Trai
     }
     if (noMoveSet)
     {
-        GiveMonInitialMoveset(mon);
+        GiveMonTrainerInitialMoveset(mon);
         // TODO: Figure out a default strategy when moves are not set, to generate a good moveset
         return;
     }
