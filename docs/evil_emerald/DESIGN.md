@@ -15,12 +15,12 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Gimmick unlocks | The player gets the Mega Ring after Flannery (Flannery already Mega Evolves in her battle) and the Tera Orb after Winona (Winona already uses Tera). From Norman on, gym leaders have 2 gimmick uses per battle: 2 Megas, 1 Mega and 1 Tera, or 2 Teras, and a Mega Evolved Pokémon may also Terastallize. Norman uses no Tera yet. The player gets 2 uses per battle after Norman. Needs code: the engine allows one Mega and one Tera per trainer per battle, and blocks Tera on a Mega (`CanMegaEvolve` in `src/battle_util.c`, `CanTerastallize` in `src/battle_terastal.c`) | Decided |
 | Moves | Upstream power and accuracy (expansion 1.18.0). The earlier "100 accuracy, less power" pass is dropped | Decided, in code |
 | Generation | `GEN_LATEST` stays `GEN_9`: no Pokémon Champions move data or mechanics (`GEN_CHAMPIONS`, offered since 1.17) | Decided, in code |
-| Protection moves | 1 PP: Protect, Detect, Endure, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark. Wide Guard, Quick Guard, Mat Block and Crafty Shield keep their PP. Protect is in every level-up learnset at Lv12, or earlier where upstream has it | Decided, in code |
+| Protection moves | 1 PP: Protect, Detect, Endure, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark. Wide Guard, Quick Guard, Mat Block and Crafty Shield keep their PP. Protect is in every level-up learnset at Lv12 (Lv14 after level scaling), or earlier where upstream has it | Decided, in code |
 | EVs | Player gains none (`EV_CAP_NO_GAIN`), trainers have none | In code |
 | IVs | Player IVs stay random. Trainer IVs by class: early route trainers 10, later route trainers 20, rivals, admins and mini bosses 25, gym leaders, Elite Four and Champion 31 in every stat | Decided |
 | Level cap | Hard, Rare Candy respects it, bonus EXP below it | In code |
-| Level curve | The player reaches level cap 100 at the Elite Four. Curve A (table below): the early caps stay, so the player keeps unevolved Pokémon longer. The big jumps from badge 5 on get extra milestones (rival battles, new mini bosses), set in sprint planning | Decided |
-| Level scaling | Level evolutions and level-up moves are delayed in the same ratio by a conversion function in code: a level from the upstream data is mapped through the cap curve to the new level. `species_info` and `gen_9.h` keep upstream values, so expansion updates do not cause thousands of conflicts. Covers the relearner and the starting moves of wild Pokémon too | Decided |
+| Level curve | The player reaches level cap 100 at the Elite Four. Curve A (table below): the early caps stay, so the player keeps unevolved Pokémon longer. Badge 3 to 4 is the long stretch (most content), badge 4 to 5 the short one. Story boss battles between badges are milestones with their own cap. The cap is the one after the last milestone beaten, so a skipped milestone never holds it down | Decided, in code |
+| Level scaling | Level evolutions and level-up moves are delayed in the same ratio by a conversion function in code: a level from the upstream data is mapped through the cap curve to the new level. `species_info` and `gen_9.h` keep upstream values, so expansion updates do not cause thousands of conflicts. Covers the relearner and the starting moves of wild Pokémon too. The early game is shifted by one gym, so starters do not evolve before badge 2. Anchors and examples below the cap table (`GetScaledLevel`, `src/caps.c`, config `B_LEVEL_SCALING`) | Decided, in code |
 | Tera Orb | Always charged (`FLAG_ALWAYS_SET`) | In code |
 | TMs, relearners | TMs reusable, egg/TM/tutor relearners on, HMs forgettable | In code |
 | QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster | In code |
@@ -45,32 +45,44 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Encounters everywhere | New routes and locations are added (such as Littleroot Outcove). Every location without encounters, cities included, gets encounters | Decided |
 | Static encounters | New routes and locations have a static encounter: a pair on the overworld, talking to it starts a double battle, one of the two can be caught. Statics have a gimmick, for example a strong held item. Listed under "Static encounters" below | Decided |
 | Static vs. route | A static replaces the normal encounter of its location: the player chooses on purpose between the static and the wild Pokémon. In Nuzlocke mode the first battle at the location decides: afterwards the other one cannot be caught. The static can still be fought, but balls no longer work. A failed catch or fleeing from the static also uses up the encounter. Design rule: the static is stronger than the rest of the route, but not an obvious pick every run takes. Counterweights are, for example, weak early and strong only later, or a type the player often already has | Decided |
-| Trainers | Every trainer is a mandatory battle: they block the path physically (map changes by the owner in Porymap). Every trainer gets a completely new team with gimmicks, themes and creative team building. Every gym leader has 6 Pokémon | Decided |
+| Trainers | Every trainer is a mandatory battle: they block the path physically (map changes by the owner in Porymap). Story battles that can be declined today become mandatory too (rival on Route 104, Wally in Mauville, rival in Lilycove). Every trainer gets a completely new team with gimmicks, themes and creative team building. Every gym leader has 6 Pokémon | Decided |
 | Field items | Consumable items found on the maps are replaced by useful held items. TMs, berries and key items stay. The TM list itself is adjusted too (no weather moves; details later) | Decided |
 
-New level caps (curve A, decided). Extra milestones between badge 5 and the League (rivals, mini bosses) come from sprint planning.
-Not in code yet: `src/caps.c` still has the old values below.
+Level caps (curve A, in code: `sLevelCapFlagMap` in `src/caps.c`). Milestones of battles that do not exist yet are added in their sprint.
 
-| Until | Cap | | Until | Cap |
-|---|---|---|---|---|
-| Rival, Route 103 | 8 | | Badge 5 | 43 |
-| Badge 1 | 15 | | Badge 6 | 57 |
-| Badge 2 | 19 | | Badge 7 | 71 |
-| Badge 3 | 24 | | Badge 8 | 86 |
-| Badge 4 | 29 | | Elite Four, Champion | 100 |
+| Until | Cap | Flag |
+|---|---|---|
+| Rival, Route 103 | 8 | `FLAG_DEFEATED_RIVAL_ROUTE103` |
+| Badge 1 / 2 / 3 | 15 / 19 / 24 | `FLAG_BADGE01_GET` ... |
+| Maxie, Mt. Chimney | 33 | `FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY` |
+| Badge 4 | 36 | |
+| Badge 5 | 43 | |
+| Shelly, Weather Institute | 48 | trainer flag `TRAINER_SHELLY_WEATHER_INSTITUTE` |
+| Rival, Route 119 | 52 | `FLAG_RECEIVED_HM_FLY` (set right after the battle) |
+| Badge 6 | 57 | |
+| Maxie, Magma Hideout | 64 | trainer flag `TRAINER_MAXIE_MAGMA_HIDEOUT` |
+| Matt, Aqua Hideout | 67 | trainer flag `TRAINER_MATT` |
+| Badge 7 | 71 | |
+| Space Center | 77 | `FLAG_DEFEATED_MAGMA_SPACE_CENTER` |
+| Archie, Seafloor Cavern | 81 | trainer flag `TRAINER_ARCHIE` |
+| Badge 8 | 86 | |
+| Wally, Victory Road | 93 | `FLAG_DEFEATED_WALLY_VICTORY_ROAD` |
+| Elite Four, Champion | 100 | `FLAG_IS_CHAMPION` |
 
-The conversion function maps upstream levels piecewise linearly between the old caps (1, 8, 15, 19, 24, 29, 31, 33, 42, 46, 58) and the
-new ones. Upstream levels above 58 map to 100. Examples: Grovyle 16, Gardevoir 36, Sceptile 62, Garchomp 88.
+No own cap: battles directly before a gym (Cynthia 1, Wally in Mauville) and small steps (Steven in Granite Cave). Planned: Cynthia 2
+in Fallarbor (about 28). The rival in Lilycove gets a cap once the battle is mandatory.
 
-Old level caps in `src/caps.c` (the first flag not yet set decides):
+Level scaling (`GetScaledLevel`): an upstream level is mapped piecewise linearly between these anchors, which pair the vanilla level of
+a story point with its new level. Up to badge 4 the anchors are shifted by one gym, so what happened between Roxanne and Brawly in
+vanilla now happens between Brawly and Wattson.
 
-| Until | Cap | | Until | Cap |
-|---|---|---|---|---|
-| Rival, Route 103 | 8 | | Badge 6 | 33 |
-| Badge 1 | 15 | | Badge 7 | 42 |
-| Badge 3 (badge 2 has no own cap) | 24 | | Badge 8 | 46 |
-| Badge 4 | 29 | | Champion | 58 |
-| Badge 5 | 31 | | | |
+| Upstream | 1 | 8 | 15 | 19 | 24 | 29 | 42 | 46 | 58 | 100 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| New | 1 | 8 | 19 | 24 | 30 | 36 | 71 | 86 | 96 | 100 |
+
+Examples: Protect 12 to 14, Grovyle and other Lv16 evolutions 20, Kirlia 25, Gardevoir 39, Sceptile, Blaziken and Swampert 55,
+Psychic (Gardevoir) 71, Metagross 82, Garchomp 88, Tyranitar 94, Volcarona 96, Hydreigon 97. `dex.py` reads the same table and
+shows the new levels.
 
 ## Game structure (Decided unless marked)
 
@@ -102,8 +114,8 @@ test of strength shortly before the Elite Four.
 5. Shortly before the Elite Four.
 
 ### Mini bosses
-New mini bosses get their own level-cap milestones. Ideas so far: Shelly in Meteor Falls, Steven in Granite Cave 1F (back). More come
-from sprint planning. Badge 4 to 5 (cap 29 to 43) has no story battle in between yet.
+New mini bosses get their own level-cap milestones. Ideas so far: Shelly in Meteor Falls, Steven in Granite Cave 1F (back), Wally in
+Petalburg City instead of the catching tutorial. More come from sprint planning. Badge 4 to 5 (cap 36 to 43) has no story battle.
 
 ### League
 1. **Gym leader gauntlet** before the Elite Four: the player beats every gym leader again in double battles against two leaders at once.
@@ -142,8 +154,7 @@ First the structure of the whole game, then one sprint per badge.
    stand. First, because every sprint builds on it.
 2. **Weather abilities**: done (see Rules).
    No full ranking up front: the owner builds encounter lists and teams from Pokémon he likes, and redesigns come up in the sprints.
-3. **Level scaling**: the curve in `src/caps.c` and the conversion function (level evolutions, level-up learnsets including the relearner
-   and the starting moveset of wild Pokémon). Before the sprints, because every level in them depends on it.
+3. **Level scaling**: done (see Rules and the cap table).
 4. **Rules in the data**: setup and weather moves out of every player source (level-up, TM, tutor,
    egg, relearner) and the TM list adjusted; hidden abilities locked for the player (check the Ability Patch); evolution methods changed
    (show the list of every affected species first); Booster Energy evolutions. Present the full list of banned moves before changing data,
@@ -152,7 +163,7 @@ First the structure of the whole game, then one sprint per badge.
 5. **Engine and early game**: wild doubles (`WE_FLAG_FORCE_DOUBLE_WILD` in `include/config/wild_encounter.h` set to `FLAG_ALWAYS_SET`;
    Poké Balls stay blocked while two wild Pokémon are alive, `GetBallThrowableState` in `src/item_use.c`, which is intended), Nuzlocke logic
    and its activation in Oldale, static encounter logic, Running Shoes, starter duo choice, Poké Balls, May and the Pokédex in Oldale,
-   optional tutorial, Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
+   optional tutorial, the declinable story battles made mandatory (rival on Route 104, Wally in Mauville, rival in Lilycove), Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
    as a starting status for Winona, random Elite Four teams, and AI Tera timing in doubles (today the first Pokémon with a Tera Type uses it
    as soon as it attacks, see ENGINE_NOTES.md), so that 2 gimmick uses are not spent on the leads. For every skipped event, check that every flag later events need is still
    set (for example Wally). Trees in Littleroot Outcove without collision: the owner does this in Porymap.

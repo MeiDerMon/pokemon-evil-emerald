@@ -1583,7 +1583,7 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
         s32 j;
         bool32 alreadyKnown = FALSE;
 
-        if (learnset[i].level > level)
+        if (GetScaledLevel(learnset[i].level) > level)
             break;
         if (learnset[i].level == 0)
             continue;
@@ -1636,7 +1636,7 @@ void GiveBoxMonDefaultMove(struct BoxPokemon *boxMon, enum MoveSlot slot)
         s32 j;
         bool32 alreadyKnown = FALSE;
 
-        if (learnset[i].level > level)
+        if (GetScaledLevel(learnset[i].level) > level)
             break;
         if (learnset[i].level == 0)
             continue;
@@ -1672,7 +1672,7 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
     {
         sLearningMoveTableID = 0;
 
-        while (learnset[sLearningMoveTableID].level != level)
+        while (GetScaledLevel(learnset[sLearningMoveTableID].level) != level)
         {
             sLearningMoveTableID++;
             if (learnset[sLearningMoveTableID].move == LEVEL_UP_MOVE_END)
@@ -1702,7 +1702,7 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
         }
     }
 
-    if (learnset[sLearningMoveTableID].level == level)
+    if (GetScaledLevel(learnset[sLearningMoveTableID].level) == level)
     {
         gMoveToLearn = learnset[sLearningMoveTableID].move;
         sLearningMoveTableID++;
@@ -4435,11 +4435,11 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
             switch (evolutions[i].method)
             {
             case EVO_LEVEL:
-                if (evolutions[i].param <= level)
+                if (GetScaledLevel(evolutions[i].param) <= level)
                     conditionsMet = TRUE;
                 break;
             case EVO_LEVEL_BATTLE_ONLY:
-                if (mode == EVO_MODE_BATTLE_ONLY && evolutions[i].param <= level)
+                if (mode == EVO_MODE_BATTLE_ONLY && GetScaledLevel(evolutions[i].param) <= level)
                     conditionsMet = TRUE;
                 break;
             }
@@ -4628,7 +4628,7 @@ bool8 IsMonPastEvolutionLevel(struct Pokemon *mon)
         switch (evolutions[i].method)
         {
         case EVO_LEVEL:
-            if (evolutions[i].param <= level)
+            if (GetScaledLevel(evolutions[i].param) <= level)
                 return TRUE;
             break;
         }
@@ -6224,7 +6224,7 @@ u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
     }
     while (learnset[sLearningMoveTableID].move != LEVEL_UP_MOVE_END)
     {
-        while ((learnset[sLearningMoveTableID].level == 0 || learnset[sLearningMoveTableID].level == level)
+        while ((learnset[sLearningMoveTableID].level == 0 || GetScaledLevel(learnset[sLearningMoveTableID].level) == level)
              && !(P_EVOLUTION_LEVEL_1_LEARN >= GEN_8 && learnset[sLearningMoveTableID].level == 1))
         {
             gMoveToLearn = learnset[sLearningMoveTableID].move;
