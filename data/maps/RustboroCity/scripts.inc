@@ -1344,25 +1344,38 @@ RustboroCity_Movement_CynthiaLeave:
 	step_end
 
 RustboroCity_Text_CynthiaIntro:
-	.string "Hold on a moment.\p"
-	.string "I'm CYNTHIA. I travel to study\n"
-	.string "the legends of POKéMON.\p"
-	.string "ROXANNE's GYM is fierce. A sand-\n"
-	.string "storm rages there all battle long.\p"
-	.string "My GABITE grew up early, thanks\n"
-	.string "to an EVO. BOOSTER.\p"
-	.string "Show me that you are ready!$"
+	.string "Oh! Sorry, I didn't see you\n"
+	.string "there.\p"
+	.string "You're here to challenge ROXANNE\n"
+	.string "too, aren't you?\p"
+	.string "I'm CYNTHIA. I just earned my\n"
+	.string "STONE BADGE in there.\p"
+	.string "I'm taking on the POKéMON LEAGUE.\n"
+	.string "All the way to the CHAMPION.\p"
+	.string "ROXANNE fights inside a sand-\n"
+	.string "storm that never settles. It\l"
+	.string "tested every bond on my team.\p"
+	.string "...You and your POKéMON still\n"
+	.string "seem to be learning each other.\p"
+	.string "I'd like to see where that\n"
+	.string "leads. Show me, here and now!$"
 
 RustboroCity_Text_CynthiaDefeat:
-	.string "Splendid. You read the field\n"
-	.string "well.$"
+	.string "I see... You don't just fight\n"
+	.string "side by side. You fight together.$"
 
 RustboroCity_Text_CynthiaTakeBooster:
-	.string "CYNTHIA: Take this EVO. BOOSTER.\p"
+	.string "CYNTHIA: You've earned this.\p"
+	.string "It's an EVO. BOOSTER. My GABITE\n"
+	.string "evolved early thanks to one.\p"
 	.string "It lets a POKéMON evolve right\n"
-	.string "away, whatever it needs.$"
+	.string "away, whatever it would need.\p"
+	.string "When to use it is up to you.\n"
+	.string "Some bonds grow best slowly.$"
 
 RustboroCity_Text_CynthiaGoodbye:
-	.string "Use it well. ROXANNE's team\n"
-	.string "loves the sand.\p"
-	.string "We will meet again.$"
+	.string "Don't let the sand wear you down.\n"
+	.string "ROXANNE won't hold back.\p"
+	.string "I'll be waiting further down the\n"
+	.string "road. The one to the CHAMPION.\p"
+	.string "We'll meet again. I'm sure of it.$"
