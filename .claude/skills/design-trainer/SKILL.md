@@ -21,16 +21,16 @@ Use one archetype from the `vgc-knowledge` skill as the plan and adapt it to the
 - **Leads are a pair.** They must threaten something on turn 1 that the player can see and answer.
 - **The AI is bad at**: defensive switching, saving Tera, coordinating targets, baiting Protect. **It is good at**: damage, KOs, speed
   control it can score, spread moves. So give it redundancy instead of finesse: two sources of speed control, good moves in every slot.
-- **Order**: positions 1 and 2 lead. The ace goes last with `Ace Pokemon`, or the last two with `Double Ace Pokemon`.
+- **Order**: positions 1 and 2 lead. The ace is symbolic only: no `Ace Pokemon` or `Double Ace Pokemon` flag, it may come out early (DESIGN.md, "Trainer aces").
 - **Spread moves must not kill the partner.** Earthquake, Surf, Discharge, Explosion: pair with immunity, resistance or Telepathy.
 - **Tera Type on one Pokémon only**, because in doubles the AI uses Tera at the first opportunity. Use that: a lead with Tera is an
   opening punch, a Tera ace is a finale. At most one Mega Stone.
 - **Moves** should be learnable in this ROM at that level. Exceptions are fine for signature bosses if they are intentional and documented.
   Setup moves, weather moves and Hidden Abilities are banned for the player only: trainers may use them freely.
 - **Items** scale with progress: none, berries, type boosters, then Sitrus, Focus Sash, Life Orb, Choice, Assault Vest. No duplicates on bosses.
-- **Levels**: the ace at the cap, the rest 1-3 below. Never above the cap.
+- **Levels**: every Pokémon at the level cap of that battle (DESIGN.md, "Trainer levels"). Never above the cap.
 - `AI: Double Trainer` for normal trainers, `Double Elite Trainer` for bosses.
-- No EVs. Natures are fine. IVs by trainer class (DESIGN.md); gym leaders always have 31 in every stat.
+- No EVs. Natures are fine. IVs by trainer class (DESIGN.md); gym leaders have 31 in every stat, optimized IVs (0 Atk on a special attacker) are allowed.
 
 ```
 === TRAINER_EXAMPLE_1 ===
