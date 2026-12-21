@@ -116,6 +116,8 @@ test of strength shortly before the Elite Four.
 Character: the same Cynthia as in Sinnoh (calm, curious about legends and the bond between people and Pokémon) with the same
 goal, but in Hoenn she is a challenger herself, collecting badges on her way to the Champion title, one step ahead of the player.
 In Rustboro she has just beaten Roxanne.
+Music: every Cynthia battle uses `MUS_VS_CYNTHIA` (chosen by her trainer pic in `GetBattleBGM`), her scripts play
+`MUS_ENCOUNTER_CYNTHIA`. `MUS_VS_CYNTHIA_CHAMPION` exists but is not used yet.
 1. In front of the Rustboro gym: when the player tries to enter, Cynthia comes out and challenges them. She already has a Gabite,
    because she used an Evo. Booster herself, so the player can evolve something before Roxanne.
    Team in code (`TRAINER_CYNTHIA_1`, Lv15): Roselia, Riolu, Togepi, Gabite as her symbolic ace. Gabite's Bulldoze hits her own

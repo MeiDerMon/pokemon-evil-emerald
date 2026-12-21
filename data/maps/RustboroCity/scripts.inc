@@ -1295,6 +1295,7 @@ RustboroCity_Text_YouCanHave2On2Battle:
 RustboroCity_EventScript_CynthiaTrigger::
 	lockall
 	goto_if_set FLAG_BADGE01_GET, RustboroCity_EventScript_CynthiaSkip
+	playbgm MUS_ENCOUNTER_CYNTHIA, FALSE
 	applymovement LOCALID_PLAYER, RustboroCity_Movement_PlayerBackAwayFromGym
 	waitmovement 0
 	opendoor 27, 19
@@ -1307,6 +1308,7 @@ RustboroCity_EventScript_CynthiaTrigger::
 	waitdooranim
 	msgbox RustboroCity_Text_CynthiaIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_CYNTHIA_1, RustboroCity_Text_CynthiaDefeat
+	playbgm MUS_ENCOUNTER_CYNTHIA, FALSE
 	msgbox RustboroCity_Text_CynthiaTakeBooster, MSGBOX_DEFAULT
 	giveitem ITEM_EVOLUTION_BOOSTER
 	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
@@ -1317,6 +1319,7 @@ RustboroCity_EventScript_CynthiaTrigger::
 	removeobject LOCALID_RUSTBORO_CYNTHIA
 	setflag FLAG_HIDE_RUSTBORO_CITY_CYNTHIA
 	setvar VAR_RUSTBORO_CYNTHIA_STATE, 1
+	fadedefaultbgm
 	releaseall
 	end
 
