@@ -389,7 +389,8 @@ def cmd_roles(d, a):
             why += [f"{nice(m)} {src[0]}" for m in ("MOVE_" + x for x in mvs) if m in d.moves and (src := knows_by(d, s, m, a.level))]
             if why:
                 rows.append(f"{nice(s)} ({', '.join(why[:3])})")
-        print(f"### {role}: {len(rows)}" + ("\n" + "; ".join(rows[:a.limit]) + (" ..." if len(rows) > a.limit else "") if rows else " -- nobody"))
+        note = " (trainers only: the player gets no weather moves or Hidden Abilities)" if role == "weather" else ""
+        print(f"### {role}{note}: {len(rows)}" + ("\n" + "; ".join(rows[:a.limit]) + (" ..." if len(rows) > a.limit else "") if rows else " -- nobody"))
 
 
 def cmd_find(d, a):

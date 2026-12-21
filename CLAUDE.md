@@ -28,10 +28,13 @@ python3 tools/evil/dex.py check-trainers --changed       # must print no ERROR b
 ## House rules (details in DESIGN.md)
 - Doubles only, wild battles included. Every trainer has `Double Battle: Yes`, at least 2 Pokémon, explicit levels and AI flags.
 - Gimmicks: Mega Evolution and Terastallization. No Z-Moves, no Dynamax.
-- Nuzlocke is an **optional mode chosen at New Game** (`FLAG_NUZLOCKE`). Nuzlocke code must be inert when the flag is off.
+- Nuzlocke is an **optional mode activated once, for good, in Oldale Town** (`FLAG_NUZLOCKE`). Nuzlocke code must be inert when the flag is off.
+- A static encounter replaces the normal encounter of its location.
+- The player gets no self-boosting status moves (Swords Dance, Calm Mind ...), no weather moves and no Hidden Abilities. Trainers may use all of them.
 - Moves keep upstream power and accuracy. The old "100 accuracy, less power" pass is being reverted: do not extend it.
 - Every protection move has 1 PP.
-- No EVs on either side. Hard level caps (`src/caps.c`).
+- No EVs on either side. Hard level caps (`src/caps.c`), reaching 100 at the Elite Four. Evolution and level-up move levels stay upstream
+  in the data and are mapped onto the cap curve by a conversion function in code.
 - Anything listed as an open question in DESIGN.md is the owner's call: ask, do not decide silently.
 
 ## Code rules
