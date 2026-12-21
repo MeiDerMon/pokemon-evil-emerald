@@ -5,6 +5,7 @@ RustboroCity_MapScripts::
 
 RustboroCity_OnTransition:
 	setflag FLAG_VISITED_RUSTBORO_CITY
+	setflag FLAG_HIDE_RUSTBORO_CITY_CYNTHIA
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_RUSTBORO_CITY_STATE, 6, RustboroCity_EventScript_HideMapNamePopup
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
@@ -1288,3 +1289,80 @@ RustboroCity_Text_YouCanHave2On2Battle:
 	.string "they'll both challenge you.\p"
 	.string "Don't you think it'd be cool if you\n"
 	.string "could beat two TRAINERS by yourself?$"
+
+@ Cynthia steps out of the gym the first time the player walks up to its door before badge 1.
+@ Saves that already have the badge only mark the event as done.
+RustboroCity_EventScript_CynthiaTrigger::
+	lockall
+	goto_if_set FLAG_BADGE01_GET, RustboroCity_EventScript_CynthiaSkip
+	applymovement LOCALID_PLAYER, RustboroCity_Movement_PlayerBackAwayFromGym
+	waitmovement 0
+	opendoor 27, 19
+	waitdooranim
+	clearflag FLAG_HIDE_RUSTBORO_CITY_CYNTHIA
+	addobject LOCALID_RUSTBORO_CYNTHIA
+	applymovement LOCALID_RUSTBORO_CYNTHIA, RustboroCity_Movement_CynthiaExitGym
+	waitmovement 0
+	closedoor 27, 19
+	waitdooranim
+	msgbox RustboroCity_Text_CynthiaIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_CYNTHIA_1, RustboroCity_Text_CynthiaDefeat
+	msgbox RustboroCity_Text_CynthiaTakeBooster, MSGBOX_DEFAULT
+	giveitem ITEM_EVOLUTION_BOOSTER
+	call_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	msgbox RustboroCity_Text_CynthiaGoodbye, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RUSTBORO_CYNTHIA, RustboroCity_Movement_CynthiaLeave
+	waitmovement 0
+	removeobject LOCALID_RUSTBORO_CYNTHIA
+	setflag FLAG_HIDE_RUSTBORO_CITY_CYNTHIA
+	setvar VAR_RUSTBORO_CYNTHIA_STATE, 1
+	releaseall
+	end
+
+RustboroCity_EventScript_CynthiaSkip::
+	setvar VAR_RUSTBORO_CYNTHIA_STATE, 1
+	releaseall
+	end
+
+RustboroCity_Movement_PlayerBackAwayFromGym:
+	lock_facing_direction
+	walk_down
+	unlock_facing_direction
+	step_end
+
+RustboroCity_Movement_CynthiaExitGym:
+	walk_down
+	step_end
+
+RustboroCity_Movement_CynthiaLeave:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+RustboroCity_Text_CynthiaIntro:
+	.string "Hold on a moment.\p"
+	.string "I'm CYNTHIA. I travel to study\n"
+	.string "the legends of POKéMON.\p"
+	.string "ROXANNE's GYM is fierce. A sand-\n"
+	.string "storm rages there all battle long.\p"
+	.string "My GABITE grew up early, thanks\n"
+	.string "to an EVO. BOOSTER.\p"
+	.string "Show me that you are ready!$"
+
+RustboroCity_Text_CynthiaDefeat:
+	.string "Splendid. You read the field\n"
+	.string "well.$"
+
+RustboroCity_Text_CynthiaTakeBooster:
+	.string "CYNTHIA: Take this EVO. BOOSTER.\p"
+	.string "It lets a POKéMON evolve right\n"
+	.string "away, whatever it needs.$"
+
+RustboroCity_Text_CynthiaGoodbye:
+	.string "Use it well. ROXANNE's team\n"
+	.string "loves the sand.\p"
+	.string "We will meet again.$"

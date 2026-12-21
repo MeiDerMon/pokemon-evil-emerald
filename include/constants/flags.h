@@ -56,7 +56,7 @@
 #define FLAG_NUZLOCKE                           0x22 // Set if Nuzlocke Mode is on
 #define FLAG_G_REPEL                            0x23 // Check if G Repel is on
 #define FLAG_HIDE_STATIC_LITTLEROOT_OUTCOVE     0x24 // Hide Static Encounters on Littleroot Outcove
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
+#define FLAG_HIDE_RUSTBORO_CITY_CYNTHIA         0x25 // Hides Cynthia outside the Rustboro gym (set on every map load)
 #define FLAG_UNUSED_0x026    0x26 // Unused Flag
 #define FLAG_UNUSED_0x027    0x27 // Unused Flag
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag
