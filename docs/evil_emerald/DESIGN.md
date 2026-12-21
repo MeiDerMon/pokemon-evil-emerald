@@ -12,6 +12,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Nuzlocke | Optional mode, enforced by the game (faints and encounters). Activated in Oldale Town, not at New Game. The choice is made once and is final. Dupes clause per evolution line, for both Pokémon of the wild pair. Shiny clause on. Fainted Pokémon go to a graveyard box. No Revives. Whiteout means game over, and the save stays locked | Decided |
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
+| Gimmick unlocks | The player gets the Mega Ring after Flannery (Flannery already Mega Evolves in her battle) and the Tera Orb after Winona (Winona already uses Tera). From Norman on, gym leaders have 2 gimmick uses per battle: 2 Megas, 1 Mega and 1 Tera, or 2 Teras, and a Mega Evolved Pokémon may also Terastallize. Norman uses no Tera yet. The player gets 2 uses per battle after Norman. Needs code: the engine allows one Mega and one Tera per trainer per battle, and blocks Tera on a Mega (`CanMegaEvolve` in `src/battle_util.c`, `CanTerastallize` in `src/battle_terastal.c`) | Decided |
 | Moves | Upstream power and accuracy (expansion 1.18.0). The earlier "100 accuracy, less power" pass is dropped | Decided, in code |
 | Generation | `GEN_LATEST` stays `GEN_9`: no Pokémon Champions move data or mechanics (`GEN_CHAMPIONS`, offered since 1.17) | Decided, in code |
 | Protection moves | 1 PP: Protect, Detect, Endure, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark. Wide Guard, Quick Guard, Mat Block and Crafty Shield keep their PP. Protect is in every level-up learnset at Lv12, or earlier where upstream has it | Decided, in code |
@@ -75,7 +76,8 @@ Old level caps in `src/caps.c` (the first flag not yet set decides):
 
 ### Gyms
 Gym leaders use Evo. Boosters too, so their Pokémon can be evolved earlier than the level allows (for example Roxanne's Gliscor).
-Field effects last the whole battle, for the gym trainers as well (stated by the owner for Roxanne; the other gyms are assumed the same
+Field effects last the whole battle, for the gym trainers as well. The player may overwrite a permanent terrain with their own terrain
+move. Sand Veil and Snow Cloak are allowed on trainers in permanent sand or snow, but used sparingly (stated by the owner for Roxanne; the other gyms are assumed the same
 until confirmed). Most are a per-trainer `Starting Status:` in `trainers.party` (`STARTING_STATUS_*`, `include/constants/battle.h`).
 
 | Badge | Leader | Type | Field effect | Engine |
@@ -90,11 +92,14 @@ until confirmed). Most are a per-trainer `Starting Status:` in `trainers.party` 
 | 8 | Juan | Water | Rain | `STARTING_STATUS_WEATHER_RAIN` |
 
 ### Cynthia
-Three battles, each won battle gives one Evo. Booster.
+Five battles. The first three each give one Evo. Booster, the fourth gives the Booster Energy (so it is after badge 5), the fifth is a
+test of strength shortly before the Elite Four.
 1. In front of the Rustboro gym: when the player tries to enter, Cynthia comes out and challenges them. She already has a Gabite,
    because she used an Evo. Booster herself, so the player can evolve something before Roxanne.
 2. Fallarbor Town.
 3. Not decided yet.
+4. Not decided yet (after badge 5).
+5. Shortly before the Elite Four.
 
 ### Mini bosses
 New mini bosses get their own level-cap milestones. Ideas so far: Shelly in Meteor Falls, Steven in Granite Cave 1F (back). More come
@@ -102,7 +107,7 @@ from sprint planning. Badge 4 to 5 (cap 29 to 43) has no story battle in between
 
 ### League
 1. **Gym leader gauntlet** before the Elite Four: the player beats every gym leader again in double battles against two leaders at once.
-   The engine splits the enemy party between two trainers, so each leader brings 3 Pokémon unless code changes that.
+   Each leader brings 3 Pokémon (the engine splits the enemy party between two trainers, so this needs no code).
 2. **Elite Four and Champion**: each has 2 teams, one chosen at random per run (32 combinations). The roll is made once and stored, so a
    soft reset cannot change it. A hint in the Pokémon Center before the Elite Four tells the player which combination this run has.
 
@@ -147,7 +152,8 @@ First the structure of the whole game, then one sprint per badge.
 5. **Engine and early game**: wild doubles (`WE_FLAG_FORCE_DOUBLE_WILD` in `include/config/wild_encounter.h` set to `FLAG_ALWAYS_SET`;
    Poké Balls stay blocked while two wild Pokémon are alive, `GetBallThrowableState` in `src/item_use.c`, which is intended), Nuzlocke logic
    and its activation in Oldale, static encounter logic, Running Shoes, starter duo choice, Poké Balls, May and the Pokédex in Oldale,
-   optional tutorial, Evo. Booster changed to work on any species. For every skipped event, check that every flag later events need is still
+   optional tutorial, Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
+   as a starting status for Winona, random Elite Four teams. For every skipped event, check that every flag later events need is still
    set (for example Wally). Trees in Littleroot Outcove without collision: the owner does this in Porymap.
 
 **Phase 2: one sprint per badge**, in this order inside each sprint (step 0: the owner adapts the overworld maps in Porymap first). Redesigns of weak Pokémon come up here, from the encounter lists and
@@ -166,11 +172,8 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    encounter, and no starter from the Treecko or Bulbasaur lines, so there are no dupes with the Littleroot Outcove static.
 2. **Battle style in trainer battles.** The default style is Shift. Run & Bun forces Set. Same here, at least in Nuzlocke mode?
    (The Bag part is decided, see Rules.)
-3. **Cynthia's third battle**: where?
-4. **Gym leader gauntlet**: 3 Pokémon per leader (engine default) or 6 per leader (needs code, 12 against 6)? Which leaders are paired?
-5. **Evasion in permanent weather**: Sand Veil and Snow Cloak on bosses in permanent sand or snow make losses depend on misses. Allowed
-   or banned for trainers?
-6. **Permanent terrain**: may the player overwrite Electric or Psychic Terrain with their own terrain move (terrain moves are allowed)?
+3. **Cynthia's third and fourth battle**: where?
+4. **Gym leader gauntlet**: which leaders are paired?
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
@@ -182,7 +185,7 @@ Remove an entry when it is fixed.
    assert. `LittlerootTown_EventScript_HowdyGaudi` starts `TRAINER_CYNTHIA_1` instead, and no map object uses that script.
 4. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
    upstream (Littleroot, respawn in the player's house).
-5. No script gives the player a Tera Orb, N. Candy, Status Powder or Evo. Booster.
+5. No script gives the player a Tera Orb, Mega Ring, N. Candy, Status Powder or Evo. Booster (planned: see Gimmick unlocks and Cynthia).
 6. **Upstream tests that fail by design**: for example five Protect tests, because they use Protect more than once per battle.
 7. **Rare Candy and Exp. Candies show the N Candy menu** ("Single Level / Level Cap"): `ItemUseCB_RareCandy` (`src/party_menu.c`)
    asks whenever `candyChoice` is -1, without checking for `EXP_N`. Found by reading the code, not in game.
