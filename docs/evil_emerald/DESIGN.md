@@ -117,7 +117,8 @@ test of strength shortly before the Elite Four.
    because she used an Evo. Booster herself, so the player can evolve something before Roxanne.
    Team in code (`TRAINER_CYNTHIA_1`, Lv15): Roselia, Riolu, Togepi, Gabite as her symbolic ace. Gabite's Bulldoze hits her own
    partners on purpose. Several moves are not learnable at Lv15 (intended, `check-trainers` warns). The event at the gym door is
-   not built yet (after the owner's Rustboro map).
+   in code: stepping in front of the door before badge 1 starts it once (`RustboroCity_EventScript_CynthiaTrigger`,
+   `VAR_RUSTBORO_CYNTHIA_STATE`, `FLAG_HIDE_RUSTBORO_CITY_CYNTHIA`); after the win she gives the first Evo. Booster.
 2. Fallarbor Town.
 3. Not decided yet.
 4. Not decided yet (after badge 5).
@@ -212,7 +213,7 @@ Remove an entry when it is fixed.
    assert. `LittlerootTown_EventScript_HowdyGaudi` starts `TRAINER_CYNTHIA_1` instead, and no map object uses that script.
 4. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
    upstream (Littleroot, respawn in the player's house).
-5. No script gives the player a Tera Orb, Mega Ring, N. Candy, Status Powder or Evo. Booster (planned: see Gimmick unlocks and Cynthia).
+5. No script gives the player a Tera Orb, Mega Ring, N. Candy or Status Powder (planned: see Gimmick unlocks). Only Cynthia 1 gives an Evo. Booster so far.
 
 Test baseline: the full `make check` has no failing test. Upstream tests that clash with the rules above are adapted to them, not
 listed as failing: protection moves get more PP with `MovesWithPP`, Exp. tests set `FLAG_IS_CHAMPION` (level cap 100) and expect
