@@ -5971,7 +5971,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
             cannotUseEffect = ExecuteTableBasedItemEffect(mon, ITEM_RARE_CANDY, (enum PartySlot)gPartyMenu.slotId, 0);
             BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
         }
-        else if (gPartyMenu.candyChoice == -1)
+        else if (gPartyMenu.candyChoice == -1 && holdEffectParam == EXP_N)
         {
             PlaySE(SE_SELECT);
             DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_ITEM);
