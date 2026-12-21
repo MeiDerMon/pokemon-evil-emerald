@@ -28,9 +28,9 @@ Use one archetype from the `vgc-knowledge` skill as the plan and adapt it to the
 - **Moves** should be learnable in this ROM at that level. Exceptions are fine for signature bosses if they are intentional and documented.
   Setup moves, weather moves and Hidden Abilities are banned for the player only: trainers may use them freely.
 - **Items** scale with progress: none, berries, type boosters, then Sitrus, Focus Sash, Life Orb, Choice, Assault Vest. No duplicates on bosses.
-- **Levels**: the ace at the cap, the rest 1-3 below. Never above the cap.
+- **Levels**: every Pokémon at the level cap of that battle (DESIGN.md, "Trainer levels"). Never above the cap.
 - `AI: Double Trainer` for normal trainers, `Double Elite Trainer` for bosses.
-- No EVs. Natures are fine. IVs by trainer class (DESIGN.md); gym leaders always have 31 in every stat.
+- No EVs. Natures are fine. IVs by trainer class (DESIGN.md); gym leaders have 31 in every stat, optimized IVs (0 Atk on a special attacker) are allowed.
 
 ```
 === TRAINER_EXAMPLE_1 ===
