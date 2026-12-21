@@ -159,7 +159,7 @@ def load():
     files = [p for d in ("src/data/pokemon", "include/config") for p in sorted((ROOT / d).rglob("*.h"))]
     files += [ROOT / "src/data" / f for f in ("moves_info.h", "types_info.h", "wild_encounters.json")]
     files += [ROOT / "include/constants" / f for f in ("species.h", "items.h", "tms_hms.h")]
-    files += [ROOT / "src/data/pokemon/teachable_learnsets.h", Path(__file__)]
+    files += [ROOT / "src/data/pokemon/teachable_learnsets.h", ROOT / "src/caps.c", Path(__file__)]
     key = hashlib.md5("".join(f"{p}{p.stat().st_mtime_ns}" for p in files if p.exists()).encode()).hexdigest()
     cache = Path(tempfile.gettempdir()) / f"evil_dex_{key}.pkl"
     if cache.exists():
@@ -167,6 +167,21 @@ def load():
     db = build()
     cache.write_bytes(pickle.dumps(db))
     return db
+
+
+def scaled_level(level, _pts=[]):
+    """The level at which an upstream evolution or level-up move happens in this ROM: GetScaledLevel in src/caps.c."""
+    if not _pts:
+        caps = (ROOT / "src/caps.c").read_text()
+        on = re.search(r"#define B_LEVEL_SCALING\s+TRUE", (ROOT / "include/config/caps.h").read_text())
+        table = re.search(r"sLevelScaling\[\]\[2\] =\s*\{(.*?)\};", caps, re.S)[1] if on else "{1, 1}, {MAX_LEVEL, MAX_LEVEL}"
+        _pts += [tuple(100 if x == "MAX_LEVEL" else int(x) for x in p) for p in re.findall(r"\{(\w+), (\w+)\}", table)]
+    if level <= 1:
+        return level
+    for (ol, nl), (oh, nh) in zip(_pts, _pts[1:]):
+        if level <= oh:
+            return nl + ((level - ol) * (nh - nl) * 2 + (oh - ol)) // (2 * (oh - ol))
+    return 100
 
 
 def build():
@@ -184,7 +199,8 @@ def build():
     text = cpp(f"data/pokemon/level_up_learnsets/gen_{min(gen, 9)}.h", "data/pokemon/egg_moves.h",
                "data/pokemon/species_info.h")
     arrays = {m[1]: m[2] for m in re.finditer(r"\b(s\w+(?:LevelUp|EggMove)Learnset)\[\]\s*=\s*\{(.*?)\};", text, re.S)}
-    level = {k: [(int(lv), mv) for mv, lv in re.findall(r"\.move = (MOVE_\w+), \.level = *(\d+)", v)] for k, v in arrays.items()}
+    level = {k: [(scaled_level(int(lv)), mv) for mv, lv in re.findall(r"\.move = (MOVE_\w+), \.level = *(\d+)", v)]
+             for k, v in arrays.items()}
 
     teach = defaultdict(set)
     gen_h = ROOT / "src/data/pokemon/teachable_learnsets.h"
@@ -202,7 +218,7 @@ def build():
             continue
         tk = f.get("teachableLearnset")
         types = list(dict.fromkeys(short(t) for t in names(f.get("types"), "TYPE_")))
-        evos = [(short(a), b, c) for a, b, c in
+        evos = [(short(a), str(scaled_level(int(b))) if a.startswith("EVO_LEVEL") and b.isdigit() else b, c) for a, b, c in
                 re.findall(r"\{\s*(EVO_\w+)\s*,\s*([\w]+)\s*,\s*(SPECIES_\w+)", f.get("evolutions", ""))]
         mons[k] = {"stats": [value(f.get(x)) for x in FIELDS], "types": types,
                    "abilities": [short(a) for a in names(f.get("abilities"), "ABILITY_")],

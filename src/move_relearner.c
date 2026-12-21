@@ -3,6 +3,7 @@
 #include "battle.h"
 #include "battle_util.h"
 #include "bg.h"
+#include "caps.h"
 #include "chooseboxmon.h"
 #include "contest_effect.h"
 #include "data.h"
@@ -922,7 +923,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
 
         for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
         {
-            if (learnset[i].level > level)
+            if (GetScaledLevel(learnset[i].level) > level)
                 break;
 
             if (BoxMonKnowsMove(mon, learnset[i].move))
@@ -1044,7 +1045,7 @@ static bool32 HasRelearnerLevelUpMoves(struct BoxPokemon *boxMon)
 
         for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
         {
-            if (learnset[i].level > level)
+            if (GetScaledLevel(learnset[i].level) > level)
                 break;
 
             if (!BoxMonKnowsMove(boxMon, learnset[i].move))
