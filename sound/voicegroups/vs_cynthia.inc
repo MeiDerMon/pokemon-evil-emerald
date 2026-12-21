@@ -12,8 +12,8 @@ voice_group vs_cynthia
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	@ 5 - Electric Piano 2
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_detuned_ep1_low, 255, 249, 0, 165
+	@ 5 - Electric Piano 2, one octave down (base key 72): the MIDI runs it up to note 97
+	voice_directsound 72, 0, DirectSoundWaveData_sd90_classical_detuned_ep1_low, 255, 249, 0, 165
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -101,8 +101,8 @@ voice_group vs_cynthia
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 0, 255, 127
 	@ 77 - Shakuhachi
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 0, 255, 204
-	@ 78 - Whistle, one octave down (base key 72): the MIDI runs it up to note 106
-	voice_directsound 72, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127
+	@ 78 - Whistle -> flute (the whistle sample is shrill), one octave down (base key 72): the MIDI runs it up to note 106
+	voice_directsound 72, 0, DirectSoundWaveData_sc88pro_flute, 255, 0, 255, 127
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	@ 81 - Sawtooth Lead -> square wave sample
