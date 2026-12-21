@@ -4184,6 +4184,8 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_VS_GYM_LEADER)            \
     X(MUS_VS_CHAMPION)              \
     X(MUS_VS_CYNTHIA_CHAMPION)      \
+    X(MUS_VS_CYNTHIA)               \
+    X(MUS_ENCOUNTER_CYNTHIA)        \
     X(MUS_VS_REGI)                  \
     X(MUS_VS_KYOGRE_GROUDON)        \
     X(MUS_VS_RIVAL)                 \
