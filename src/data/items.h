@@ -15138,8 +15138,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Bug Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Bug."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15155,8 +15155,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dark Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Dark."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15172,8 +15172,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dragon Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Dragon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15189,8 +15189,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Electric Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Electric."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15206,8 +15206,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fairy Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Fairy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15223,8 +15223,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fighting Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Fighting."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15240,8 +15240,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Fire Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Fire."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15257,8 +15257,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Flying Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Flying."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15274,8 +15274,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ghost Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Ghost."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15291,8 +15291,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Grass Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Grass."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15308,8 +15308,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ground Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Ground."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15325,8 +15325,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Ice Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Ice."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15342,8 +15342,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Normal Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Normal."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15359,8 +15359,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Poison Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Poison."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15376,9 +15376,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Psychic Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
-            "to Psychich."),
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
+            "to Psychic."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
         .type = ITEM_USE_PARTY_MENU,
@@ -15393,8 +15393,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rock Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Rock."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15410,8 +15410,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Steel Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Steel."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15427,8 +15427,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Water Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Water."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,
@@ -15866,8 +15866,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Stellar Tera Shard"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A shard that changes\n"
-            "a Pokémon's Tera Type\n"
+            "Changes the Tera\n"
+            "Type of a Pokémon\n"
             "to Stellar."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TERA_SHARD,

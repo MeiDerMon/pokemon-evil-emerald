@@ -136,7 +136,7 @@ SINGLE_BATTLE_TEST("Throat Spray does not activate if move fails")
         ASSUME(IsSoundMove(MOVE_PARTING_SHOT) == TRUE);
         ASSUME(IsSoundMove(MOVE_TORCH_SONG) == TRUE);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_PROTECT, 5}, {MOVE_CELEBRATE, 40}); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_PARTING_SHOT); }
 	TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE);  }

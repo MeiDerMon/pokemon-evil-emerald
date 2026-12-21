@@ -995,7 +995,7 @@ SINGLE_BATTLE_TEST("Protect may fail if used consecutively - 2nd time has 1/2 or
     u32 numRolls = (B_PROTECT_FAILURE_RATE < GEN_5 ? 2 : 3);
     PASSES_RANDOMLY(1, numRolls, RNG_PROTECT_FAIL);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_PROTECT, 10}); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
@@ -1011,7 +1011,7 @@ SINGLE_BATTLE_TEST("Protect may fail if used consecutively - 3rd time has 1/4 or
     u32 numRolls = (B_PROTECT_FAILURE_RATE < GEN_5 ? 4 : 9);
     PASSES_RANDOMLY(1, numRolls, RNG_PROTECT_FAIL);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_PROTECT, 10}); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
@@ -1029,7 +1029,7 @@ SINGLE_BATTLE_TEST("Protect may fail if used consecutively - 4th time has 1/8 or
     u32 numRolls = (B_PROTECT_FAILURE_RATE < GEN_5 ? 8 : 27);
     PASSES_RANDOMLY(1, numRolls, RNG_PROTECT_FAIL);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_PROTECT, 10}); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
@@ -1049,7 +1049,7 @@ SINGLE_BATTLE_TEST("Protect doesn't fail if used consecutively if broken by Fein
     PASSES_RANDOMLY(1, 1, RNG_PROTECT_FAIL);
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_FEINT, MOVE_EFFECT_FEINT));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_PROTECT, 10}); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); MOVE(opponent, MOVE_FEINT); }

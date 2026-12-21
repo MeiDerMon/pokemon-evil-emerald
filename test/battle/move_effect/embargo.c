@@ -80,6 +80,7 @@ WILD_BATTLE_TEST("Embargo doesn't block held item effects that affect effort val
         ASSUME(gItemsInfo[ITEM_POWER_WEIGHT].holdEffectParam != 0);
         ASSUME(gItemsInfo[ITEM_POWER_WEIGHT].secondaryId == STAT_HP);
         ASSUME(gSpeciesInfo[SPECIES_CATERPIE].evYield_HP == 1);
+        ASSUME(B_EV_CAP_TYPE != EV_CAP_NO_GAIN);
     } WHEN {
         TURN { MOVE(opponent, MOVE_EMBARGO); MOVE(player, MOVE_SCRATCH); }
     } SCENE {

@@ -93,7 +93,7 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will deal double damage if user failed a Pr
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_STOMPING_TANTRUM, 10}, {MOVE_PROTECT, 5}); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); }

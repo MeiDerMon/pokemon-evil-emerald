@@ -369,9 +369,9 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update leech seed position")
         HP_BAR(playerLeft);
         HP_BAR(opponentLeft);
 
-        MESSAGE("The opposing Ralts used Ally Switch!");
+        MESSAGE("The opposing Ralts♀ used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, opponentRight);
-        MESSAGE("The opposing Ralts and the opposing Bulbasaur switched places!");
+        MESSAGE("The opposing Ralts♀ and the opposing Bulbasaur switched places!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_LEECH_SEED_DRAIN, playerLeft);
         HP_BAR(playerLeft);
         HP_BAR(opponentLeft); // Ralts now gets hp gain
@@ -508,9 +508,9 @@ DOUBLE_BATTLE_TEST("Ally Switch updates attract battler")
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_INFATUATION, playerLeft);
         MESSAGE("Wobbuffet fell in love!");
         // turn 2
-        MESSAGE("The opposing Ralts used Ally Switch!");
+        MESSAGE("The opposing Ralts♀ used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, opponentRight);
-        MESSAGE("The opposing Ralts and the opposing Clefairy switched places!");
+        MESSAGE("The opposing Ralts♀ and the opposing Clefairy switched places!");
         // turn 3
         MESSAGE("Wobbuffet is in love with the opposing Clefairy!"); // tracks attract battler
     }
