@@ -93,21 +93,43 @@ Double Battle: Yes
 AI: Double Elite Trainer
 Mugshot: Pink
 
-Sealeo
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Encore
-- Body Slam
-- Hail
-- Ice Ball
+Roselia @ Black Sludge
+Ability: Poison Point
+Level: 15
+Calm Nature
+IVs: 0 Atk
+- Magical Leaf
+- Charm
+- Leech Seed
+- Stun Spore
 
-Glalie
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Light Screen
-- Crunch
-- Icy Wind
-- Ice Beam
+Riolu @ Focus Sash
+Ability: Inner Focus
+Level: 15
+Adamant Nature
+- Metal Claw
+- Rock Smash
+- Quick Attack
+- Rock Tomb
+
+Togepi @ Eviolite
+Ability: Super Luck
+Level: 15
+Calm Nature
+IVs: 0 Atk
+- Life Dew
+- Charm
+- Draining Kiss
+- Thunder Wave
+
+Gabite @ Yache Berry
+Ability: Rough Skin
+Level: 15
+Jolly Nature
+- Bulldoze
+- Scale Shot
+- Rock Tomb
+- Metal Claw
 
 === TRAINER_SAWYER_1 ===
 Name: SAWYER
