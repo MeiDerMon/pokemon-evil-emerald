@@ -1,5 +1,6 @@
 @ Voicegroup for "Encounter Cynthia" (mus_encounter_cynthia.mid).
 @ Slots follow the General MIDI program numbers used in the MIDI, like the vanilla voicegroups.
+@ The MIDI's bass track (track 4) uses slot 3 throughout.
 @ All other slots are unused placeholders.
 
 	.align 2
@@ -8,8 +9,8 @@ voice_group encounter_cynthia
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	@ 2 - Electric Grand Piano -> piano
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
-	@ 3 - Honky-tonk Piano -> piano
-	voice_keysplit voicegroup_piano_keysplit, keysplit_piano
+	@ 3 - Honky-tonk Piano -> single low piano sample: the bass line goes below the piano keysplit (starts at note 36)
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_piano1_48, 255, 252, 0, 239
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0

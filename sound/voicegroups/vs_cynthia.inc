@@ -1,6 +1,7 @@
 @ Voicegroup for "vs Cynthia" (mus_vs_cynthia.mid).
 @ Slots follow the General MIDI program numbers used in the MIDI, like the vanilla voicegroups.
 @ Slot 1 holds the drum kit because the MIDI selects program 1 on its drum channel.
+@ Drum notes 35 and 52 were moved to 36 and 57 in the MIDI: rs_drumset starts at 36 and has no 52.
 @ All other slots are unused placeholders.
 
 	.align 2
@@ -26,8 +27,8 @@ voice_group vs_cynthia
 	@ 16 - Drawbar Organ
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 165
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	@ 18 - Rock Organ
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 210
+	@ 18 - Rock Organ, one octave down (base key 72): the MIDI runs it up to note 96
+	voice_directsound 72, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 210
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	@ 20 - Reed Organ -> church organ sample
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_church_organ3_low, 255, 76, 154, 188
@@ -100,8 +101,8 @@ voice_group vs_cynthia
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 0, 255, 127
 	@ 77 - Shakuhachi
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 0, 255, 204
-	@ 78 - Whistle
-	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127
+	@ 78 - Whistle, one octave down (base key 72): the MIDI runs it up to note 106
+	voice_directsound 72, 0, DirectSoundWaveData_sd90_classical_whistle, 255, 0, 255, 127
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	@ 81 - Sawtooth Lead -> square wave sample
