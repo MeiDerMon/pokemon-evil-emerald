@@ -47,6 +47,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Static vs. route | A static replaces the normal encounter of its location: the player chooses on purpose between the static and the wild Pokémon. In Nuzlocke mode the first battle at the location decides: afterwards the other one cannot be caught. The static can still be fought, but balls no longer work. A failed catch or fleeing from the static also uses up the encounter. Design rule: the static is stronger than the rest of the route, but not an obvious pick every run takes. Counterweights are, for example, weak early and strong only later, or a type the player often already has | Decided |
 | Trainers | Every trainer is a mandatory battle: they block the path physically (map changes by the owner in Porymap). Every trainer gets a completely new team with gimmicks, themes and creative team building. Every gym leader has 6 Pokémon | Decided |
 | Field items | Consumable items found on the maps are replaced by useful held items. TMs, berries and key items stay. The TM list itself is adjusted too (no weather moves; details later) | Decided |
+| HM disks | The player needs no Pokémon that knows a field move. Each HM has a key item disk that summons a fixed Pokémon to use the move: Cut Shiftry, Rock Smash Lucario, Strength Hariyama, Flash Jirachi, Surf Wailord, Waterfall Milotic, Dive Relicanth, Fly Altaria. The disk and the HM item are given together, where the HM is given today, and the badge requirements stay. The HM moves stay learnable from the reusable HM items and can be forgotten. If a party Pokémon knows the move, it is shown instead of the disk Pokémon. Surf and Fly keep the generic surf blob and bird in the overworld. Disks work in Nuzlocke mode too: the summoned Pokémon is no encounter and no party member. The owner draws the disk item icons | Decided |
 
 New level caps (curve A, decided). Extra milestones between badge 5 and the League (rivals, mini bosses) come from sprint planning.
 Not in code yet: `src/caps.c` still has the old values below.
@@ -156,6 +157,14 @@ First the structure of the whole game, then one sprint per badge.
    as a starting status for Winona, random Elite Four teams, and AI Tera timing in doubles (today the first Pokémon with a Tera Type uses it
    as soon as it attacks, see ENGINE_NOTES.md), so that 2 gimmick uses are not spent on the leads. For every skipped event, check that every flag later events need is still
    set (for example Wally). Trees in Littleroot Outcove without collision: the owner does this in Porymap.
+6. **HM disks** (see Rules): 8 key items appended after `ITEM_EVOLUTION_BOOSTER` in `include/constants/items.h` (no existing
+   item ID moves, old saves keep loading), registerable to Select, icons from the owner. Code: a fallback to the disk in
+   `ScrCmd_checkfieldmove` (`src/scrcmd.c`, covers Cut, Rock Smash, Strength, Waterfall, Dive) and in `PartyHasMonWithSurf`
+   (`src/field_player_avatar.c`, Surf from the A button and the party menu); the banner shows the disk species through
+   `FLDEFF_FIELD_MOVE_SHOW_MON` (`src/field_effect.c`), which takes a species, instead of a party slot. Fly and Flash get an
+   out-of-battle use function in `src/item_use.c`, because they can only be started from the party menu today. Badge checks
+   reuse `IsFieldMoveUnlocked` (`src/field_move.c`). Scripts that give the HMs (Rustboro Cutter's House, Granite Cave 1F,
+   Mauville House 1, Rusturf Tunnel, Petalburg Wally's House, Route 119, Mossdeep Steven's House, Sootopolis) also give the disk.
 
 **Phase 2: one sprint per badge**, in this order inside each sprint (step 0: the owner adapts the overworld maps in Porymap first). Redesigns of weak Pokémon come up here, from the encounter lists and
 teams, judged in the context of these rules (doubles, no EVs, no setup or weather moves, no hidden abilities, new levels) with `dex.py` data.
