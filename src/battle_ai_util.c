@@ -1821,12 +1821,12 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
         indexAbility = GetSpeciesAbility(gBattleMons[battlerId].species, abilityIndex);
         if (indexAbility != ABILITY_NONE)
         {
-            abilityAiRatings[numValidAbilities] = gAbilitiesInfo[indexAbility].aiRating;
+            abilityAiRatings[numValidAbilities] = max(gAbilitiesInfo[indexAbility].aiRating, 0); // Weights must not be negative
             validAbilities[numValidAbilities++] = indexAbility;
         }
     }
 
-    if (numValidAbilities > 0 && IsAiBattlerPredictingAbility(battlerId))
+    if (abilityAiRatings[0] + abilityAiRatings[1] + abilityAiRatings[2] > 0 && IsAiBattlerPredictingAbility(battlerId))
         return validAbilities[RandomWeighted(RNG_AI_PREDICT_ABILITY, abilityAiRatings[0], abilityAiRatings[1], abilityAiRatings[2])];
 
     if (numValidAbilities > 0)
