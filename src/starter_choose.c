@@ -26,8 +26,9 @@
 
 #define STARTER_MON_COUNT   3
 
-// Position of the sprite of the selected starter Pokémon
-#define STARTER_PKMN_POS_X (DISPLAY_WIDTH / 2)
+// Position of the sprites of the selected starter duo
+#define STARTER_PKMN_POS_X (DISPLAY_WIDTH / 2 - 32)
+#define STARTER_PARTNER_POS_X (DISPLAY_WIDTH / 2 + 32)
 #define STARTER_PKMN_POS_Y 64
 
 #define TAG_POKEBALL_SELECT 0x1000
@@ -44,7 +45,9 @@ static void Task_DeclineStarter(u8 taskId);
 static void Task_MoveStarterChooseCursor(u8 taskId);
 static void Task_CreateStarterLabel(u8 taskId);
 static void CreateStarterPokemonLabel(u8 selection);
-static u8 CreatePokemonFrontSprite(enum Species species, u8 x, u8 y);
+static u8 CreatePokemonFrontSprite(enum Species species, u8 x, u8 y, u8 paletteSlot);
+static void CreateStarterSprites(enum Species species, u8 selection, s16 targetX, u8 paletteSlot, s16 *pkmnSpriteId, s16 *circleSpriteId);
+static void DestroyStarterSprites(u8 pkmnSpriteId, u8 circleSpriteId);
 static void SpriteCB_SelectionHand(struct Sprite *sprite);
 static void SpriteCB_Pokeball(struct Sprite *sprite);
 static void SpriteCB_StarterPokemon(struct Sprite *sprite);
@@ -111,14 +114,22 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
 };
 
 #define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_ARON)
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_RALTS)
-#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_WEEDLE )
+#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_WEEDLE)
+#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_RALTS)
 
+// Each starter beats the one before it, because the rival takes the duo after the player's
 static const u16 sStarterMon[STARTER_MON_COUNT] =
 {
     GRASS_STARTER,
     FIRE_STARTER,
     WATER_STARTER,
+};
+
+static const u16 sStarterPartner[STARTER_MON_COUNT] =
+{
+    SPECIES_BELLSPROUT,
+    SPECIES_MAREEP,
+    SPECIES_STARLY,
 };
 
 static const struct BgTemplate sBgTemplates[3] =
@@ -354,6 +365,13 @@ u16 GetStarterPokemon(u16 chosenStarterId)
     return sStarterMon[chosenStarterId];
 }
 
+u16 GetStarterPartner(u16 chosenStarterId)
+{
+    if (chosenStarterId >= STARTER_MON_COUNT)
+        chosenStarterId = 0;
+    return sStarterPartner[chosenStarterId];
+}
+
 static void VblankCB_StarterChoose(void)
 {
     LoadOam();
@@ -365,6 +383,11 @@ static void VblankCB_StarterChoose(void)
 #define tStarterSelection   data[0]
 #define tPkmnSpriteId       data[1]
 #define tCircleSpriteId     data[2]
+#define tPartnerSpriteId    data[3]
+#define tPartnerCircleId    data[4]
+
+// Data for SpriteCB_StarterPokemon
+#define sTargetX data[0]
 
 // Data for sSpriteTemplate_Pokeball
 #define sTaskId data[0]
@@ -486,20 +509,9 @@ static void Task_HandleStarterChooseInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON))
     {
-        u8 spriteId;
-
         ClearStarterLabel();
-
-        // Create white circle background
-        spriteId = CreateSprite(&sSpriteTemplate_StarterCircle, sPokeballCoords[selection][0], sPokeballCoords[selection][1], 1);
-        gTasks[taskId].tCircleSpriteId = spriteId;
-
-        // Create Pokémon sprite
-        spriteId = CreatePokemonFrontSprite(GetStarterPokemon(gTasks[taskId].tStarterSelection), sPokeballCoords[selection][0], sPokeballCoords[selection][1]);
-        gSprites[spriteId].affineAnims = &sAffineAnims_StarterPokemon;
-        gSprites[spriteId].callback = SpriteCB_StarterPokemon;
-
-        gTasks[taskId].tPkmnSpriteId = spriteId;
+        CreateStarterSprites(GetStarterPokemon(selection), selection, STARTER_PKMN_POS_X, 14, &gTasks[taskId].tPkmnSpriteId, &gTasks[taskId].tCircleSpriteId);
+        CreateStarterSprites(GetStarterPartner(selection), selection, STARTER_PARTNER_POS_X, 13, &gTasks[taskId].tPartnerSpriteId, &gTasks[taskId].tPartnerCircleId);
         gTasks[taskId].func = Task_WaitForStarterSprite;
     }
     else if (JOY_NEW(DPAD_LEFT) && selection > 0)
@@ -514,10 +526,33 @@ static void Task_HandleStarterChooseInput(u8 taskId)
     }
 }
 
+static void CreateStarterSprites(enum Species species, u8 selection, s16 targetX, u8 paletteSlot, s16 *pkmnSpriteId, s16 *circleSpriteId)
+{
+    // Create white circle background
+    *circleSpriteId = CreateSprite(&sSpriteTemplate_StarterCircle, sPokeballCoords[selection][0], sPokeballCoords[selection][1], 1);
+    gSprites[*circleSpriteId].sTargetX = targetX;
+
+    // Create Pokémon sprite
+    *pkmnSpriteId = CreatePokemonFrontSprite(species, sPokeballCoords[selection][0], sPokeballCoords[selection][1], paletteSlot);
+    gSprites[*pkmnSpriteId].affineAnims = &sAffineAnims_StarterPokemon;
+    gSprites[*pkmnSpriteId].callback = SpriteCB_StarterPokemon;
+    gSprites[*pkmnSpriteId].sTargetX = targetX;
+}
+
+static void DestroyStarterSprites(u8 pkmnSpriteId, u8 circleSpriteId)
+{
+    FreeOamMatrix(gSprites[pkmnSpriteId].oam.matrixNum);
+    FreeAndDestroyMonPicSprite(pkmnSpriteId);
+
+    FreeOamMatrix(gSprites[circleSpriteId].oam.matrixNum);
+    DestroySprite(&gSprites[circleSpriteId]);
+}
+
 static void Task_WaitForStarterSprite(u8 taskId)
 {
     if (gSprites[gTasks[taskId].tCircleSpriteId].affineAnimEnded &&
         gSprites[gTasks[taskId].tCircleSpriteId].x == STARTER_PKMN_POS_X &&
+        gSprites[gTasks[taskId].tPartnerCircleId].x == STARTER_PARTNER_POS_X &&
         gSprites[gTasks[taskId].tCircleSpriteId].y == STARTER_PKMN_POS_Y)
     {
         gTasks[taskId].func = Task_AskConfirmStarter;
@@ -536,8 +571,6 @@ static void Task_AskConfirmStarter(u8 taskId)
 
 static void Task_HandleConfirmStarterInput(u8 taskId)
 {
-    u8 spriteId;
-
     switch (Menu_ProcessInputNoWrapClearOnChoose())
     {
     case 0:  // YES
@@ -549,13 +582,8 @@ static void Task_HandleConfirmStarterInput(u8 taskId)
     case 1:  // NO
     case MENU_B_PRESSED:
         PlaySE(SE_SELECT);
-        spriteId = gTasks[taskId].tPkmnSpriteId;
-        FreeOamMatrix(gSprites[spriteId].oam.matrixNum);
-        FreeAndDestroyMonPicSprite(spriteId);
-
-        spriteId = gTasks[taskId].tCircleSpriteId;
-        FreeOamMatrix(gSprites[spriteId].oam.matrixNum);
-        DestroySprite(&gSprites[spriteId]);
+        DestroyStarterSprites(gTasks[taskId].tPkmnSpriteId, gTasks[taskId].tCircleSpriteId);
+        DestroyStarterSprites(gTasks[taskId].tPartnerSpriteId, gTasks[taskId].tPartnerCircleId);
         gTasks[taskId].func = Task_DeclineStarter;
         break;
     }
@@ -568,15 +596,13 @@ static void Task_DeclineStarter(u8 taskId)
 
 static void CreateStarterPokemonLabel(u8 selection)
 {
-    u8 categoryText[32];
     struct WindowTemplate winTemplate;
-    const u8 *speciesName;
+    const u8 *starterName, *partnerName;
     s32 width;
     u8 labelLeft, labelRight, labelTop, labelBottom;
 
-    enum Species species = GetStarterPokemon(selection);
-    CopyMonCategoryText(species, categoryText);
-    speciesName = GetSpeciesName(species);
+    starterName = GetSpeciesName(GetStarterPokemon(selection));
+    partnerName = GetSpeciesName(GetStarterPartner(selection));
 
     winTemplate = sWindowTemplate_StarterLabel;
     winTemplate.tilemapLeft = sStarterLabelCoords[selection][0];
@@ -585,11 +611,11 @@ static void CreateStarterPokemonLabel(u8 selection)
     sStarterLabelWindowId = AddWindow(&winTemplate);
     FillWindowPixelBuffer(sStarterLabelWindowId, PIXEL_FILL(0));
 
-    width = GetStringCenterAlignXOffset(FONT_NARROW, categoryText, 0x68);
-    AddTextPrinterParameterized3(sStarterLabelWindowId, FONT_NARROW, width, 1, sTextColors, 0, categoryText);
+    width = GetStringCenterAlignXOffset(FONT_NORMAL, starterName, 0x68);
+    AddTextPrinterParameterized3(sStarterLabelWindowId, FONT_NORMAL, width, 1, sTextColors, 0, starterName);
 
-    width = GetStringCenterAlignXOffset(FONT_NORMAL, speciesName, 0x68);
-    AddTextPrinterParameterized3(sStarterLabelWindowId, FONT_NORMAL, width, 17, sTextColors, 0, speciesName);
+    width = GetStringCenterAlignXOffset(FONT_NORMAL, partnerName, 0x68);
+    AddTextPrinterParameterized3(sStarterLabelWindowId, FONT_NORMAL, width, 17, sTextColors, 0, partnerName);
 
     PutWindowTilemap(sStarterLabelWindowId);
     ScheduleBgCopyTilemapToVram(0);
@@ -625,11 +651,11 @@ static void Task_CreateStarterLabel(u8 taskId)
     gTasks[taskId].func = Task_HandleStarterChooseInput;
 }
 
-static u8 CreatePokemonFrontSprite(enum Species species, u8 x, u8 y)
+static u8 CreatePokemonFrontSprite(enum Species species, u8 x, u8 y, u8 paletteSlot)
 {
     u8 spriteId;
 
-    spriteId = CreateMonPicSprite_Affine(species, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
+    spriteId = CreateMonPicSprite_Affine(species, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, paletteSlot, TAG_NONE);
     gSprites[spriteId].oam.priority = 0;
     return spriteId;
 }
@@ -654,10 +680,10 @@ static void SpriteCB_Pokeball(struct Sprite *sprite)
 
 static void SpriteCB_StarterPokemon(struct Sprite *sprite)
 {
-    // Move sprite to upper center of screen
-    if (sprite->x > STARTER_PKMN_POS_X)
+    // Move sprite to its side of the upper center of screen
+    if (sprite->x > sprite->sTargetX)
         sprite->x -= 4;
-    if (sprite->x < STARTER_PKMN_POS_X)
+    if (sprite->x < sprite->sTargetX)
         sprite->x += 4;
     if (sprite->y > STARTER_PKMN_POS_Y)
         sprite->y -= 2;
