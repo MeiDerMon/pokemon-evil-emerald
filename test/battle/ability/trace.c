@@ -4,7 +4,7 @@
 SINGLE_BATTLE_TEST("Trace copies opponents ability")
 {
     GIVEN {
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
         TURN {}
@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Trace copies opponents ability on switch-in")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET)
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
         TURN { SWITCH(player, 1); }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Trace copies opponents ability on switch-in even if opponent
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET)
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_TREECKO) { HP(1); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
@@ -53,7 +53,7 @@ DOUBLE_BATTLE_TEST("Trace copies opponents ability randomly")
 
     PASSES_RANDOMLY(1, 2, RNG_TRACE);
     GIVEN {
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_TORCHIC) { Ability(ability1); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ability2); }
@@ -70,7 +70,7 @@ SINGLE_BATTLE_TEST("Trace will copy an opponent's ability whenever it has the ch
     GIVEN {
         ASSUME(gAbilitiesInfo[ABILITY_FLOWER_GIFT].cantBeTraced);
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeTraced);
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_CHERRIM) { Ability(ABILITY_FLOWER_GIFT); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
@@ -91,10 +91,10 @@ SINGLE_BATTLE_TEST("Trace will copy an opponent's ability after obtaining it via
         ASSUME(!gAbilitiesInfo[ABILITY_FLOWER_GIFT].cantBeSwapped);
         ASSUME(!gAbilitiesInfo[ABILITY_TRACE].cantBeSwapped);
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeSwapped);
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
         OPPONENT(SPECIES_CHERRIM) { Ability(ABILITY_FLOWER_GIFT); }
-        OPPONENT(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        OPPONENT(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
     } WHEN {
         TURN { SWITCH(opponent, 1); MOVE(player, MOVE_SKILL_SWAP); }
         TURN { SWITCH(opponent, 2); MOVE(player, MOVE_SKILL_SWAP); }
@@ -117,7 +117,7 @@ SINGLE_BATTLE_TEST("Trace doesn't try to reactivate if activation was prevented 
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         ASSUME(GetItemHoldEffect(ITEM_ABILITY_SHIELD) == HOLD_EFFECT_ABILITY_SHIELD);
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeTraced);
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); Item(ITEM_ABILITY_SHIELD); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); Item(ITEM_ABILITY_SHIELD); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Trace can activate if it couldn't copy opponent's ability ev
         ASSUME(GetItemHoldEffect(ITEM_ABILITY_SHIELD) == HOLD_EFFECT_ABILITY_SHIELD);
         ASSUME(gAbilitiesInfo[ABILITY_FLOWER_GIFT].cantBeTraced);
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeTraced);
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); Item(ITEM_ABILITY_SHIELD); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); Item(ITEM_ABILITY_SHIELD); }
         OPPONENT(SPECIES_CHERRIM) { Ability(ABILITY_FLOWER_GIFT); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
@@ -158,7 +158,7 @@ SINGLE_BATTLE_TEST("Trace can activate if it couldn't copy opponent's ability ev
 SINGLE_BATTLE_TEST("Trace copies opponent's Intimidate and triggers it immediately")
 {
     GIVEN {
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_MASQUERAIN) { Ability(ABILITY_INTIMIDATE); }
     } WHEN {
         TURN {}
@@ -173,7 +173,7 @@ DOUBLE_BATTLE_TEST("Trace respects the turn order")
 {
     GIVEN {
         PLAYER(SPECIES_DEOXYS_SPEED) { Speed(40); Ability(ABILITY_PRESSURE); }
-        PLAYER(SPECIES_GARDEVOIR) { Speed(20); Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Speed(20); Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_HIPPOWDON) { Speed(10); Ability(ABILITY_SAND_STREAM); }
         OPPONENT(SPECIES_DEOXYS_SPEED) { Speed(30); Ability(ABILITY_PRESSURE); }
     } WHEN {

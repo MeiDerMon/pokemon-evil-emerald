@@ -28,7 +28,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | QoL items | Pocket Center, Pocket PC, G. Repel (from the first Pokémon Center), N. Candy, Status Powder, Evo. Booster | In code |
 | Evo. Booster | Evolves a Pokémon whatever its evolution condition. The player gets exactly 3 in the whole game, each from Cynthia. In code the item exists, but no species uses it | Decided |
 | Obedience, affection | Off | In code |
-| Pokémon data | Species data (stats, types, abilities) starts from upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values. Intended exceptions: Kakuna is named "Beedle"; Ralts and Kirlia are female only ("Ralts♀", "Kirlia♀") so the player cannot get Gallade. Shellos (both forms) is Water/Ground, like Gastrodon. Weather abilities are in the hidden slot (row below). Planned exceptions (not in code): the redesign of weak Pokémon, the new evolution methods (rows below) | Decided, in code |
+| Pokémon data | Species data (stats, types, abilities) starts from upstream / the official games. Custom placeholders, such as the old Garchomp-Z and Lucario-Z abilities, are replaced by upstream values. Intended exceptions: Kakuna is named "Beedle"; Ralts and Kirlia are female only ("Ralts♀", "Kirlia♀") so the player cannot get Gallade. Shellos (both forms) is Water/Ground, like Gastrodon. The six starter lines have their own stats, abilities and evolution levels (section "Starter duos"). Weather abilities are in the hidden slot (row below). Planned exceptions (not in code): the redesign of weak Pokémon, the new evolution methods (rows below) | Decided, in code |
 | Species pool | Every species up to and including Gen 9 is available for team building and encounter design. Not every species has to appear in the game | Decided |
 | Player move bans | The player cannot get status moves that raise the user's own stats (for example Swords Dance, Dragon Dance, Calm Mind, Shell Smash) or weather moves (Rain Dance, Sunny Day, Sandstorm, Snowscape, Hail). Allowed: attacks with a boost effect (Power-Up Punch, Flame Charge, Rapid Spin, Torch Song, Aqua Step), moves that only raise the partner's stats (Coaching), terrain moves, and field effects such as Tailwind and Trick Room. Trainers may use every move. Grey zone, decided: Howl, Curse (also for Ghost types), Acupressure, Gear Up, Magnetic Flux and Focus Energy are banned too; Laser Focus, Rototiller, Flower Shield, Psych Up and the swap/split moves (Power Trick, Heart Swap ...) stay allowed. Smeargle stays obtainable, but Sketch fails on a banned move on the player's side. Code: a runtime filter, `IsMoveBannedForPlayer` in `src/pokemon.c` holds the list (`dex.py` reads it and marks the moves "trainer only"); the upstream learnsets stay unchanged. It covers level-up (battle, evolution, daycare), the starting moveset of wild, static, gift, traded and egg Pokémon, TMs and tutors (`CanLearnTeachableMove`), the level-up and egg relearners, and Sketch. Trainer Pokémon without listed moves still get their upstream level-up moves (`GiveMonTrainerInitialMoveset`). Pokémon in old saves that already know a banned move keep it | Decided, in code |
 | Weather abilities | Abilities that set weather (Sand Spit included) are in the hidden ability slot. The ability that held the hidden slot moves into the normal slot the weather ability left: Pelipper (Keen Eye / Rain Dish), Torkoal (White Smoke / Shell Armor), Tyranitar (Unnerve), Hippopotas and Hippowdon (Sand Force), Gigalith (Sturdy / Sand Force), Snover and Abomasnow (Soundproof), Vanilluxe (Ice Body / Weak Armor), Silicobra and Sandaconda (Shed Skin / Sand Veil). Mega Evolutions with a weather ability get another ability, and the weather ability moves to the base form's hidden slot: Charizard is Blaze / Solar Power / hidden Drought, Froslass Snow Cloak / Cursed Body / hidden Snow Warning. Charizard-Mega-Y has Sheer Force, Tyranitar-Mega Solid Rock, Abomasnow-Mega Thick Fat, Froslass-Mega Ice Scales. Already hidden in upstream: Politoed, Vulpix, Ninetales (both forms), Amaura, Aurorus. Not needed for legendaries, which the player cannot get (Kyogre, Groudon, their Primals, Rayquaza-Mega, Koraidon keep upstream abilities). Solar Power and Cursed Body for the player may be adjusted later if they are too weak | Decided, in code |
@@ -41,7 +41,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Critical Capture | Off (`B_CRITICAL_CAPTURE`) | Decided, in code |
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
 | Bag size | Items pocket holds 60 slots (`BAG_ITEMS_COUNT`). Changes the SaveBlock: older saves do not load | Decided, in code |
-| Starters | The player picks one of 3 starter duos, pairs that work together. The pair does not count as an encounter. No starter from the Treecko or Bulbasaur lines (Littleroot Outcove static). The owner picks the pairs | Decided |
+| Starters | The player picks one of 3 starter duos, pairs that work together. The pair does not count as an encounter. No starter from the Treecko or Bulbasaur lines (Littleroot Outcove static). Pairs: Aron + Bellsprout, Weedle + Mareep, Ralts + Starly (section "Starter duos") | Decided, species data in code, choice script not |
 | Poké Balls | 50 from the professor, 50 more when Nuzlocke mode is activated | Decided |
 | Early game | Running Shoes right after setting the clock. After the battle against May in the south of Oldale Town the player gets the Pokédex and everything else at once, so they can go straight on to the west. The catching tutorial in Petalburg City is optional: the player can just walk on to the west | Decided |
 | Encounters everywhere | New routes and locations are added (such as Littleroot Outcove). Every location without encounters, cities included, gets encounters | Decided |
@@ -109,6 +109,26 @@ about them. Her gym trainers get the Sandstorm with their new teams.
 | 6 | Winona | Flying | Delta Stream (strong winds) | No starting status for strong winds: needs code |
 | 7 | Tate & Liza | Psychic | Psychic Terrain | `STARTING_STATUS_PSYCHIC_TERRAIN` |
 | 8 | Juan | Water | Rain | `STARTING_STATUS_WEATHER_RAIN` |
+
+### Starter duos
+Anchors are Aron, Weedle and Ralts, each with a partner that covers its weaknesses. Partners are neither official starters nor
+pseudo-legendaries. All six lines have 3 stages and a Mega.
+- Anchor triangle: Weedle beats Aron (Fighting), Aron beats Ralts (Steel), Ralts beats Weedle (Fairy).
+- Partner triangle, reversed: Starly beats Bellsprout (Flying), Mareep beats Starly (Electric), Bellsprout only resists Mareep.
+- Stats follow a starter line (about 310 / 405 / 530, Mega 630). The Aron line keeps upstream stats, Mega Beedrill has 600.
+- Evolution at 16 and 36 in the data, like the Hoenn starters, which is 20 and 55 in game. No stone for Victreebel.
+- The Weedle line is Bug/Fighting with its own learnset. The other lines keep the upstream learnsets.
+- One fixed ability per stage (second slot empty), so the player never gets a random one. Hidden abilities stay upstream, for trainers.
+  These changes also apply to trainers and wild Pokémon of the same species.
+
+| Line | Ability | Mega ability |
+|---|---|---|
+| Aron | Sturdy | Filter |
+| Bellsprout | Storm Drain | Grassy Surge (upstream Innards Out only works when it faints) |
+| Weedle | Inner Focus | Adaptability |
+| Mareep | Static | Mold Breaker |
+| Ralts | Friend Guard | Pixilate |
+| Starly | Scrappy, from Staravia on Intimidate | Contrary |
 
 ### Cynthia
 Five battles. The first three each give one Evo. Booster, the fourth gives the Booster Energy (so it is after badge 5), the fifth is a
@@ -201,8 +221,7 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    adjust earlier splits where needed.
 
 ## Open questions
-1. **Starter duo**: which pairs (the owner has ideas, comes with sprint 1). Decided so far: 3 pairs, the pair does not count as an
-   encounter, and no starter from the Treecko or Bulbasaur lines, so there are no dupes with the Littleroot Outcove static.
+1. **Starter duo, remaining points**: which duo the rival takes for each choice, and where the six Mega Stones are found.
 2. **Battle style in trainer battles.** The default style is Shift. Run & Bun forces Set. Same here, at least in Nuzlocke mode?
    (The Bag part is decided, see Rules.)
 3. **Cynthia's third and fourth battle**: where?
