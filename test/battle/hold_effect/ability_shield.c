@@ -360,7 +360,7 @@ SINGLE_BATTLE_TEST("Ability Shield prevents the user's Trace from changing its a
 
     GIVEN {
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeTraced);
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); Item(item); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); Item(item); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {
         TURN {}

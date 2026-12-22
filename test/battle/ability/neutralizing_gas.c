@@ -589,7 +589,7 @@ SINGLE_BATTLE_TEST("Neutralizing Gas prevents Insomnia from blocking Rest")
 SINGLE_BATTLE_TEST("Neutralizing Gas prevents Trace from copying it")
 {
     GIVEN {
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); }
+        PLAYER(SPECIES_PORYGON) { Ability(ABILITY_TRACE); }
         OPPONENT(SPECIES_WEEZING) { Ability(ABILITY_NEUTRALIZING_GAS); }
     } WHEN {
         TURN {}
