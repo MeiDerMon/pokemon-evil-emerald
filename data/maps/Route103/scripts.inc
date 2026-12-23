@@ -89,12 +89,22 @@ Route103_EventScript_StartBrendanBattleMudkip::
 	end
 
 Route103_EventScript_AfterMayBattle::
-	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
+	msgbox Route103_Text_MayTakePokedex, MSGBOX_DEFAULT
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
+	msgbox Route103_Text_MayExplainPokedex, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls, MSGBOX_DEFAULT
 	goto Route103_EventScript_RivalExit
 	end
 
 Route103_EventScript_AfterBrendanBattle::
-	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
+	msgbox Route103_Text_BrendanTakePokedex, MSGBOX_DEFAULT
+	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
+	msgbox Route103_Text_BrendanExplainPokedex, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls, MSGBOX_DEFAULT
 	goto Route103_EventScript_RivalExit
 	end
 
@@ -138,15 +148,25 @@ Route103_EventScript_RivalExitFacingSouth::
 
 Route103_EventScript_RivalEnd::
 	removeobject LOCALID_ROUTE103_RIVAL
-	setvar VAR_BIRCH_LAB_STATE, 4
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
 	setflag FLAG_DEFEATED_RIVAL_ROUTE103
-	setvar VAR_OLDALE_RIVAL_STATE, 1
-	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
+	@ The state after the skipped scenes in Oldale Town and Birch's lab.
+	@ Saves with VAR_BIRCH_LAB_STATE 4 still play those scenes
+	setvar VAR_OLDALE_RIVAL_STATE, 2
+	setvar VAR_BIRCH_LAB_STATE, 5
+	setflag FLAG_ADVENTURE_STARTED
+	setvar VAR_OLDALE_TOWN_STATE, 1
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+	setvar VAR_LITTLEROOT_TOWN_STATE, 4
+	call_if_unset FLAG_SYS_B_DASH, Route103_EventScript_MomStillHasRunningShoes
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
 	end
+
+@ Only for saves that set the clock before Mom gave the shoes there
+Route103_EventScript_MomStillHasRunningShoes::
+	setvar VAR_LITTLEROOT_TOWN_STATE, 3
+	return
 
 Route103_Movement_RivalExitFacingNorth1:
 	walk_left
@@ -303,15 +323,24 @@ Route103_Text_MayDefeated:
 	.string "Wow! That's great!\n"
 	.string "{PLAYER}{KUN}, you're pretty good!$"
 
-Route103_Text_MayTimeToHeadBack:
+Route103_Text_MayTakePokedex:
 	.string "MAY: I think I know why my dad has\n"
 	.string "an eye out for you now.\p"
 	.string "I mean, you just got that POKéMON,\n"
 	.string "but it already likes you.\p"
 	.string "You might be able to befriend any\n"
 	.string "kind of POKéMON easily.\p"
-	.string "Well, it's time to head back to\n"
-	.string "the LAB.$"
+	.string "Oh, right! He asked me to give you\n"
+	.string "this when we met.$"
+
+Route103_Text_MayExplainPokedex:
+	.string "MAY: The POKéDEX records any POKéMON\n"
+	.string "you meet or catch. I have one, too!\p"
+	.string "You don't need to go back to the LAB.\n"
+	.string "I'll tell my dad all about our battle.\p"
+	.string "The road west of OLDALE TOWN leads to\n"
+	.string "PETALBURG CITY and your dad's GYM.\p"
+	.string "Oh, and take these with you!$"
 
 Route103_Text_BrendanRoute103Pokemon:
 	.string "BRENDAN: Okay, so it's this one and\n"
@@ -328,7 +357,7 @@ Route103_Text_BrendanLetsBattle:
 Route103_Text_BrendanDefeated:
 	.string "Huh, {PLAYER}, you're not too shabby.$"
 
-Route103_Text_BrendanTimeToHeadBack:
+Route103_Text_BrendanTakePokedex:
 	.string "BRENDAN: I think I get it.\n"
 	.string "I think I know why my dad has his eye\l"
 	.string "out for you now.\p"
@@ -336,7 +365,17 @@ Route103_Text_BrendanTimeToHeadBack:
 	.string "even though you just got it.\p"
 	.string "{PLAYER}, I get the feeling that you\n"
 	.string "could befriend any POKéMON with ease.\p"
-	.string "We should head back to the LAB.$"
+	.string "Here. Dad told me to give you this\n"
+	.string "when I ran into you.$"
+
+Route103_Text_BrendanExplainPokedex:
+	.string "BRENDAN: The POKéDEX records any\n"
+	.string "POKéMON you meet or catch.\p"
+	.string "No need to go back to the LAB.\n"
+	.string "I'll tell Dad how our battle went.\p"
+	.string "The road west of OLDALE TOWN leads to\n"
+	.string "PETALBURG CITY and your dad's GYM.\p"
+	.string "And I'll give you these.$"
 
 Route103_Text_ShouldHaveBroughtPotion:
 	.string "My POKéMON is staggeringly tired…\n"

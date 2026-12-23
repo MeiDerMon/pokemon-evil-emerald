@@ -77,6 +77,7 @@ PlayersHouse_2F_EventScript_MomComesUpstairsMale::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox PlayersHouse_2F_Text_HowDoYouLikeYourRoom, MSGBOX_DEFAULT
+	call PlayersHouse_2F_EventScript_GiveRunningShoes
 	closemessage
 	applymovement VAR_0x8008, PlayersHouse_2F_Movement_MomExitsMale
 	waitmovement 0
@@ -90,9 +91,20 @@ PlayersHouse_2F_EventScript_MomComesUpstairsFemale::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox PlayersHouse_2F_Text_HowDoYouLikeYourRoom, MSGBOX_DEFAULT
+	call PlayersHouse_2F_EventScript_GiveRunningShoes
 	closemessage
 	applymovement VAR_0x8008, PlayersHouse_2F_Movement_MomExitsFemale
 	waitmovement 0
+	return
+
+PlayersHouse_2F_EventScript_GiveRunningShoes::
+	msgbox PlayersHouse_2F_Text_WearTheseRunningShoes, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message LittlerootTown_Text_SwitchShoesWithRunningShoes
+	waitfanfare
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	msgbox LittlerootTown_Text_ExplainRunningShoes, MSGBOX_DEFAULT
 	return
 
 PlayersHouse_2F_EventScript_CheckWallClock::

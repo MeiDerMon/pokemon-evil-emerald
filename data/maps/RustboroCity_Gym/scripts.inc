@@ -18,12 +18,22 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
 	setflag FLAG_DEFEATED_RUSTBORO_GYM
 	setflag FLAG_BADGE01_GET
 	setvar VAR_RUSTBORO_CITY_STATE, 1
+	call_if_eq VAR_PETALBURG_GYM_STATE, 0, RustboroCity_Gym_EventScript_SkipWallyTutorial
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	setvar VAR_0x8008, 1
 	call Common_EventScript_SetGymTrainers
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	goto RustboroCity_Gym_EventScript_GiveRockTomb
 	end
+
+@ The state after the catching tutorial in Petalburg City, which is closed from the first badge on.
+@ Norman counts the badges in this var and expects 2 for no badges
+RustboroCity_Gym_EventScript_SkipWallyTutorial::
+	setvar VAR_PETALBURG_GYM_STATE, 2
+	setflag FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	special InitBirchState
+	return
 
 RustboroCity_Gym_EventScript_GiveRockTomb::
 	giveitem ITEM_TM_ROCK_TOMB
