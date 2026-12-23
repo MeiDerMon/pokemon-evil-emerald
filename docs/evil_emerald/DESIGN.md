@@ -8,7 +8,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Topic | Rule | Status |
 |---|---|---|
 | Battles | All double battles, wild ones included | Decided |
-| Wild encounters | The wild pair is the encounter: the player KOs one and may catch the other | Decided |
+| Wild encounters | The wild pair is the encounter: the player KOs one and may catch the other. Grass, surfing, fishing, Rock Smash, Sweet Scent and mass outbreaks always roll two Pokémon from the same table (`WE_DOUBLE_WILD_CHANCE` 100 in `include/config/wild_encounter.h`). Not `WE_FLAG_FORCE_DOUBLE_WILD` = `FLAG_ALWAYS_SET`: a whiteout clears that flag (`Overworld_ResetBattleFlagsAndVars`, `src/overworld.c`). Poké Balls stay blocked while both are alive (`GetBallThrowableState`, `src/item_use.c`). Still single: the Safari Zone, roamers, scripted statics, Battle Pike and Battle Pyramid | Decided, in code |
 | Nuzlocke | Optional mode, enforced by the game (faints and encounters). Activated in Oldale Town, not at New Game. The choice is made once and is final. Dupes clause per evolution line, for both Pokémon of the wild pair. Shiny clause on. Fainted Pokémon go to a graveyard box. No Revives. Whiteout means game over, and the save stays locked | Decided |
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
@@ -198,8 +198,7 @@ First the structure of the whole game, then one sprint per badge.
 3. **Level scaling**: done (see Rules and the cap table).
 4. **Rules in the data**: player move bans, TM list and hidden abilities: done (see Rules). Still open: evolution methods changed
    (show the list of every affected species first); Booster Energy evolutions.
-5. **Engine and early game**: wild doubles (`WE_FLAG_FORCE_DOUBLE_WILD` in `include/config/wild_encounter.h` set to `FLAG_ALWAYS_SET`;
-   Poké Balls stay blocked while two wild Pokémon are alive, `GetBallThrowableState` in `src/item_use.c`, which is intended), Nuzlocke logic
+5. **Engine and early game**: wild doubles: done (see Rules). Nuzlocke logic
    and its activation in Oldale, static encounter logic, Running Shoes, Poké Balls, May and the Pokédex in Oldale,
    optional tutorial, the declinable story battles made mandatory (rival on Route 104, Wally in Mauville, rival in Lilycove), Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
    as a starting status for Winona, random Elite Four teams, and AI Tera timing in doubles (today the first Pokémon with a Tera Type uses it
@@ -231,6 +230,7 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    (The Bag part is decided, see Rules.)
 3. **Cynthia's third and fourth battle**: where?
 4. **Gym leader gauntlet**: which leaders are paired?
+5. **Wild battles with one usable Pokémon**: today it is 1 vs 2. `WE_DOUBLE_WILD_REQUIRE_2_MONS` TRUE would make it a single battle.
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
