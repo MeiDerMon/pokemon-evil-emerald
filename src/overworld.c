@@ -1964,6 +1964,7 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
+        FlagSet(FLAG_NUZLOCKE_BROKEN_WHITEOUT);
         DoWhiteOut();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();

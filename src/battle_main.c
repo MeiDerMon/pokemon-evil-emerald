@@ -40,6 +40,7 @@
 #include "main.h"
 #include "malloc.h"
 #include "m4a.h"
+#include "nuzlocke.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokeball.h"
@@ -3411,6 +3412,7 @@ static void DoBattleIntro(void)
             // mark all battlers as sent out
             for (battler = 0; battler < gBattlersCount; battler++)
                 GetBattlerPartyState(battler)->sentOut = TRUE;
+            NuzlockeTrackBattleStart();
 
             InitializeStartingStatus();
             gBattleMainFunc = TryDoEventsBeforeFirstTurn;

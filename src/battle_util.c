@@ -20,6 +20,7 @@
 #include "config_changes.h"
 #include "constants/battle.h"
 #include "move.h"
+#include "nuzlocke.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "international_string_util.h"
@@ -11386,6 +11387,7 @@ void SetValuesOnFaint(enum BattlerId battler)
         if (gBattleResults.playerFaintCounter < 255)
             gBattleResults.playerFaintCounter++;
         AdjustFriendshipOnBattleFaint(battler);
+        NuzlockeTrackFaint(battler);
         gSideTimers[B_SIDE_PLAYER].retaliateTimer = 2;
     }
     else

@@ -56,6 +56,7 @@
 #include "data.h"
 #include "config_changes.h"
 #include "move.h"
+#include "nuzlocke.h"
 #include "constants/abilities.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_move_effects.h"
@@ -2827,6 +2828,7 @@ static void Cmd_switchinanim(void)
     battler = GetBattlerForBattleScript(cmd->battler);
 
     GetBattlerPartyState(battler)->sentOut = TRUE;
+    NuzlockeTrackSentOut(battler);
 
     gAbsentBattlerFlags &= ~(1u << battler);
 
@@ -6053,6 +6055,7 @@ static void Cmd_givecaughtmon(void)
 
         gBattleResults.caughtMonSpecies = GetMonData(caughtMon, MON_DATA_SPECIES);
         gBattleResults.caughtMonBall = GetMonData(caughtMon, MON_DATA_POKEBALL);
+        NuzlockeTrackCatch(caughtMon);
 
         gSelectedMonPartyId = PARTY_SLOT_NONE;
         gBattleCommunication[MULTIUSE_STATE] = 0;
