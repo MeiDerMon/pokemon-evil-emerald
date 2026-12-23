@@ -215,6 +215,18 @@ Route103_EventScript_Man::
 	msgbox Route103_Text_ShortcutToOldale, MSGBOX_NPC
 	end
 
+Route103_EventScript_OldRodFisherman::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_OLD_ROD, DewfordTown_EventScript_HowsFishing
+	msgbox Route103_Text_TakeMyOldRod, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_OLD_ROD
+	msgbox Route103_Text_HowToFish, MSGBOX_DEFAULT
+	release
+	end
+
 Route103_EventScript_RouteSign::
 	msgbox Route103_Text_RouteSign, MSGBOX_SIGN
 	end
@@ -385,6 +397,17 @@ Route103_Text_ShortcutToOldale:
 	.string "If you cross the sea from here,\n"
 	.string "it'll be a shortcut to OLDALE TOWN.\p"
 	.string "Fufufu, that's useful, isn't it?$"
+
+Route103_Text_TakeMyOldRod:
+	.string "Some TRAINERS only ever look in the\n"
+	.string "tall grass. But the water is full of\l"
+	.string "POKéMON, too!\p"
+	.string "I always carry a spare ROD. Here, this\n"
+	.string "one is yours.$"
+
+Route103_Text_HowToFish:
+	.string "Face the water and use the ROD. When\n"
+	.string "you get a bite, pull it in!$"
 
 Route103_Text_RouteSign:
 	.string "ROUTE 103\n"
