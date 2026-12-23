@@ -14,3 +14,21 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_WEIGH_ABILITY_PREDICTION: AI will predict opposin
         TURN { EXPECT_MOVE(opponent, MOVE_THUNDERBOLT); }
     }
 }
+
+AI_SINGLE_BATTLE_TEST("AI_FLAG_WEIGH_ABILITY_PREDICTION: AI can predict abilities of a species that has one with a negative aiRating")
+{
+    PASSES_RANDOMLY(1, 1, RNG_AI_PREDICT_ABILITY);
+    GIVEN {
+        ASSUME(gAbilitiesInfo[ABILITY_HEAVY_METAL].aiRating < 0);
+        ASSUME(GetSpeciesAbility(SPECIES_ARON, 0) == ABILITY_STURDY);
+        ASSUME(GetSpeciesAbility(SPECIES_ARON, 1) == ABILITY_NONE);
+        ASSUME(GetSpeciesAbility(SPECIES_ARON, 2) == ABILITY_HEAVY_METAL);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_WEIGH_ABILITY_PREDICTION);
+        PLAYER(SPECIES_ARON) { Ability(ABILITY_STURDY); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { }
+    } THEN {
+        EXPECT_EQ(gAiLogicData->abilities[B_POSITION_PLAYER_LEFT], ABILITY_STURDY);
+    }
+}

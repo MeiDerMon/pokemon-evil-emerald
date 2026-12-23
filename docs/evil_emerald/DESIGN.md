@@ -41,7 +41,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Critical Capture | Off (`B_CRITICAL_CAPTURE`) | Decided, in code |
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
 | Bag size | Items pocket holds 60 slots (`BAG_ITEMS_COUNT`). Changes the SaveBlock: older saves do not load | Decided, in code |
-| Starters | The player picks one of 3 starter duos, pairs that work together. The pair does not count as an encounter. No starter from the Treecko or Bulbasaur lines (Littleroot Outcove static). Pairs: Aron + Bellsprout, Weedle + Mareep, Ralts + Starly (section "Starter duos") | Decided, species data in code, choice script not |
+| Starters | The player picks one of 3 starter duos, pairs that work together. The pair does not count as an encounter. No starter from the Treecko or Bulbasaur lines (Littleroot Outcove static). Pairs: Aron + Bellsprout, Weedle + Mareep, Ralts + Starly (section "Starter duos") | Decided, in code |
 | Poké Balls | 50 from the professor, 50 more when Nuzlocke mode is activated | Decided |
 | Early game | Running Shoes right after setting the clock. After the battle against May in the south of Oldale Town the player gets the Pokédex and everything else at once, so they can go straight on to the west. The catching tutorial in Petalburg City is optional: the player can just walk on to the west | Decided |
 | Encounters everywhere | New routes and locations are added (such as Littleroot Outcove). Every location without encounters, cities included, gets encounters | Decided |
@@ -120,6 +120,11 @@ pseudo-legendaries. All six lines have 3 stages and a Mega.
 - The Weedle line is Bug/Fighting with its own learnset. The other lines keep the upstream learnsets.
 - One fixed ability per stage (second slot empty), so the player never gets a random one. Hidden abilities stay upstream, for trainers.
   These changes also apply to trainers and wild Pokémon of the same species.
+- The player gets both Pokémon at level 5 and uses them at once: the battle to save Birch is a double battle against two Zigzagoon.
+- The rival takes the duo whose anchor beats the player's: Weedle + Mareep against Aron, Ralts + Starly against Weedle, Aron + Bellsprout
+  against Ralts. `VAR_STARTER_MON` 0/1/2 = Aron/Weedle/Ralts (`src/starter_choose.c`), so the vanilla rival scripts and trainer names
+  (`_TREECKO`/`_TORCHIC`/`_MUDKIP` = the player's choice 0/1/2) stay. Rival Route 103 is final in structure (duo at the cap). The later
+  rival teams only have the duo swapped in, levels and other members are placeholders until their sprint.
 
 | Line | Ability | Mega ability |
 |---|---|---|
@@ -195,7 +200,7 @@ First the structure of the whole game, then one sprint per badge.
    (show the list of every affected species first); Booster Energy evolutions.
 5. **Engine and early game**: wild doubles (`WE_FLAG_FORCE_DOUBLE_WILD` in `include/config/wild_encounter.h` set to `FLAG_ALWAYS_SET`;
    Poké Balls stay blocked while two wild Pokémon are alive, `GetBallThrowableState` in `src/item_use.c`, which is intended), Nuzlocke logic
-   and its activation in Oldale, static encounter logic, Running Shoes, starter duo choice, Poké Balls, May and the Pokédex in Oldale,
+   and its activation in Oldale, static encounter logic, Running Shoes, Poké Balls, May and the Pokédex in Oldale,
    optional tutorial, the declinable story battles made mandatory (rival on Route 104, Wally in Mauville, rival in Lilycove), Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
    as a starting status for Winona, random Elite Four teams, and AI Tera timing in doubles (today the first Pokémon with a Tera Type uses it
    as soon as it attacks, see ENGINE_NOTES.md), so that 2 gimmick uses are not spent on the leads. For every skipped event, check that every flag later events need is still
@@ -221,7 +226,7 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    adjust earlier splits where needed.
 
 ## Open questions
-1. **Starter duo, remaining points**: which duo the rival takes for each choice, and where the six Mega Stones are found.
+1. **Starter duo, remaining point**: where the six Mega Stones are found.
 2. **Battle style in trainer battles.** The default style is Shift. Run & Bun forces Set. Same here, at least in Nuzlocke mode?
    (The Bag part is decided, see Rules.)
 3. **Cynthia's third and fourth battle**: where?

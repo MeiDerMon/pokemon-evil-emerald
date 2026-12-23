@@ -164,7 +164,10 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
     BattleAI_SetupFlags();
 
     if (!IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
+    {
         CreateWildMon(SPECIES_ZIGZAGOON, 2);
+        gParties[B_TRAINER_OPPONENT_A][1] = gParties[B_TRAINER_OPPONENT_A][0];
+    }
 }
 
 void InitBattleControllers(void)
