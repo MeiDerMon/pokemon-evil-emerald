@@ -8,7 +8,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Topic | Rule | Status |
 |---|---|---|
 | Battles | All double battles, wild ones included | Decided |
-| Wild encounters | The wild pair is the encounter: the player KOs one and may catch the other. Grass, surfing, fishing, Rock Smash, Sweet Scent and mass outbreaks always roll two Pokémon from the same table (`WE_DOUBLE_WILD_CHANCE` 100 in `include/config/wild_encounter.h`). Not `WE_FLAG_FORCE_DOUBLE_WILD` = `FLAG_ALWAYS_SET`: a whiteout clears that flag (`Overworld_ResetBattleFlagsAndVars`, `src/overworld.c`). Poké Balls stay blocked while both are alive (`GetBallThrowableState`, `src/item_use.c`). Still single: the Safari Zone, roamers, scripted statics, Battle Pike and Battle Pyramid | Decided, in code |
+| Wild encounters | The wild pair is the encounter: the player KOs one and may catch the other. Grass, surfing, fishing, Rock Smash, Sweet Scent and mass outbreaks always roll two Pokémon from the same table (`WE_DOUBLE_WILD_CHANCE` 100 in `include/config/wild_encounter.h`). Not `WE_FLAG_FORCE_DOUBLE_WILD` = `FLAG_ALWAYS_SET`: a whiteout clears that flag (`Overworld_ResetBattleFlagsAndVars`, `src/overworld.c`). Poké Balls stay blocked while both are alive (`GetBallThrowableState`, `src/item_use.c`). With only one usable Pokémon the player fights 1 vs 2 (`WE_DOUBLE_WILD_REQUIRE_2_MONS` stays FALSE), so nobody can skip the pair by carrying one Pokémon. Still single: the Safari Zone, roamers, scripted statics, Battle Pike and Battle Pyramid | Decided, in code |
 | Nuzlocke | Optional mode, enforced by the game (faints and encounters). Activated in Oldale Town, not at New Game. The choice is made once and is final. Dupes clause per evolution line, for both Pokémon of the wild pair. Shiny clause on. Fainted Pokémon go to a graveyard box. No Revives. Whiteout means game over, and the save stays locked | Decided |
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
@@ -230,7 +230,6 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    (The Bag part is decided, see Rules.)
 3. **Cynthia's third and fourth battle**: where?
 4. **Gym leader gauntlet**: which leaders are paired?
-5. **Wild battles with one usable Pokémon**: today it is 1 vs 2. `WE_DOUBLE_WILD_REQUIRE_2_MONS` TRUE would make it a single battle.
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
