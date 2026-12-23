@@ -57,11 +57,11 @@
 #define FLAG_G_REPEL                            0x23 // Check if G Repel is on
 #define FLAG_HIDE_STATIC_LITTLEROOT_OUTCOVE     0x24 // Hide Static Encounters on Littleroot Outcove
 #define FLAG_HIDE_RUSTBORO_CITY_CYNTHIA         0x25 // Hides Cynthia outside the Rustboro gym (set on every map load)
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
+#define FLAG_NUZLOCKE_TRACKED                   0x26 // Set at New Game: this save tracked the Nuzlocke rules from the start
+#define FLAG_NUZLOCKE_DECLINED                  0x27 // Set if the player turned Nuzlocke Mode down for good
+#define FLAG_NUZLOCKE_BROKEN_CATCH              0x28 // Set if the player caught a second Pokémon at a location
+#define FLAG_NUZLOCKE_BROKEN_FAINT              0x29 // Set if a Pokémon battled again after it had fainted
+#define FLAG_NUZLOCKE_BROKEN_WHITEOUT           0x2A // Set if the player whited out
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag

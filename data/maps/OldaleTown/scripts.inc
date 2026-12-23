@@ -187,6 +187,107 @@ OldaleTown_Movement_Unknown2:
 	walk_up
 	step_end
 
+OldaleTown_EventScript_NuzlockeMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_NUZLOCKE, OldaleTown_EventScript_NuzlockeActive
+	goto_if_set FLAG_NUZLOCKE_DECLINED, OldaleTown_EventScript_NuzlockeDeclined
+	msgbox OldaleTown_Text_NuzlockeOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldaleTown_EventScript_NuzlockeAskDecline
+	goto_if_unset FLAG_NUZLOCKE_TRACKED, OldaleTown_EventScript_NuzlockeUntracked
+	goto_if_set FLAG_NUZLOCKE_BROKEN_WHITEOUT, OldaleTown_EventScript_NuzlockeBrokenWhiteout
+	goto_if_set FLAG_NUZLOCKE_BROKEN_FAINT, OldaleTown_EventScript_NuzlockeBrokenFaint
+	goto_if_set FLAG_NUZLOCKE_BROKEN_CATCH, OldaleTown_EventScript_NuzlockeBrokenCatch
+	msgbox OldaleTown_Text_NuzlockeConfirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldaleTown_EventScript_NuzlockeLater
+	checkitemspace ITEM_POKE_BALL, 50
+	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_NuzlockeBagFull
+	setflag FLAG_NUZLOCKE
+	playfanfare MUS_OBTAIN_BADGE
+	message OldaleTown_Text_NuzlockeActivated
+	waitmessage
+	waitfanfare
+	msgbox OldaleTown_Text_NuzlockeGifts, MSGBOX_DEFAULT
+	giveitem ITEM_N_CANDY
+	call_if_unset FLAG_FIRST_CENTER, OldaleTown_EventScript_NuzlockeGiveGRepel @ Else the nurse already gave it
+	giveitem ITEM_POKE_BALL, 50
+	call OldaleTown_EventScript_NuzlockeGiveBerries
+	goto OldaleTown_EventScript_NuzlockeActive
+	end
+
+OldaleTown_EventScript_NuzlockeGiveGRepel::
+	giveitem ITEM_G_REPEL
+	return
+
+@ One message for all of them, giveitem would show two boxes per berry
+OldaleTown_EventScript_NuzlockeGiveBerries::
+	additem ITEM_CHERI_BERRY, 99
+	additem ITEM_CHESTO_BERRY, 99
+	additem ITEM_PECHA_BERRY, 99
+	additem ITEM_RAWST_BERRY, 99
+	additem ITEM_ASPEAR_BERRY, 99
+	additem ITEM_LEPPA_BERRY, 99
+	additem ITEM_ORAN_BERRY, 99
+	additem ITEM_PERSIM_BERRY, 99
+	playfanfare MUS_OBTAIN_ITEM
+	message OldaleTown_Text_NuzlockeBerries
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	return
+
+OldaleTown_EventScript_NuzlockeActive::
+	msgbox OldaleTown_Text_NuzlockeActive, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeAskDecline::
+	msgbox OldaleTown_Text_NuzlockeAskDecline, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldaleTown_EventScript_NuzlockeLater
+	setflag FLAG_NUZLOCKE_DECLINED
+	goto OldaleTown_EventScript_NuzlockeDeclined
+	end
+
+OldaleTown_EventScript_NuzlockeDeclined::
+	msgbox OldaleTown_Text_NuzlockeDeclined, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeLater::
+	msgbox OldaleTown_Text_NuzlockeLater, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeBagFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeUntracked::
+	msgbox OldaleTown_Text_NuzlockeUntracked, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeBrokenWhiteout::
+	msgbox OldaleTown_Text_NuzlockeBrokenWhiteout, MSGBOX_DEFAULT
+	goto OldaleTown_EventScript_NuzlockeCheckFailed
+	end
+
+OldaleTown_EventScript_NuzlockeBrokenFaint::
+	msgbox OldaleTown_Text_NuzlockeBrokenFaint, MSGBOX_DEFAULT
+	goto OldaleTown_EventScript_NuzlockeCheckFailed
+	end
+
+OldaleTown_EventScript_NuzlockeBrokenCatch::
+	msgbox OldaleTown_Text_NuzlockeBrokenCatch, MSGBOX_DEFAULT
+	goto OldaleTown_EventScript_NuzlockeCheckFailed
+	end
+
+OldaleTown_EventScript_NuzlockeCheckFailed::
+	msgbox OldaleTown_Text_NuzlockeCheckFailed, MSGBOX_DEFAULT
+	release
+	end
+
 OldaleTown_EventScript_FootprintsMan::
 	lock
 	faceplayer
@@ -360,6 +461,94 @@ OldaleTown_Text_PotionExplanation:
 	.string "A POTION can be used anytime, so it's\n"
 	.string "even more useful than a POKéMON CENTER\l"
 	.string "in certain situations.$"
+
+OldaleTown_Text_NuzlockeOffer:
+	.string "Ah, a young TRAINER with a bright\n"
+	.string "look in the eyes.\p"
+	.string "I walked all of HOENN once, when my\n"
+	.string "beard was still black.\p"
+	.string "Back then, some of us took an old vow.\n"
+	.string "We called it the NUZLOCKE.\p"
+	.string "In each place, only one POKéMON from\n"
+	.string "your first battle may join you.\p"
+	.string "And a POKéMON that faints has fought\n"
+	.string "its last battle. You let it rest.\p"
+	.string "It is a hard road. But no TRAINER ever\n"
+	.string "loved a team more than we did.\p"
+	.string "Will you take the NUZLOCKE vow?$"
+
+OldaleTown_Text_NuzlockeConfirm:
+	.string "Let me look at you and your POKéMON…\p"
+	.string "Yes. You have walked with care so far,\n"
+	.string "as if you knew the vow already.\p"
+	.string "But the places where you have battled\n"
+	.string "wild POKéMON are behind you now.\p"
+	.string "They will not offer you a partner\n"
+	.string "again.\p"
+	.string "A vow is not a coat you can take off.\n"
+	.string "Once spoken, it holds to the end.\p"
+	.string "Do you give me your word?$"
+
+OldaleTown_Text_NuzlockeActivated:
+	.string "{PLAYER} took the NUZLOCKE vow!$"
+
+OldaleTown_Text_NuzlockeGifts:
+	.string "Then you do not walk alone. These\n"
+	.string "served me well on my own journey.$"
+
+OldaleTown_Text_NuzlockeBerries:
+	.string "Obtained 99 each of the CHERI, CHESTO,\n"
+	.string "PECHA, RAWST, ASPEAR, LEPPA, ORAN\l"
+	.string "and PERSIM BERRIES!$"
+
+OldaleTown_Text_NuzlockeActive:
+	.string "I lost dear friends on my journey.\n"
+	.string "I still remember every name.\p"
+	.string "Take good care of yours, {PLAYER}.$"
+
+OldaleTown_Text_NuzlockeAskDecline:
+	.string "I see. It is no shame to say no.\p"
+	.string "But I ask a TRAINER only once. Shall\n"
+	.string "I never speak of the vow again?$"
+
+OldaleTown_Text_NuzlockeDeclined:
+	.string "Then travel with a light heart,\n"
+	.string "{PLAYER}.\p"
+	.string "HOENN is harsh enough without an old\n"
+	.string "man's vow.$"
+
+OldaleTown_Text_NuzlockeLater:
+	.string "Take your time. I am here every day,\n"
+	.string "rain or shine.\p"
+	.string "But walk as if you had already given\n"
+	.string "your word. I will be able to tell.$"
+
+OldaleTown_Text_NuzlockeUntracked:
+	.string "Hm… You were already on the road\n"
+	.string "before I came to this town.\p"
+	.string "I cannot tell how you have walked, and\n"
+	.string "the vow allows no guesses.\p"
+	.string "It can only be taken on a brand-new\n"
+	.string "journey.$"
+
+OldaleTown_Text_NuzlockeBrokenWhiteout:
+	.string "Hm… I see it in your POKéMON's eyes.\n"
+	.string "Your whole team has fallen before.$"
+
+OldaleTown_Text_NuzlockeBrokenFaint:
+	.string "Hm… One of your POKéMON fainted, and\n"
+	.string "yet you sent it into battle again.$"
+
+OldaleTown_Text_NuzlockeBrokenCatch:
+	.string "Hm… Two of your POKéMON carry the\n"
+	.string "scent of the same place.\p"
+	.string "The vow allows only one.$"
+
+OldaleTown_Text_NuzlockeCheckFailed:
+	.string "I do not blame you. But the vow must\n"
+	.string "be kept from the very first step.\p"
+	.string "It can only be taken on a brand-new\n"
+	.string "journey.$"
 
 OldaleTown_Text_WaitDontComeInHere:
 	.string "Aaaaah! Wait!\n"

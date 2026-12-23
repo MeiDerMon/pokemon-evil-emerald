@@ -17,8 +17,12 @@ EventScript_PkmnCenterNurse_CheckFirst::
 	waitmessage
 	giveitem ITEM_POCKET_CENTER
 	giveitem ITEM_POCKET_PC
-	giveitem ITEM_G_REPEL
+	call_if_unset FLAG_NUZLOCKE, EventScript_PkmnCenterNurse_GiveGRepel @ The Nuzlocke NPC in Oldale already gave it
 	setflag FLAG_FIRST_CENTER
+	return
+
+EventScript_PkmnCenterNurse_GiveGRepel::
+	giveitem ITEM_G_REPEL
 	return
 
 EventScript_PkmnCenterNurse_Goodbye::

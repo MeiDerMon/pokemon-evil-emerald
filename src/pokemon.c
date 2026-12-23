@@ -2456,6 +2456,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_HP_LOST:
             retVal = boxMon->hpLost;
             break;
+        case MON_DATA_NUZLOCKE_FAINTED:
+            retVal = boxMon->nuzlockeFainted;
+            break;
         case MON_DATA_PERSONALITY:
             retVal = boxMon->personality;
             break;
@@ -2891,6 +2894,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         }
         case MON_DATA_HP_LOST:
             SET16(boxMon->hpLost);
+            break;
+        case MON_DATA_NUZLOCKE_FAINTED:
+            SET8(boxMon->nuzlockeFainted);
             break;
         case MON_DATA_PERSONALITY:
             SET32(boxMon->personality);
