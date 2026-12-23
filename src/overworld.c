@@ -47,6 +47,7 @@
 #include "mirage_tower.h"
 #include "money.h"
 #include "new_game.h"
+#include "nuzlocke.h"
 #include "oras_dowse.h"
 #include "palette.h"
 #include "play_time.h"
@@ -1665,6 +1666,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     CancelSignPostMessageBox(&inputStruct);
     if (!ArePlayerFieldControlsLocked())
     {
+        TryUpdateNuzlockeGraveyard();
         if (ProcessPlayerFieldInput(&inputStruct) == 1)
         {
             LockPlayerFieldControls();
@@ -1966,10 +1968,11 @@ void CB2_WhiteOut(void)
         StopMapMusic();
         FlagSet(FLAG_NUZLOCKE_BROKEN_WHITEOUT);
         DoWhiteOut();
+        TrySaveNuzlockeGameOver();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();
         UnlockPlayerFieldControls();
-        if (IsWhiteoutCutscene())
+        if (IsWhiteoutCutscene() || IsNuzlockeGameOver())
         {
             gFieldCallback = FieldCB_RushInjuredPokemonToCenter;
         }

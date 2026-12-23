@@ -1,20 +1,34 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_controllers.h"
+#include "battle_script_commands.h"
 #include "battle_util.h"
 #include "daycare.h"
 #include "event_data.h"
+#include "event_object_movement.h"
+#include "item.h"
+#include "item_use.h"
+#include "main.h"
+#include "mail.h"
+#include "new_game.h"
 #include "nuzlocke.h"
 #include "overworld.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
+#include "save.h"
+#include "string_util.h"
 
 // Tracks how the player keeps to the Nuzlocke rules. This runs from New Game on, even while FLAG_NUZLOCKE is off,
-// because the NPC in Oldale Town checks the run so far before he activates the mode. It never changes gameplay.
+// because the NPC in Oldale Town checks the run so far before he activates the mode. The rules are only enforced while
+// FLAG_NUZLOCKE is on.
 // A location is a map section, the same unit as the met location of a caught Pokémon.
 
 // Whether the current wild battle is one in which the rules allow a catch.
 static EWRAM_DATA bool8 sIsEncounterOpen = FALSE;
+
+// FALSE after a reset, so that Pokémon that fainted before the mode was activated are found too.
+static EWRAM_DATA bool8 sIsGraveyardUpToDate = FALSE;
 
 static bool32 IsTrackedBattle(void)
 {
@@ -75,7 +89,10 @@ void NuzlockeTrackFaint(enum BattlerId battler)
     bool8 fainted = TRUE;
 
     if (IsTrackedBattle() && GetBattlerTrainer(battler) == B_TRAINER_PLAYER)
+    {
         SetMonData(GetBattlerMon(battler), MON_DATA_NUZLOCKE_FAINTED, &fainted);
+        sIsGraveyardUpToDate = FALSE;
+    }
 }
 
 // Any wild battle uses up its location, however it ends. The dupes and shiny clauses are the exception: the location
@@ -115,4 +132,144 @@ void NuzlockeTrackCatch(struct Pokemon *mon)
         SetNuzlockeLocationUsed(GetCurrentRegionMapSectionId()); // A dupe the player caught anyway
     else
         FlagSet(FLAG_NUZLOCKE_BROKEN_CATCH);
+}
+
+u32 GetNuzlockeBallThrowableState(void)
+{
+    struct Pokemon *mon = GetBattlerMon(GetCatchingBattler());
+
+    if (!FlagGet(FLAG_NUZLOCKE) || !IsTrackedBattle() || IsMonShiny(mon))
+        return BALL_THROW_ABLE;
+    if (!sIsEncounterOpen)
+        return BALL_THROW_UNABLE_NUZLOCKE_LOCATION;
+    if (IsNuzlockeDupe(GetMonData(mon, MON_DATA_SPECIES)))
+        return BALL_THROW_UNABLE_NUZLOCKE_DUPE;
+
+    return BALL_THROW_ABLE;
+}
+
+bool32 IsNuzlockeDead(struct BoxPokemon *boxMon)
+{
+    return FlagGet(FLAG_NUZLOCKE) && GetBoxMonData(boxMon, MON_DATA_NUZLOCKE_FAINTED);
+}
+
+// If the Bag is full, the Pokémon keeps the item. It can still be taken from it in the PC.
+static void ReturnHeldItem(struct Pokemon *mon)
+{
+    enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    u32 none = ITEM_NONE;
+
+    if (item == ITEM_NONE || !AddBagItem(item, 1))
+        return;
+
+    TakeMailFromMon(mon);
+    SetMonData(mon, MON_DATA_HELD_ITEM, &none);
+    TryBoxMonFormChange(&mon->box, FORM_CHANGE_ITEM_HOLD);
+}
+
+static bool32 TryBuryMon(struct Pokemon *mon)
+{
+    // Falls back to the other boxes when the graveyard is full. The mark keeps the Pokémon locked in any box.
+    for (s32 boxId = NUZLOCKE_GRAVEYARD_BOX; boxId >= 0; boxId--)
+    {
+        s32 boxPos = GetFirstFreeBoxSpot(boxId);
+
+        if (boxPos != -1)
+        {
+            ReturnHeldItem(mon);
+            StringCopy(GetBoxNamePtr(NUZLOCKE_GRAVEYARD_BOX), COMPOUND_STRING("GRAVES"));
+            SetBoxMonAt(boxId, boxPos, &mon->box);
+            ZeroMonData(mon);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+static void MoveDeadBoxMonsToGraveyard(void)
+{
+    for (u32 boxId = 0; boxId < NUZLOCKE_GRAVEYARD_BOX; boxId++)
+    {
+        for (u32 boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
+        {
+            struct Pokemon mon;
+
+            if (!IsNuzlockeDead(GetBoxedMonPtr(boxId, boxPos)))
+                continue;
+            if (GetFirstFreeBoxSpot(NUZLOCKE_GRAVEYARD_BOX) == -1)
+                return;
+
+            BoxMonAtToMon(boxId, boxPos, &mon);
+            ZeroBoxMonAt(boxId, boxPos);
+            TryBuryMon(&mon);
+        }
+    }
+}
+
+// The party can be left without a living Pokémon although the battle was won, for example next to a partner Trainer.
+static bool32 TryWithdrawLivingMon(void)
+{
+    for (u32 boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    {
+        for (u32 boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
+        {
+            struct BoxPokemon *boxMon = GetBoxedMonPtr(boxId, boxPos);
+
+            if (GetBoxMonData(boxMon, MON_DATA_SPECIES) == SPECIES_NONE
+             || GetBoxMonData(boxMon, MON_DATA_IS_EGG)
+             || IsNuzlockeDead(boxMon))
+                continue;
+
+            BoxMonAtToMon(boxId, boxPos, &gParties[B_TRAINER_PLAYER][CalculatePlayerPartyCount()]);
+            ZeroBoxMonAt(boxId, boxPos);
+            CalculatePlayerPartyCount();
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+// Runs when the player gets control back, not right after the battle: only then every script that restores
+// a reduced party (such as multi battles) is done.
+void TryUpdateNuzlockeGraveyard(void)
+{
+    bool32 anyBuried = FALSE;
+
+    if (sIsGraveyardUpToDate || !FlagGet(FLAG_NUZLOCKE))
+        return;
+
+    sIsGraveyardUpToDate = TRUE;
+    for (enum PartySlot slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+
+        if (IsNuzlockeDead(&mon->box))
+            anyBuried |= TryBuryMon(mon);
+    }
+    MoveDeadBoxMonsToGraveyard();
+
+    if (!anyBuried)
+        return;
+
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    if (CountPartyAliveNonEggMonsExcept(PARTY_SIZE) == 0 && !TryWithdrawLivingMon())
+        SetMainCallback2(CB2_WhiteOut);
+    else
+        UpdateFollowingPokemon();
+}
+
+bool32 IsNuzlockeGameOver(void)
+{
+    return FlagGet(FLAG_NUZLOCKE) && FlagGet(FLAG_NUZLOCKE_BROKEN_WHITEOUT);
+}
+
+// The main menu does not offer to continue this save anymore. A run that was never saved has nothing to lock,
+// and saving it would overwrite the save file of another run.
+void TrySaveNuzlockeGameOver(void)
+{
+    if (IsNuzlockeGameOver() && !gDifferentSaveFile)
+        TrySavingData(SAVE_NORMAL);
 }

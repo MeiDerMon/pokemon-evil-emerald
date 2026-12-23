@@ -33,6 +33,7 @@
 #include "mail.h"
 #include "move_relearner.h"
 #include "naming_screen.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "ow_abilities.h"
 #include "party_menu.h"
@@ -3683,7 +3684,8 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot 
                         }
                         // Check use validity.
                         if ((effectFlags & (ITEM4_REVIVE >> 2) && currentHP != 0)
-                              || (!(effectFlags & (ITEM4_REVIVE >> 2)) && currentHP == 0))
+                              || (!(effectFlags & (ITEM4_REVIVE >> 2)) && currentHP == 0)
+                              || IsNuzlockeDead(&mon->box))
                         {
                             itemEffectParam++;
                             break;
@@ -6618,40 +6620,32 @@ void HealPokemon(struct Pokemon *mon)
 {
     u32 data;
 
-    if (FlagGet(FLAG_NUZLOCKE)) {
-        if (GetMonData(mon, MON_DATA_HP) != 0) {
-            data = GetMonData(mon, MON_DATA_MAX_HP);
-            SetMonData(mon, MON_DATA_HP, &data);
+    if (IsNuzlockeDead(&mon->box))
+        return;
 
-            data = STATUS1_NONE;
-            SetMonData(mon, MON_DATA_STATUS, &data);
+    data = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &data);
 
-            MonRestorePP(mon);
-        }
-    } else {
-        data = GetMonData(mon, MON_DATA_MAX_HP);
-        SetMonData(mon, MON_DATA_HP, &data);
+    data = STATUS1_NONE;
+    SetMonData(mon, MON_DATA_STATUS, &data);
 
-        data = STATUS1_NONE;
-        SetMonData(mon, MON_DATA_STATUS, &data);
-
-        MonRestorePP(mon);
-    }
+    MonRestorePP(mon);
 }
 
 void HealBoxPokemon(struct BoxPokemon *boxMon)
 {
     u32 data;
 
-    if (!FlagGet(FLAG_NUZLOCKE)) {
-        data = 0;
-        SetBoxMonData(boxMon, MON_DATA_HP_LOST, &data);
+    if (IsNuzlockeDead(boxMon))
+        return;
 
-        data = STATUS1_NONE;
-        SetBoxMonData(boxMon, MON_DATA_STATUS, &data);
+    data = 0;
+    SetBoxMonData(boxMon, MON_DATA_HP_LOST, &data);
 
-        BoxMonRestorePP(boxMon);
-    }
+    data = STATUS1_NONE;
+    SetBoxMonData(boxMon, MON_DATA_STATUS, &data);
+
+    BoxMonRestorePP(boxMon);
 }
 
 enum PokemonCry GetCryIdBySpecies(enum Species species)

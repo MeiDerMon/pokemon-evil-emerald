@@ -21,6 +21,7 @@
 #include "menu.h"
 #include "mon_markings.h"
 #include "naming_screen.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pc_screen_effect.h"
@@ -4290,6 +4291,10 @@ static bool8 DoShowPartyMenu(void)
 
 static void UpdateBoxToSendMons(void)
 {
+    // Newly caught Pokémon go to the current box
+    if (FlagGet(FLAG_NUZLOCKE) && StorageGetCurrentBox() == NUZLOCKE_GRAVEYARD_BOX)
+        SetCurrentBox(sLastUsedBox);
+
     if (sLastUsedBox != StorageGetCurrentBox())
     {
         FlagClear(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
@@ -7772,6 +7777,16 @@ static bool8 SetMenuTexts_Mon(void)
 {
     enum Species species = GetSpeciesAtCursorPosition();
 
+    if (IsNuzlockeDead(GetCursorBoxMon()))
+    {
+        if (sIsMonBeingMoved || sAutoActionOn || sStorage->boxOption == OPTION_SELECT_MON)
+            return FALSE;
+        SetMenuText(MENU_SUMMARY);
+        SetMenuText(MENU_RELEASE);
+        SetMenuText(MENU_CANCEL);
+        return TRUE;
+    }
+
     switch (sStorage->boxOption)
     {
     case OPTION_DEPOSIT:
@@ -7832,6 +7847,10 @@ static bool8 SetMenuTexts_Mon(void)
 static bool8 SetMenuTexts_Item(void)
 {
     if (sStorage->displayMonSpecies == SPECIES_EGG)
+        return FALSE;
+
+    // A dead Pokémon can only give items back
+    if (IsNuzlockeDead(GetCursorBoxMon()) && (IsMovingItem() || sStorage->displayMonItemId == ITEM_NONE))
         return FALSE;
 
     if (!IsMovingItem())
@@ -8586,7 +8605,7 @@ static void MultiMove_SetIconToBg(u8 x, u8 y)
     u32 personality = GetCurrentBoxMonData(position, MON_DATA_PERSONALITY);
     bool32 isEgg = GetCurrentBoxMonData(position, MON_DATA_IS_EGG);
 
-    if (species != SPECIES_NONE)
+    if (species != SPECIES_NONE && !IsNuzlockeDead(GetBoxedMonPtr(StorageGetCurrentBox(), position)))
     {
         const u8 *iconGfx = GetMonIconPtrIsEgg(species, personality, isEgg);
         u8 index = GetValidMonIconPalIndex(species) + 8;
@@ -8670,6 +8689,9 @@ static void MultiMove_GetMonsFromSelection(void)
 #endif
                 sMultiMove->boxMons[monArrayId] = *boxMon;
 
+            if (IsNuzlockeDead(boxMon)) // Stays where it is
+                ZeroBoxMonData(&sMultiMove->boxMons[monArrayId]);
+
             monArrayId++;
             boxPosition++;
         }
@@ -8690,8 +8712,11 @@ static void MultiMove_RemoveMonsFromBox(void)
         u8 boxPosition = (IN_BOX_COLUMNS * i) + sMultiMove->minColumn;
         for (j = sMultiMove->minColumn; j < columnCount; j++)
         {
-            DestroyBoxMonIconAtPosition(boxPosition);
-            ZeroBoxMonAt(boxId, boxPosition);
+            if (!IsNuzlockeDead(GetBoxedMonPtr(boxId, boxPosition)))
+            {
+                DestroyBoxMonIconAtPosition(boxPosition);
+                ZeroBoxMonAt(boxId, boxPosition);
+            }
             boxPosition++;
         }
     }

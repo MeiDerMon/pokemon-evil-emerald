@@ -18,6 +18,7 @@
 #include "list_menu.h"
 #include "mystery_event_menu.h"
 #include "naming_screen.h"
+#include "nuzlocke.h"
 #include "oak_speech.h"
 #include "option_menu.h"
 #include "overworld.h"
@@ -258,6 +259,7 @@ static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech
 
 static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
 static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
+static const u8 gText_NuzlockeGameOver[] = _("Your NUZLOCKE has ended. Start a\nnew game to try again.");
 static const u8 gJPText_No1MSubCircuit[] = _("1Mサブきばんが ささっていません！");
 static const u8 gText_BatteryRunDry[] = _("The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.");
 
@@ -661,6 +663,13 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
         switch (gSaveFileStatus)
         {
         case SAVE_STATUS_OK:
+            if (IsNuzlockeGameOver())
+            {
+                CreateMainMenuErrorWindow(gText_NuzlockeGameOver);
+                tMenuType = HAS_NO_SAVED_GAME;
+                gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
+                break;
+            }
             tMenuType = HAS_SAVED_GAME;
             if (IsMysteryGiftEnabled())
                 tMenuType++;
