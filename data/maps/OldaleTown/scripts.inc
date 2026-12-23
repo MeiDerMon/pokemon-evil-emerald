@@ -219,8 +219,21 @@ OldaleTown_EventScript_NuzlockeGiveGRepel::
 	giveitem ITEM_G_REPEL
 	return
 
-@ Which berries: open question in DESIGN.md
+@ One message for all of them, giveitem would show two boxes per berry
 OldaleTown_EventScript_NuzlockeGiveBerries::
+	additem ITEM_CHERI_BERRY, 99
+	additem ITEM_CHESTO_BERRY, 99
+	additem ITEM_PECHA_BERRY, 99
+	additem ITEM_RAWST_BERRY, 99
+	additem ITEM_ASPEAR_BERRY, 99
+	additem ITEM_LEPPA_BERRY, 99
+	additem ITEM_ORAN_BERRY, 99
+	additem ITEM_PERSIM_BERRY, 99
+	playfanfare MUS_OBTAIN_ITEM
+	message OldaleTown_Text_NuzlockeBerries
+	waitfanfare
+	waitmessage
+	waitbuttonpress
 	return
 
 OldaleTown_EventScript_NuzlockeActive::
@@ -235,7 +248,6 @@ OldaleTown_EventScript_NuzlockeAskDecline::
 	goto OldaleTown_EventScript_NuzlockeDeclined
 	end
 
-@ What the player gets here: open question in DESIGN.md
 OldaleTown_EventScript_NuzlockeDeclined::
 	msgbox OldaleTown_Text_NuzlockeDeclined, MSGBOX_DEFAULT
 	release
@@ -251,7 +263,6 @@ OldaleTown_EventScript_NuzlockeBagFull::
 	release
 	end
 
-@ What a failed check leads to: open question in DESIGN.md. Until then the mode just stays off
 OldaleTown_EventScript_NuzlockeUntracked::
 	msgbox OldaleTown_Text_NuzlockeUntracked, MSGBOX_DEFAULT
 	release
@@ -473,6 +484,11 @@ OldaleTown_Text_NuzlockeActivated:
 
 OldaleTown_Text_NuzlockeGifts:
 	.string "You will need these on your way.$"
+
+OldaleTown_Text_NuzlockeBerries:
+	.string "Obtained 99 each of the CHERI, CHESTO,\n"
+	.string "PECHA, RAWST, ASPEAR, LEPPA, ORAN\l"
+	.string "and PERSIM BERRIES!$"
 
 OldaleTown_Text_NuzlockeActive:
 	.string "One POKéMON per location, and no\n"
