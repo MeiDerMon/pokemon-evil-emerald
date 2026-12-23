@@ -24,6 +24,7 @@
 #include "menu.h"
 #include "mirage_tower.h"
 #include "metatile_behavior.h"
+#include "nuzlocke.h"
 #include "palette.h"
 #include "oras_dowse.h"
 #include "overworld.h"
@@ -67,6 +68,7 @@ static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKé
 static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
 static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
 static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p");
+static const u8 sText_NuzlockeGameOver[] = _("{PLAYER} has no POKéMON left to fight.\nThe NUZLOCKE vow holds to the end,\nand this is where the journey ends…\p");
 
 // data[0] is used universally by tasks in this file as a state for switches
 #define tState       data[0]
@@ -1414,6 +1416,8 @@ static const u8 *GenerateRecoveryMessage(u8 taskId)
     bool32 forfeitTrainer = DidPlayerForfeitNormalTrainerBattle();
     bool32 destinationIsPlayersHouse = (gTasks[taskId].tIsPlayerHouse == TRUE);
 
+    if (IsNuzlockeGameOver())
+        return sText_NuzlockeGameOver;
     if (GetSafariZoneFlag() && ShouldRetireFromSafariOnWhiteout())
         return sText_PlayerScurriedFromSafari;
     if (forfeitTrainer && destinationIsPlayersHouse)
@@ -1454,6 +1458,9 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
         break;
     }
     case WHITEOUT_CUTSCENE_LEAVE_MSG_SCREEN:
+        if (IsNuzlockeGameOver())
+            DoSoftReset();
+
         windowId = gTasks[taskId].tWindowId;
         ClearWindowTilemap(windowId);
         CopyWindowToVram(windowId, COPYWIN_MAP);
