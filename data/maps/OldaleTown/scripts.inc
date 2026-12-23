@@ -463,27 +463,38 @@ OldaleTown_Text_PotionExplanation:
 	.string "in certain situations.$"
 
 OldaleTown_Text_NuzlockeOffer:
-	.string "I keep the rules of the NUZLOCKE.\p"
-	.string "You may catch only one POKéMON per\n"
-	.string "location, from your first battle\l"
-	.string "there.\p"
-	.string "And a POKéMON that faints must never\n"
-	.string "battle again.\p"
-	.string "Do you want to take on the NUZLOCKE?$"
+	.string "Ah, a young TRAINER with a bright\n"
+	.string "look in the eyes.\p"
+	.string "I walked all of HOENN once, when my\n"
+	.string "beard was still black.\p"
+	.string "Back then, some of us took an old vow.\n"
+	.string "We called it the NUZLOCKE.\p"
+	.string "In each place, only one POKéMON from\n"
+	.string "your first battle may join you.\p"
+	.string "And a POKéMON that faints has fought\n"
+	.string "its last battle. You let it rest.\p"
+	.string "It is a hard road. But no TRAINER ever\n"
+	.string "loved a team more than we did.\p"
+	.string "Will you take the NUZLOCKE vow?$"
 
 OldaleTown_Text_NuzlockeConfirm:
-	.string "You have kept to the rules so far.\n"
-	.string "Well done!\p"
-	.string "Every location where you had a wild\n"
-	.string "battle counts as used.\p"
-	.string "Once you begin, there is no way back.\n"
-	.string "Are you sure?$"
+	.string "Let me look at you and your POKéMON…\p"
+	.string "Yes. You have walked with care so far,\n"
+	.string "as if you knew the vow already.\p"
+	.string "But the places where you have battled\n"
+	.string "wild POKéMON are behind you now.\p"
+	.string "They will not offer you a partner\n"
+	.string "again.\p"
+	.string "A vow is not a coat you can take off.\n"
+	.string "Once spoken, it holds to the end.\p"
+	.string "Do you give me your word?$"
 
 OldaleTown_Text_NuzlockeActivated:
-	.string "NUZLOCKE MODE is now active!$"
+	.string "{PLAYER} took the NUZLOCKE vow!$"
 
 OldaleTown_Text_NuzlockeGifts:
-	.string "You will need these on your way.$"
+	.string "Then you do not walk alone. These\n"
+	.string "served me well on my own journey.$"
 
 OldaleTown_Text_NuzlockeBerries:
 	.string "Obtained 99 each of the CHERI, CHESTO,\n"
@@ -491,41 +502,53 @@ OldaleTown_Text_NuzlockeBerries:
 	.string "and PERSIM BERRIES!$"
 
 OldaleTown_Text_NuzlockeActive:
-	.string "One POKéMON per location, and no\n"
-	.string "second chances. Take care of your team!$"
+	.string "I lost dear friends on my journey.\n"
+	.string "I still remember every name.\p"
+	.string "Take good care of yours, {PLAYER}.$"
 
 OldaleTown_Text_NuzlockeAskDecline:
-	.string "Do you want to turn the NUZLOCKE down\n"
-	.string "for good? I will not ask you again.$"
+	.string "I see. It is no shame to say no.\p"
+	.string "But I ask a TRAINER only once. Shall\n"
+	.string "I never speak of the vow again?$"
 
 OldaleTown_Text_NuzlockeDeclined:
-	.string "Then travel at your own pace.\n"
-	.string "HOENN is tough enough without my rules.$"
+	.string "Then travel with a light heart,\n"
+	.string "{PLAYER}.\p"
+	.string "HOENN is harsh enough without an old\n"
+	.string "man's vow.$"
 
 OldaleTown_Text_NuzlockeLater:
-	.string "Think it over. I will be here.\p"
-	.string "But I do watch how you play until then.$"
+	.string "Take your time. I am here every day,\n"
+	.string "rain or shine.\p"
+	.string "But walk as if you had already given\n"
+	.string "your word. I will be able to tell.$"
 
 OldaleTown_Text_NuzlockeUntracked:
-	.string "Your journey began before I started to\n"
-	.string "keep watch. I cannot check it.\p"
-	.string "The NUZLOCKE needs a new game.$"
+	.string "Hm… You were already on the road\n"
+	.string "before I came to this town.\p"
+	.string "I cannot tell how you have walked, and\n"
+	.string "the vow allows no guesses.\p"
+	.string "It can only be taken on a brand-new\n"
+	.string "journey.$"
 
 OldaleTown_Text_NuzlockeBrokenWhiteout:
-	.string "Hm… Your whole team has already been\n"
-	.string "defeated once.$"
+	.string "Hm… I see it in your POKéMON's eyes.\n"
+	.string "Your whole team has fallen before.$"
 
 OldaleTown_Text_NuzlockeBrokenFaint:
-	.string "Hm… One of your POKéMON battled again\n"
-	.string "after it had fainted.$"
+	.string "Hm… One of your POKéMON fainted, and\n"
+	.string "yet you sent it into battle again.$"
 
 OldaleTown_Text_NuzlockeBrokenCatch:
-	.string "Hm… You caught more than one POKéMON\n"
-	.string "at the same location.$"
+	.string "Hm… Two of your POKéMON carry the\n"
+	.string "scent of the same place.\p"
+	.string "The vow allows only one.$"
 
 OldaleTown_Text_NuzlockeCheckFailed:
-	.string "That breaks the rules, so I cannot\n"
-	.string "start the NUZLOCKE for you.$"
+	.string "I do not blame you. But the vow must\n"
+	.string "be kept from the very first step.\p"
+	.string "It can only be taken on a brand-new\n"
+	.string "journey.$"
 
 OldaleTown_Text_WaitDontComeInHere:
 	.string "Aaaaah! Wait!\n"
