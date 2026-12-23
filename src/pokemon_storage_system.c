@@ -7782,7 +7782,8 @@ static bool8 SetMenuTexts_Mon(void)
         if (sIsMonBeingMoved || sAutoActionOn || sStorage->boxOption == OPTION_SELECT_MON)
             return FALSE;
         SetMenuText(MENU_SUMMARY);
-        SetMenuText(MENU_RELEASE);
+        if (sStorage->displayMonItemId == ITEM_NONE) // Its item would be lost if the Bag is still full
+            SetMenuText(MENU_RELEASE);
         SetMenuText(MENU_CANCEL);
         return TRUE;
     }

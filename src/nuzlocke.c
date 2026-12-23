@@ -153,12 +153,15 @@ bool32 IsNuzlockeDead(struct BoxPokemon *boxMon)
     return FlagGet(FLAG_NUZLOCKE) && GetBoxMonData(boxMon, MON_DATA_NUZLOCKE_FAINTED);
 }
 
-// If the Bag is full, the Pokémon keeps the item. It can still be taken from it in the PC.
+// Mail goes to the PC's mailbox, because the Bag would not keep its message. If the Bag is full, the Pokémon keeps
+// the item. It can still be taken from it in the PC.
 static void ReturnHeldItem(struct Pokemon *mon)
 {
     enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
     u32 none = ITEM_NONE;
 
+    if (MonHasMail(mon) && TakeMailFromMonAndSave(mon) != MAIL_NONE)
+        return;
     if (item == ITEM_NONE || !AddBagItem(item, 1))
         return;
 
@@ -249,6 +252,13 @@ void TryUpdateNuzlockeGraveyard(void)
             anyBuried |= TryBuryMon(mon);
     }
     MoveDeadBoxMonsToGraveyard();
+
+    // Newly caught Pokémon go to the current box
+    if (StorageGetCurrentBox() == NUZLOCKE_GRAVEYARD_BOX)
+    {
+        gPokemonStoragePtr->currentBox = 0;
+        VarSet(VAR_PC_BOX_TO_SEND_MON, 0);
+    }
 
     if (!anyBuried)
         return;

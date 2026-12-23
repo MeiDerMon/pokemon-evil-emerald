@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "item.h"
+#include "mail.h"
 #include "nuzlocke.h"
 #include "pokedex.h"
 #include "pokemon.h"
@@ -154,4 +155,64 @@ TEST("Nuzlocke: a living boxed Pokémon joins the party if a won battle left non
     EXPECT_NE(GetMonData(&party[0], MON_DATA_HP), 0);
     EXPECT_EQ(CountMonsInBox(2), 0);
     EXPECT_EQ(CountMonsInBox(NUZLOCKE_GRAVEYARD_BOX), 1);
+}
+
+TEST("Nuzlocke: a full graveyard and a full Bag lose neither the dead Pokémon nor its item")
+{
+    enum Item item = ITEM_LEFTOVERS;
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    ResetPokemonStorageSystem();
+    ZeroPlayerPartyMons();
+    ClearBag();
+    CreateMon(&party[0], SPECIES_ARON, 20, 0, OTID_STRUCT_PLAYER_ID);
+    CalculateMonStats(&party[0]);
+    CreateMon(&party[1], SPECIES_MAREEP, 20, 0, OTID_STRUCT_PLAYER_ID);
+    CalculateMonStats(&party[1]);
+    for (u32 boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
+        SetBoxMonAt(NUZLOCKE_GRAVEYARD_BOX, boxPos, &party[0].box);
+    gPokemonStoragePtr->currentBox = NUZLOCKE_GRAVEYARD_BOX;
+    for (item = ITEM_POTION; CheckBagHasSpace(ITEM_LEFTOVERS, 1); item++)
+        AddBagItem(item, 1);
+    item = ITEM_LEFTOVERS;
+    SetMonData(&party[1], MON_DATA_HELD_ITEM, &item);
+    MarkFainted(&party[1]);
+
+    FlagSet(FLAG_NUZLOCKE);
+    TryUpdateNuzlockeGraveyard();
+    FlagClear(FLAG_NUZLOCKE);
+
+    EXPECT_EQ(CalculatePlayerPartyCount(), 1);
+    EXPECT_EQ(CountMonsInBox(NUZLOCKE_GRAVEYARD_BOX), IN_BOX_COUNT);
+    EXPECT_EQ(GetBoxMonDataAt(NUZLOCKE_GRAVEYARD_BOX - 1, 0, MON_DATA_SPECIES), SPECIES_MAREEP);
+    EXPECT_EQ(GetBoxMonDataAt(NUZLOCKE_GRAVEYARD_BOX - 1, 0, MON_DATA_HELD_ITEM), ITEM_LEFTOVERS);
+    EXPECT_EQ(StorageGetCurrentBox(), 0);
+    ClearBag();
+}
+
+TEST("Nuzlocke: the mail of a dead Pokémon goes to the PC with its message")
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    ResetPokemonStorageSystem();
+    ZeroPlayerPartyMons();
+    ClearBag();
+    ClearAllMail();
+    CreateMon(&party[0], SPECIES_ARON, 20, 0, OTID_STRUCT_PLAYER_ID);
+    CalculateMonStats(&party[0]);
+    CreateMon(&party[1], SPECIES_MAREEP, 20, 0, OTID_STRUCT_PLAYER_ID);
+    CalculateMonStats(&party[1]);
+    gSaveBlock1Ptr->mail[GiveMailToMonByItemId(&party[1], ITEM_ORANGE_MAIL)].words[0] = 123;
+    MarkFainted(&party[1]);
+
+    FlagSet(FLAG_NUZLOCKE);
+    TryUpdateNuzlockeGraveyard();
+    FlagClear(FLAG_NUZLOCKE);
+
+    EXPECT_EQ(GetBoxMonDataAt(NUZLOCKE_GRAVEYARD_BOX, 0, MON_DATA_HELD_ITEM), ITEM_NONE);
+    EXPECT_EQ(gSaveBlock1Ptr->mail[PARTY_SIZE].itemId, ITEM_ORANGE_MAIL);
+    EXPECT_EQ(gSaveBlock1Ptr->mail[PARTY_SIZE].words[0], 123);
+    EXPECT_EQ(gSaveBlock1Ptr->mail[0].itemId, ITEM_NONE);
+    EXPECT(!CheckBagHasItem(ITEM_ORANGE_MAIL, 1));
+    ClearAllMail();
 }
