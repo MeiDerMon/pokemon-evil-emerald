@@ -187,6 +187,96 @@ OldaleTown_Movement_Unknown2:
 	walk_up
 	step_end
 
+OldaleTown_EventScript_NuzlockeMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_NUZLOCKE, OldaleTown_EventScript_NuzlockeActive
+	goto_if_set FLAG_NUZLOCKE_DECLINED, OldaleTown_EventScript_NuzlockeDeclined
+	msgbox OldaleTown_Text_NuzlockeOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldaleTown_EventScript_NuzlockeAskDecline
+	goto_if_unset FLAG_NUZLOCKE_TRACKED, OldaleTown_EventScript_NuzlockeUntracked
+	goto_if_set FLAG_NUZLOCKE_BROKEN_WHITEOUT, OldaleTown_EventScript_NuzlockeBrokenWhiteout
+	goto_if_set FLAG_NUZLOCKE_BROKEN_FAINT, OldaleTown_EventScript_NuzlockeBrokenFaint
+	goto_if_set FLAG_NUZLOCKE_BROKEN_CATCH, OldaleTown_EventScript_NuzlockeBrokenCatch
+	msgbox OldaleTown_Text_NuzlockeConfirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldaleTown_EventScript_NuzlockeLater
+	checkitemspace ITEM_POKE_BALL, 50
+	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_NuzlockeBagFull
+	setflag FLAG_NUZLOCKE
+	playfanfare MUS_OBTAIN_BADGE
+	message OldaleTown_Text_NuzlockeActivated
+	waitmessage
+	waitfanfare
+	msgbox OldaleTown_Text_NuzlockeGifts, MSGBOX_DEFAULT
+	giveitem ITEM_N_CANDY
+	call_if_unset FLAG_FIRST_CENTER, OldaleTown_EventScript_NuzlockeGiveGRepel @ Else the nurse already gave it
+	giveitem ITEM_POKE_BALL, 50
+	call OldaleTown_EventScript_NuzlockeGiveBerries
+	goto OldaleTown_EventScript_NuzlockeActive
+	end
+
+OldaleTown_EventScript_NuzlockeGiveGRepel::
+	giveitem ITEM_G_REPEL
+	return
+
+@ Which berries: open question in DESIGN.md
+OldaleTown_EventScript_NuzlockeGiveBerries::
+	return
+
+OldaleTown_EventScript_NuzlockeActive::
+	msgbox OldaleTown_Text_NuzlockeActive, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeAskDecline::
+	msgbox OldaleTown_Text_NuzlockeAskDecline, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldaleTown_EventScript_NuzlockeLater
+	setflag FLAG_NUZLOCKE_DECLINED
+	goto OldaleTown_EventScript_NuzlockeDeclined
+	end
+
+@ What the player gets here: open question in DESIGN.md
+OldaleTown_EventScript_NuzlockeDeclined::
+	msgbox OldaleTown_Text_NuzlockeDeclined, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeLater::
+	msgbox OldaleTown_Text_NuzlockeLater, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeBagFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ What a failed check leads to: open question in DESIGN.md. Until then the mode just stays off
+OldaleTown_EventScript_NuzlockeUntracked::
+	msgbox OldaleTown_Text_NuzlockeUntracked, MSGBOX_DEFAULT
+	release
+	end
+
+OldaleTown_EventScript_NuzlockeBrokenWhiteout::
+	msgbox OldaleTown_Text_NuzlockeBrokenWhiteout, MSGBOX_DEFAULT
+	goto OldaleTown_EventScript_NuzlockeCheckFailed
+	end
+
+OldaleTown_EventScript_NuzlockeBrokenFaint::
+	msgbox OldaleTown_Text_NuzlockeBrokenFaint, MSGBOX_DEFAULT
+	goto OldaleTown_EventScript_NuzlockeCheckFailed
+	end
+
+OldaleTown_EventScript_NuzlockeBrokenCatch::
+	msgbox OldaleTown_Text_NuzlockeBrokenCatch, MSGBOX_DEFAULT
+	goto OldaleTown_EventScript_NuzlockeCheckFailed
+	end
+
+OldaleTown_EventScript_NuzlockeCheckFailed::
+	msgbox OldaleTown_Text_NuzlockeCheckFailed, MSGBOX_DEFAULT
+	release
+	end
+
 OldaleTown_EventScript_FootprintsMan::
 	lock
 	faceplayer
@@ -360,6 +450,66 @@ OldaleTown_Text_PotionExplanation:
 	.string "A POTION can be used anytime, so it's\n"
 	.string "even more useful than a POKéMON CENTER\l"
 	.string "in certain situations.$"
+
+OldaleTown_Text_NuzlockeOffer:
+	.string "I keep the rules of the NUZLOCKE.\p"
+	.string "You may catch only one POKéMON per\n"
+	.string "location, from your first battle\l"
+	.string "there.\p"
+	.string "And a POKéMON that faints must never\n"
+	.string "battle again.\p"
+	.string "Do you want to take on the NUZLOCKE?$"
+
+OldaleTown_Text_NuzlockeConfirm:
+	.string "You have kept to the rules so far.\n"
+	.string "Well done!\p"
+	.string "Every location where you had a wild\n"
+	.string "battle counts as used.\p"
+	.string "Once you begin, there is no way back.\n"
+	.string "Are you sure?$"
+
+OldaleTown_Text_NuzlockeActivated:
+	.string "NUZLOCKE MODE is now active!$"
+
+OldaleTown_Text_NuzlockeGifts:
+	.string "You will need these on your way.$"
+
+OldaleTown_Text_NuzlockeActive:
+	.string "One POKéMON per location, and no\n"
+	.string "second chances. Take care of your team!$"
+
+OldaleTown_Text_NuzlockeAskDecline:
+	.string "Do you want to turn the NUZLOCKE down\n"
+	.string "for good? I will not ask you again.$"
+
+OldaleTown_Text_NuzlockeDeclined:
+	.string "Then travel at your own pace.\n"
+	.string "HOENN is tough enough without my rules.$"
+
+OldaleTown_Text_NuzlockeLater:
+	.string "Think it over. I will be here.\p"
+	.string "But I do watch how you play until then.$"
+
+OldaleTown_Text_NuzlockeUntracked:
+	.string "Your journey began before I started to\n"
+	.string "keep watch. I cannot check it.\p"
+	.string "The NUZLOCKE needs a new game.$"
+
+OldaleTown_Text_NuzlockeBrokenWhiteout:
+	.string "Hm… Your whole team has already been\n"
+	.string "defeated once.$"
+
+OldaleTown_Text_NuzlockeBrokenFaint:
+	.string "Hm… One of your POKéMON battled again\n"
+	.string "after it had fainted.$"
+
+OldaleTown_Text_NuzlockeBrokenCatch:
+	.string "Hm… You caught more than one POKéMON\n"
+	.string "at the same location.$"
+
+OldaleTown_Text_NuzlockeCheckFailed:
+	.string "That breaks the rules, so I cannot\n"
+	.string "start the NUZLOCKE for you.$"
 
 OldaleTown_Text_WaitDontComeInHere:
 	.string "Aaaaah! Wait!\n"

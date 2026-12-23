@@ -10,6 +10,8 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Battles | All double battles, wild ones included | Decided |
 | Wild encounters | The wild pair is the encounter: the player KOs one and may catch the other. Grass, surfing, fishing, Rock Smash, Sweet Scent and mass outbreaks always roll two Pokémon from the same table (`WE_DOUBLE_WILD_CHANCE` 100 in `include/config/wild_encounter.h`). Not `WE_FLAG_FORCE_DOUBLE_WILD` = `FLAG_ALWAYS_SET`: a whiteout clears that flag (`Overworld_ResetBattleFlagsAndVars`, `src/overworld.c`). Poké Balls stay blocked while both are alive (`GetBallThrowableState`, `src/item_use.c`). With only one usable Pokémon the player fights 1 vs 2 (`WE_DOUBLE_WILD_REQUIRE_2_MONS` stays FALSE), so nobody can skip the pair by carrying one Pokémon. Still single: the Safari Zone, roamers, scripted statics, Battle Pike and Battle Pyramid | Decided, in code |
 | Nuzlocke | Optional mode, enforced by the game (faints and encounters). Activated in Oldale Town, not at New Game. The choice is made once and is final. Dupes clause per evolution line, for both Pokémon of the wild pair. Shiny clause on. Fainted Pokémon go to a graveyard box. No Revives. Whiteout means game over, and the save stays locked | Decided |
+| Nuzlocke activation | An NPC next to the sign in Oldale Town (`OldaleTown_EventScript_NuzlockeMan`) sets `FLAG_NUZLOCKE`. He checks first whether the player has kept to the rules since New Game. Broken by: a second catch at a location, a Pokémon that battles again after it fainted (healing alone is fine, the Pokémon Center heals the whole party), a whiteout. Locations with a wild battle before the activation count as used. On activation he gives the N. Candy, the G. Repel (unless the first Pokémon Center already did), 50 Poké Balls and 99 of each relevant berry (which ones: open question) | Decided, in code except the berries |
+| Nuzlocke tracking | Runs from New Game on in every save and changes no gameplay (`src/nuzlocke.c`). A location is a map section, so all floors of a cave are one location. A wild battle uses up its location however it ends, unless every wild Pokémon is a dupe or shiny. Dupes go by the Pokédex: any stage of the line caught before, starters included. Shiny catches never count. A fainted Pokémon keeps a mark (`MON_DATA_NUZLOCKE_FAINTED`) for the later graveyard. The battle that saves Birch does not count. Saves from before this feature cannot activate the mode | In code |
 | Difficulty | Run & Bun / Emerald Kaizo: most players wipe repeatedly, scouting and damage calcs are expected | Decided |
 | Gimmicks | Mega Evolution and Terastallization only | Decided |
 | Gimmick unlocks | The player gets the Mega Ring after Flannery (Flannery already Mega Evolves in her battle) and the Tera Orb after Winona (Winona already uses Tera). From Norman on, gym leaders have 2 gimmick uses per battle: 2 Megas, 1 Mega and 1 Tera, or 2 Teras, and a Mega Evolved Pokémon may also Terastallize. Norman uses no Tera yet. The player gets 2 uses per battle after Norman. Needs code: the engine allows one Mega and one Tera per trainer per battle, and blocks Tera on a Mega (`CanMegaEvolve` in `src/battle_util.c`, `CanTerastallize` in `src/battle_terastal.c`) | Decided |
@@ -42,7 +44,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
 | Bag size | Items pocket holds 60 slots (`BAG_ITEMS_COUNT`). Changes the SaveBlock: older saves do not load | Decided, in code |
 | Starters | The player picks one of 3 starter duos, pairs that work together. The pair does not count as an encounter. No starter from the Treecko or Bulbasaur lines (Littleroot Outcove static). Pairs: Aron + Bellsprout, Weedle + Mareep, Ralts + Starly (section "Starter duos") | Decided, in code |
-| Poké Balls | 50 from the professor, 50 more when Nuzlocke mode is activated | Decided |
+| Poké Balls | 50 from the professor, 50 more when Nuzlocke mode is activated | Decided, in code |
 | Early game | Running Shoes right after setting the clock. After the battle against May in the south of Oldale Town the player gets the Pokédex and everything else at once, so they can go straight on to the west. The catching tutorial in Petalburg City is optional: the player can just walk on to the west | Decided |
 | Encounters everywhere | New routes and locations are added (such as Littleroot Outcove). Every location without encounters, cities included, gets encounters | Decided |
 | Static encounters | New routes and locations have a static encounter: a pair on the overworld, talking to it starts a double battle, one of the two can be caught. Statics have a gimmick, for example a strong held item. Listed under "Static encounters" below | Decided |
@@ -199,7 +201,7 @@ First the structure of the whole game, then one sprint per badge.
 4. **Rules in the data**: player move bans, TM list and hidden abilities: done (see Rules). Still open: evolution methods changed
    (show the list of every affected species first); Booster Energy evolutions.
 5. **Engine and early game**: wild doubles: done (see Rules). Nuzlocke logic
-   and its activation in Oldale, static encounter logic, Running Shoes, Poké Balls, May and the Pokédex in Oldale,
+   (activation in Oldale and rule tracking are done; still open: graveyard box, permadeath, blocking catches, game over), static encounter logic, Running Shoes, Poké Balls, May and the Pokédex in Oldale,
    optional tutorial, the declinable story battles made mandatory (rival on Route 104, Wally in Mauville, rival in Lilycove), Evo. Booster changed to work on any species, 2 gimmick uses per battle (Mega plus Tera on one Pokémon), strong winds
    as a starting status for Winona, random Elite Four teams, and AI Tera timing in doubles (today the first Pokémon with a Tera Type uses it
    as soon as it attacks, see ENGINE_NOTES.md), so that 2 gimmick uses are not spent on the leads. For every skipped event, check that every flag later events need is still
@@ -230,18 +232,21 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
    (The Bag part is decided, see Rules.)
 3. **Cynthia's third and fourth battle**: where?
 4. **Gym leader gauntlet**: which leaders are paired?
+5. **Nuzlocke activation**: what happens when the check fails (now: the NPC names the reason and the mode stays off), what players
+   who decline get (now: nothing), and which berries count as relevant (now: none; `OldaleTown_EventScript_NuzlockeGiveBerries`).
+   The berry pocket holds 46 kinds, fewer than there are berries.
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
 
-1. **Nothing sets `FLAG_NUZLOCKE`** (to be activated in Oldale Town, To do phase 1 step 5), and there is no encounter or permadeath logic. With the flag on, `HealBoxPokemon`
+1. **Nuzlocke mode is not enforced yet**: the NPC in Oldale Town sets `FLAG_NUZLOCKE`, but nothing blocks catches or removes fainted Pokémon (To do phase 1 step 5). With the flag on, `HealBoxPokemon`
    (`src/pokemon.c`) skips every boxed Pokémon, including living ones, which then keep their damage.
 2. **777 of 856 trainers are still single battles** (`dex.py check-trainers --summary`).
 3. **`TRAINER_HOWDYGAUDI`** has no levels (so Lv100) and gives Swampert an ability it does not have, which triggers an engine
    assert. `LittlerootTown_EventScript_HowdyGaudi` starts `TRAINER_CYNTHIA_1` instead, and no map object uses that script.
 4. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
    upstream (Littleroot, respawn in the player's house).
-5. No script gives the player a Tera Orb, Mega Ring, N. Candy or Status Powder (planned: see Gimmick unlocks). Only Cynthia 1 gives an Evo. Booster so far.
+5. No script gives the player a Tera Orb, Mega Ring or Status Powder (planned: see Gimmick unlocks). Only Cynthia 1 gives an Evo. Booster so far.
 
 Test baseline: the full `make check` has no failing test. Upstream tests that clash with the rules above are adapted to them, not
 listed as failing: protection moves get more PP with `MovesWithPP`, Exp. tests set `FLAG_IS_CHAMPION` (level cap 100) and expect

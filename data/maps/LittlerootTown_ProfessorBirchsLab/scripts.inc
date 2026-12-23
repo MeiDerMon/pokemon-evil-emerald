@@ -141,7 +141,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
 LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou, MSGBOX_DEFAULT
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BeforeIForget, MSGBOX_DEFAULT
-	giveitem ITEM_POKE_BALL, 15
+	giveitem ITEM_POKE_BALL, 50
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchPokemonWithPokeBalls, MSGBOX_DEFAULT
 	clearflag FLAG_HIDE_ROUTE_101_BOY
 	setvar VAR_BIRCH_LAB_STATE, 3
