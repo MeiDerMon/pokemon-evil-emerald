@@ -9344,6 +9344,17 @@
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/PetalburgCanopy/border.bin",
       "blockdata_filepath": "data/layouts/PetalburgCanopy/map.bin"
+    },
+    {
+      "id": "LAYOUT_PETALBURG_CITY_WALLYS_HOUSE",
+      "name": "PetalburgCity_WallysHouse_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/PetalburgCity_WallysHouse/border.bin",
+      "blockdata_filepath": "data/layouts/PetalburgCity_WallysHouse/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
