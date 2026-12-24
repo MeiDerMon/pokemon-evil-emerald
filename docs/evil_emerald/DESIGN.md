@@ -41,6 +41,7 @@ Status legend: **Decided** by the owner, **In code** (found in the repo, treat a
 | Evolution methods | Level evolutions follow the level scaling. Item evolutions (stones etc.) stay item evolutions. Trade with an item (for example Metal Coat) becomes evolution by using the item. Every other condition (friendship, trade, time of day, location, special conditions) becomes a level evolution on the curve | Decided |
 | Special evolutions | Wanted, listed under "Special evolutions" below | Decided |
 | Bag in battle | Only Poké Balls, in every battle: the Bag is locked in trainer battles (`B_VAR_NO_BAG_USE`), and in wild battles only Poké Balls offer "Use" (`B_BAG_BALLS_ONLY`, `OpenContextMenu` in `src/item_menu.c`) | Decided, in code |
+| Battle style | Set is forced for everyone, with or without Nuzlocke mode (`ClearSetBScriptingStruct`, `src/battle_main.c`). The options menu has no BATTLE STYLE row, and the style stored in a save is ignored. Only single trainer battles are affected: the Shift prompt never appears in double battles | Decided, in code |
 | Critical Capture | Off (`B_CRITICAL_CAPTURE`) | Decided, in code |
 | Tera Shards | Change the Tera Type of a party Pokémon (`ItemUseOutOfBattle_TeraShard`) | Decided, in code |
 | Bag size | Items pocket holds 60 slots (`BAG_ITEMS_COUNT`). Changes the SaveBlock: older saves do not load | Decided, in code |
@@ -229,10 +230,8 @@ teams, judged in the context of these rules (doubles, no EVs, no setup or weathe
 
 ## Open questions
 1. **Starter duo, remaining point**: where the six Mega Stones are found.
-2. **Battle style in trainer battles.** The default style is Shift. Run & Bun forces Set. Same here, at least in Nuzlocke mode?
-   (The Bag part is decided, see Rules.)
-3. **Cynthia's third and fourth battle**: where?
-4. **Gym leader gauntlet**: which leaders are paired?
+2. **Cynthia's third and fourth battle**: where?
+3. **Gym leader gauntlet**: which leaders are paired?
 
 ## Known issues (checked against the repo at commit 2c6ebc240c, expansion 1.16.2)
 Remove an entry when it is fixed.
