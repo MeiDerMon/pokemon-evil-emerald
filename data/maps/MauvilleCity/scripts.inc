@@ -484,8 +484,10 @@ MauvilleCity_Text_WallyWeCanBeatAnyone:
 
 MauvilleCity_Text_WallyWillYouBattleMe:
 	.string "WALLY: Oh! Hi, {PLAYER}!\p"
+	.string "Your dad lent me a ZIGZAGOON so that\n"
+	.string "I could catch my RALTS.\p"
 	.string "I've gotten a lot stronger since\n"
-	.string "we met.\p"
+	.string "then.\p"
 	.string "{PLAYER}, I want you and my UNCLE to\n"
 	.string "understand that.\p"
 	.string "{PLAYER}, please, will you have\n"
@@ -537,9 +539,8 @@ MauvilleCity_Text_UncleNoNeedToBeDown:
 
 MauvilleCity_Text_UncleVisitUsSometime:
 	.string "UNCLE: {PLAYER}{KUN}, it just dawned on me\n"
-	.string "that you must be the TRAINER who kept\l"
-	.string "an eye out for WALLY when he caught\l"
-	.string "his POKéMON.\p"
+	.string "that your father must be NORMAN, who\l"
+	.string "helped WALLY catch his POKéMON.\p"
 	.string "Why don't you visit us in VERDANTURF\n"
 	.string "sometime?\l"
 	.string "I'm sure WALLY would enjoy it.$"

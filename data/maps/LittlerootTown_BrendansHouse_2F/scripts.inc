@@ -283,6 +283,12 @@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
 	.string "Oh, you should make sure that\n"
 	.string "everything's all there on your desk.$"
 
+PlayersHouse_2F_Text_WearTheseRunningShoes:
+	.string "Oh, and one more thing, honey!\p"
+	.string "If you're going out to explore, wear\n"
+	.string "these RUNNING SHOES.\p"
+	.string "They'll put a zip in your step!$"
+
 PlayersHouse_2F_Text_Notebook:
 	.string "{PLAYER} flipped open the notebook.\p"
 	.string "ADVENTURE RULE NO. 1\n"
