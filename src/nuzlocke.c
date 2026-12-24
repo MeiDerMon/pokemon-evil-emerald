@@ -30,6 +30,69 @@ static EWRAM_DATA bool8 sIsEncounterOpen = FALSE;
 // FALSE after a reset, so that Pokémon that fainted before the mode was activated are found too.
 static EWRAM_DATA bool8 sIsGraveyardUpToDate = FALSE;
 
+// Regional forms count as evolution lines of their own, but share the Pokédex entry of the original Pokémon. The first
+// stage of every line that shares an entry with another line is listed here, and catching one is saved as a bit.
+// Forms that only evolve from an original Pokémon (such as Alolan Raichu) belong to its line and are not listed.
+// The position is the bit in the save: add new lines at the end.
+static const enum Species sFormLines[] =
+{
+    SPECIES_RATTATA,
+    SPECIES_RATTATA_ALOLA,
+    SPECIES_SANDSHREW,
+    SPECIES_SANDSHREW_ALOLA,
+    SPECIES_VULPIX,
+    SPECIES_VULPIX_ALOLA,
+    SPECIES_DIGLETT,
+    SPECIES_DIGLETT_ALOLA,
+    SPECIES_MEOWTH,
+    SPECIES_MEOWTH_ALOLA,
+    SPECIES_MEOWTH_GALAR,
+    SPECIES_GEODUDE,
+    SPECIES_GEODUDE_ALOLA,
+    SPECIES_GRIMER,
+    SPECIES_GRIMER_ALOLA,
+    SPECIES_PONYTA,
+    SPECIES_PONYTA_GALAR,
+    SPECIES_SLOWPOKE,
+    SPECIES_SLOWPOKE_GALAR,
+    SPECIES_FARFETCHD,
+    SPECIES_FARFETCHD_GALAR,
+    SPECIES_ARTICUNO,
+    SPECIES_ARTICUNO_GALAR,
+    SPECIES_ZAPDOS,
+    SPECIES_ZAPDOS_GALAR,
+    SPECIES_MOLTRES,
+    SPECIES_MOLTRES_GALAR,
+    SPECIES_CORSOLA,
+    SPECIES_CORSOLA_GALAR,
+    SPECIES_ZIGZAGOON,
+    SPECIES_ZIGZAGOON_GALAR,
+    SPECIES_DARUMAKA,
+    SPECIES_DARUMAKA_GALAR,
+    SPECIES_YAMASK,
+    SPECIES_YAMASK_GALAR,
+    SPECIES_STUNFISK,
+    SPECIES_STUNFISK_GALAR,
+    SPECIES_GROWLITHE,
+    SPECIES_GROWLITHE_HISUI,
+    SPECIES_VOLTORB,
+    SPECIES_VOLTORB_HISUI,
+    SPECIES_QWILFISH,
+    SPECIES_QWILFISH_HISUI,
+    SPECIES_SNEASEL,
+    SPECIES_SNEASEL_HISUI,
+    SPECIES_ZORUA,
+    SPECIES_ZORUA_HISUI,
+    SPECIES_TAUROS,
+    SPECIES_TAUROS_PALDEA_COMBAT,
+    SPECIES_TAUROS_PALDEA_BLAZE,
+    SPECIES_TAUROS_PALDEA_AQUA,
+    SPECIES_WOOPER,
+    SPECIES_WOOPER_PALDEA,
+};
+
+STATIC_ASSERT(ARRAY_COUNT(sFormLines) <= NUZLOCKE_FORM_LINE_BYTES * 8, NuzlockeFormLinesFitInSave);
+
 static bool32 IsTrackedBattle(void)
 {
     return !HasAnyBattleFlags(BATTLE_TYPE_LINK
@@ -71,9 +134,38 @@ static bool32 HasCaughtEvolutionOf(enum Species species)
     return FALSE;
 }
 
+// Returns ARRAY_COUNT(sFormLines) if the line shares no Pokédex entry with another one.
+static u32 GetFormLineId(enum Species firstStage)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFormLines); i++)
+    {
+        if (sFormLines[i] == firstStage)
+            break;
+    }
+
+    return i;
+}
+
+// Call it wherever the player gets a Pokémon.
+void NuzlockeTrackObtainedSpecies(enum Species species)
+{
+    u32 formLine = GetFormLineId(GetEggSpecies(species));
+
+    if (formLine < ARRAY_COUNT(sFormLines))
+        gSaveBlock1Ptr->nuzlockeCaughtFormLines[formLine / 8] |= 1 << (formLine % 8);
+}
+
 bool32 IsNuzlockeDupe(enum Species species)
 {
-    return HasCaughtEvolutionOf(GetEggSpecies(species));
+    enum Species firstStage = GetEggSpecies(species);
+    u32 formLine = GetFormLineId(firstStage);
+
+    if (formLine < ARRAY_COUNT(sFormLines))
+        return (gSaveBlock1Ptr->nuzlockeCaughtFormLines[formLine / 8] >> (formLine % 8)) & 1;
+
+    return HasCaughtEvolutionOf(firstStage);
 }
 
 void NuzlockeTrackSentOut(enum BattlerId battler)
@@ -125,6 +217,8 @@ void NuzlockeTrackBattleStart(void)
 
 void NuzlockeTrackCatch(struct Pokemon *mon)
 {
+    NuzlockeTrackObtainedSpecies(GetMonData(mon, MON_DATA_SPECIES));
+
     if (!IsTrackedBattle() || IsMonShiny(mon))
         return;
 

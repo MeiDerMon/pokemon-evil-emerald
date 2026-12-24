@@ -7,6 +7,7 @@
 
 bool32 IsNuzlockeLocationUsed(u32 mapSec);
 bool32 IsNuzlockeDupe(enum Species species);
+void NuzlockeTrackObtainedSpecies(enum Species species);
 void NuzlockeTrackBattleStart(void);
 void NuzlockeTrackSentOut(enum BattlerId battler);
 void NuzlockeTrackFaint(enum BattlerId battler);

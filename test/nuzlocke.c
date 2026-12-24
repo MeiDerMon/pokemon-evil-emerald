@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "daycare.h"
 #include "item.h"
 #include "mail.h"
 #include "nuzlocke.h"
@@ -26,6 +27,61 @@ TEST("Nuzlocke: a species is a dupe if any stage of its evolution line was caugh
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(caught), FLAG_SET_CAUGHT);
 
     EXPECT_EQ(IsNuzlockeDupe(wild), isDupe);
+}
+
+static void CatchOnly(enum Species species)
+{
+    memset(&gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
+    memset(&gSaveBlock1Ptr->nuzlockeCaughtFormLines, 0, sizeof(gSaveBlock1Ptr->nuzlockeCaughtFormLines));
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+    NuzlockeTrackObtainedSpecies(species);
+}
+
+TEST("Nuzlocke: a regional form is a line of its own, but its evolutions are dupes")
+{
+    enum Species caught, wild;
+    bool32 isDupe;
+
+    PARAMETRIZE { caught = SPECIES_RATTATA;         wild = SPECIES_RATTATA_ALOLA;   isDupe = FALSE; }
+    PARAMETRIZE { caught = SPECIES_RATTATA_ALOLA;   wild = SPECIES_RATTATA;         isDupe = FALSE; }
+    PARAMETRIZE { caught = SPECIES_RATTATA_ALOLA;   wild = SPECIES_RATTATA_ALOLA;   isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_WOOPER;          wild = SPECIES_WOOPER_PALDEA;   isDupe = FALSE; }
+    PARAMETRIZE { caught = SPECIES_WOOPER_PALDEA;   wild = SPECIES_CLODSIRE;        isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_CLODSIRE;        wild = SPECIES_WOOPER_PALDEA;   isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_CLODSIRE;        wild = SPECIES_QUAGSIRE;        isDupe = FALSE; }
+    PARAMETRIZE { caught = SPECIES_ZIGZAGOON_GALAR; wild = SPECIES_OBSTAGOON;       isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_LINOONE;         wild = SPECIES_ZIGZAGOON_GALAR; isDupe = FALSE; }
+    PARAMETRIZE { caught = SPECIES_MEOWTH_ALOLA;    wild = SPECIES_MEOWTH_GALAR;    isDupe = FALSE; }
+    PARAMETRIZE { caught = SPECIES_PIKACHU;         wild = SPECIES_RAICHU_ALOLA;    isDupe = TRUE; }
+
+    CatchOnly(caught);
+    EXPECT_EQ(IsNuzlockeDupe(wild), isDupe);
+}
+
+// Fails if a regional form is added without its line in sFormLines.
+TEST("Nuzlocke: every regional form is a dupe of the original only if it evolves from it")
+{
+    for (enum Species species = SPECIES_NONE + 1; species < NUM_SPECIES; species++)
+    {
+        if (!IsSpeciesEnabled(species))
+            continue;
+
+        const struct SpeciesInfo *info = &gSpeciesInfo[species];
+        const u16 *forms = GetSpeciesFormTable(species);
+
+        if (!info->isAlolanForm && !info->isGalarianForm && !info->isHisuianForm && !info->isPaldeanForm)
+            continue;
+        if (species == SPECIES_DARMANITAN_GALAR_ZEN) // Exists only during a battle
+            continue;
+
+        bool32 isSameLine = GetEggSpecies(species) == GetEggSpecies(forms[0]);
+
+        CatchOnly(species);
+        EXPECT_EQ(IsNuzlockeDupe(species), TRUE);
+        EXPECT_EQ(IsNuzlockeDupe(forms[0]), isSameLine);
+        CatchOnly(forms[0]);
+        EXPECT_EQ(IsNuzlockeDupe(species), isSameLine);
+    }
 }
 
 TEST("Nuzlocke: the fainted mark survives healing and the PC")

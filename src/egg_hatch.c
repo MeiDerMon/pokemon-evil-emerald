@@ -30,6 +30,7 @@
 #include "scanline_effect.h"
 #include "field_weather.h"
 #include "naming_screen.h"
+#include "nuzlocke.h"
 #include "pokemon_storage_system.h"
 #include "field_screen_effect.h"
 #include "trade.h"
@@ -324,6 +325,7 @@ static void AddHatchedMonToParty(u8 id)
     nationalDexNum = SpeciesToNationalPokedexNum(species);
     GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
     GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
+    NuzlockeTrackObtainedSpecies(species);
 
     GetMonNickname(mon, gStringVar1);
 

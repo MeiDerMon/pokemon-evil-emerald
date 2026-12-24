@@ -1118,6 +1118,8 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+#define NUZLOCKE_FORM_LINE_BYTES 8
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1145,7 +1147,8 @@ struct SaveBlock1
     /*0x848*/ struct Pokeblock pokeblocks[POKEBLOCKS_COUNT];
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1 == FALSE
     /*0x988*/ u8 nuzlockeUsedLocations[ROUND_BITS_TO_BYTES(MAPSEC_COUNT)]; // One bit per map section
-              u8 filler1[0x34 - ROUND_BITS_TO_BYTES(MAPSEC_COUNT)]; // Previously Dex Flags, feel free to remove.
+              u8 filler1[0x34 - NUZLOCKE_FORM_LINE_BYTES - ROUND_BITS_TO_BYTES(MAPSEC_COUNT)]; // Previously Dex Flags, feel free to remove.
+    /*0x9B4*/ u8 nuzlockeCaughtFormLines[NUZLOCKE_FORM_LINE_BYTES]; // One bit per entry of sFormLines in src/nuzlocke.c
 #endif //FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1
     /*0x9BC*/ u16 berryBlenderRecords[3];
     /*0x9C2*/ u8 unused_9C2[2];
