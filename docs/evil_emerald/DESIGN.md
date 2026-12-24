@@ -123,7 +123,10 @@ pseudo-legendaries. All six lines have 3 stages and a Mega.
 - The Weedle line is Bug/Fighting with its own learnset. The other lines keep the upstream learnsets.
 - One fixed ability per stage (second slot empty), so the player never gets a random one. Hidden abilities stay upstream, for trainers.
   These changes also apply to trainers and wild Pokémon of the same species.
-- The player gets both Pokémon at level 5 and uses them at once: the battle to save Birch is a double battle against two Zigzagoon.
+- The player gets both Pokémon at level 5 and uses them at once: the battle to save Birch is a double battle against two
+  different Pokémon from Route 101 at level 2, the same two that chase him on the overworld. Pawmi and Shinx for now, the pair is not
+  confirmed by the owner. To change it, change the two `LOCALID_ROUTE101_BIRCH_ATTACKER_*` sprites on Route 101 (`map.json` or Porymap): the
+  battle reads the species from them (`SetUpBattleVarsAndBirchZigzagoon` in `src/battle_controllers.c`).
 - The rival takes the duo whose anchor beats the player's: Weedle + Mareep against Aron, Ralts + Starly against Weedle, Aron + Bellsprout
   against Ralts. `VAR_STARTER_MON` 0/1/2 = Aron/Weedle/Ralts (`src/starter_choose.c`), so the vanilla rival scripts and trainer names
   (`_TREECKO`/`_TORCHIC`/`_MUDKIP` = the player's choice 0/1/2) stay. Rival Route 103 is final in structure (duo at the cap). The later
