@@ -1,5 +1,17 @@
 LittlerootOutcove_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, LittlerootOutcove_OnResume
 	.byte 0
+
+LittlerootOutcove_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, LittlerootOutcove_EventScript_TryRemoveStatic
+	end
+
+LittlerootOutcove_EventScript_TryRemoveStatic::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_TREECKO
+	removeobject LOCALID_BULBASAUR
+	return
 
 LittlerootOutcove_Static::
 	lockall
