@@ -181,7 +181,7 @@ A static replaces the normal encounter of its location (see Rules). Add every ne
 | Location | Pokémon (level) | Held item | Gimmick | Status |
 |---|---|---|---|---|
 | Littleroot Outcove | Treecko (5), Bulbasaur (5) | Sceptilite, Venusaurite | Mega Stone on a starter-like Pokémon (`LittlerootOutcove_Static`) | In code |
-| Petalburg Canopy | Gastly (10), alone | Gengarite | Mega Stone; the only static that is not a pair (`PetalburgCanopy_Static`). The level is a suggestion, not confirmed by the owner | In code |
+| Petalburg Canopy | Gastly (10), alone | Gengarite | Mega Stone; the only static that is not a pair (`PetalburgCanopy_Static`). The level is a suggestion, not confirmed by the owner. The fog (`WEATHER_FOG_HORIZONTAL`) is decided, including the Misty Terrain it sets in every battle there | In code |
 
 ## Special evolutions
 Evolutions outside the normal methods. Add every new one here.
