@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle.h"
 #include "event_data.h"
 #include "item.h"
 #include "mail.h"
@@ -51,6 +52,14 @@ static void MarkFainted(struct Pokemon *mon)
 
     SetMonData(mon, MON_DATA_HP, &hp);
     SetMonData(mon, MON_DATA_NUZLOCKE_FAINTED, &fainted);
+}
+
+// The graveyard only updates after a faint in battle. Without one, an earlier test in the same process that already
+// updated it would turn TryUpdateNuzlockeGraveyard into a no-op. Call it before creating the party: it marks a party slot.
+static void RequestGraveyardUpdate(void)
+{
+    gBattleTypeFlags = 0;
+    NuzlockeTrackFaint(B_BATTLER_0);
 }
 
 TEST("Nuzlocke: only dead Pokémon are not healed while the mode is on")
@@ -108,6 +117,7 @@ TEST("Nuzlocke: dead Pokémon move to the graveyard box and their items to the B
 
     ResetPokemonStorageSystem();
     ZeroPlayerPartyMons();
+    RequestGraveyardUpdate();
     ClearBag();
     CreateMon(&party[0], SPECIES_MAREEP, 20, 0, OTID_STRUCT_PLAYER_ID);
     CalculateMonStats(&party[0]);
@@ -142,6 +152,7 @@ TEST("Nuzlocke: a living boxed Pokémon joins the party if a won battle left non
 
     ResetPokemonStorageSystem();
     ZeroPlayerPartyMons();
+    RequestGraveyardUpdate();
     CreateMon(&party[0], SPECIES_MAREEP, 20, 0, OTID_STRUCT_PLAYER_ID);
     CalculateMonStats(&party[0]);
     SetBoxMonAt(2, 5, &party[0].box);
@@ -164,6 +175,7 @@ TEST("Nuzlocke: a full graveyard and a full Bag lose neither the dead Pokémon n
 
     ResetPokemonStorageSystem();
     ZeroPlayerPartyMons();
+    RequestGraveyardUpdate();
     ClearBag();
     CreateMon(&party[0], SPECIES_ARON, 20, 0, OTID_STRUCT_PLAYER_ID);
     CalculateMonStats(&party[0]);
@@ -196,6 +208,7 @@ TEST("Nuzlocke: the mail of a dead Pokémon goes to the PC with its message")
 
     ResetPokemonStorageSystem();
     ZeroPlayerPartyMons();
+    RequestGraveyardUpdate();
     ClearBag();
     ClearAllMail();
     CreateMon(&party[0], SPECIES_ARON, 20, 0, OTID_STRUCT_PLAYER_ID);
