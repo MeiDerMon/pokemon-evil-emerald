@@ -9334,6 +9334,16 @@
       "border_height": 2,
       "border_width": 2,
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PETALBURG_CANOPY",
+      "name": "PetalburgCanopy_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/PetalburgCanopy/border.bin",
+      "blockdata_filepath": "data/layouts/PetalburgCanopy/map.bin"
     }
   ]
 }
