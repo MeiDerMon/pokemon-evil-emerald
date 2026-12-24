@@ -21,6 +21,7 @@
 #include "main.h"
 #include "mystery_gift.h"
 #include "mystery_gift_menu.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -3068,6 +3069,7 @@ static void UpdatePokedexForReceivedMon(u8 partyIdx)
         enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(species);
         GetSetPokedexFlag(dexNum, FLAG_SET_SEEN);
         HandleSetPokedexFlag(dexNum, FLAG_SET_CAUGHT, personality);
+        NuzlockeTrackObtainedSpecies(species);
     }
 }
 
