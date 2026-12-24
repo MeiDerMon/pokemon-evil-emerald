@@ -243,9 +243,6 @@ Remove an entry when it is fixed.
 3. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
    upstream (Littleroot, respawn in the player's house).
 4. No script gives the player a Tera Orb, Mega Ring or Status Powder (planned: see Gimmick unlocks). Only Cynthia 1 gives an Evo. Booster so far.
-5. **Littleroot Outcove static**: `LittlerootOutcove_Static` does not handle a catch, so both Pokémon stay on the map and can be fought
-   again. `PetalburgCanopy_OnResume` shows the vanilla fix.
-6. **`LAYOUT_HOUSE2` is shared by 12 houses**: the back door added for Wally's house shows in the other 11 too and leads nowhere there.
 
 Test baseline: the full `make check` has no failing test. Upstream tests that clash with the rules above are adapted to them, not
 listed as failing: protection moves get more PP with `MovesWithPP`, Exp. tests set `FLAG_IS_CHAMPION` (level cap 100) and expect
