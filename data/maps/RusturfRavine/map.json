@@ -61,7 +61,7 @@
     {
       "x": 18,
       "y": 19,
-      "elevation": 3,
+      "elevation": 0,
       "dest_map": "MAP_RUSTURF_TUNNEL",
       "dest_warp_id": "3"
     },
