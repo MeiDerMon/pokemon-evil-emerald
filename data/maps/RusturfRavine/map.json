@@ -3,7 +3,7 @@
   "name": "RusturfRavine",
   "layout": "LAYOUT_RUSTURF_RAVINE",
   "music": "MUS_PETALBURG_WOODS",
-  "region_map_section": "MAPSEC_RUSTURF_TUNNEL",
+  "region_map_section": "MAPSEC_RUSTURF_RAVINE",
   "requires_flash": false,
   "weather": "WEATHER_FOG_HORIZONTAL",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -26,10 +26,10 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RusturfRavine_Static_Late",
-      "flag": "FLAG_HIDE_STATIC_RUSTURF_RAVINE"
+      "flag": "FLAG_HIDE_STATIC_RUSTURF_RAVINE_LATE"
     },
     {
-      "local_id": "LOCALID_HEATRAN",
+      "local_id": "LOCALID_MAGBY",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGBY)",
       "x": 10,
       "y": 17,
@@ -43,7 +43,7 @@
       "flag": "FLAG_HIDE_STATIC_RUSTURF_RAVINE"
     },
     {
-      "local_id": "LOCALID_HEATRAN",
+      "local_id": "LOCALID_ELEKID",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ELEKID)",
       "x": 10,
       "y": 18,
@@ -61,14 +61,14 @@
     {
       "x": 18,
       "y": 19,
-      "elevation": 3,
+      "elevation": 0,
       "dest_map": "MAP_RUSTURF_TUNNEL",
       "dest_warp_id": "3"
     },
     {
       "x": 21,
       "y": 10,
-      "elevation": 3,
+      "elevation": 0,
       "dest_map": "MAP_RUSTURF_TUNNEL",
       "dest_warp_id": "3"
     }

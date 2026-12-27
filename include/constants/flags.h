@@ -63,8 +63,8 @@
 #define FLAG_NUZLOCKE_BROKEN_FAINT              0x29 // Set if a Pokémon battled again after it had fainted
 #define FLAG_NUZLOCKE_BROKEN_WHITEOUT           0x2A // Set if the player whited out
 #define FLAG_HIDE_STATIC_PETALBURG_CANOPY       0x2B // Hide Static Encounters in Petalburg Canopy
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
+#define FLAG_HIDE_STATIC_RUSTURF_RAVINE         0x2C // Hide Magby and Elekid in Rusturf Ravine
+#define FLAG_HIDE_STATIC_RUSTURF_RAVINE_LATE    0x2D // Hide Heatran in Rusturf Ravine
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag

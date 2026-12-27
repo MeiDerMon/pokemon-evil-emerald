@@ -1642,6 +1642,14 @@
       "y": 8,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_RUSTURF_RAVINE",
+      "name": "RUSTURF RAVINE",
+      "x": 2,
+      "y": 5,
+      "width": 1,
+      "height": 1
     }
   ]
 }
