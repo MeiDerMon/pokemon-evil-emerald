@@ -187,6 +187,8 @@ A static replaces the normal encounter of its location (see Rules). Add every ne
 |---|---|---|---|---|
 | Littleroot Outcove | Treecko (5), Bulbasaur (5) | Sceptilite, Venusaurite | Mega Stone on a starter-like Pokémon (`LittlerootOutcove_Static`) | In code |
 | Petalburg Canopy | Gastly (10), alone | Gengarite | Mega Stone; the only static that is not a pair (`PetalburgCanopy_Static`). The level is a suggestion, not confirmed by the owner. The fog (`WEATHER_FOG_HORIZONTAL`) is decided, including the Misty Terrain it sets in every battle there | In code |
+| Rusturf Ravine | Magby (13), Elekid (13) | Magmarizer, Electirizer | Evolution item for the last stage (`RusturfRavine_Static`). The pair comes from the owner's map; levels and items are a suggestion, not confirmed by the owner | In code |
+| Rusturf Ravine, eastern ledge | Heatran | Open | Placed by the owner as a later static (`RusturfRavine_Static_Late`), so far without a battle: level, item, partner and the way in are open. It shares the location, and so the Nuzlocke encounter, with Magby and Elekid | Open |
 
 ## Special evolutions
 Evolutions outside the normal methods. Add every new one here.
@@ -246,6 +248,10 @@ Remove an entry when it is fixed.
 3. **League test setup**: the League warps and Elite Four order were changed for testing (not re-checked). The truck is back to
    upstream (Littleroot, respawn in the player's house).
 4. No script gives the player a Tera Orb, Mega Ring or Status Powder (planned: see Gimmick unlocks). Only Cynthia 1 gives an Evo. Booster so far.
+5. **Rusturf Ravine cannot be entered**: the new cave entrance in Rusturf Tunnel (14, 3) has collision 1 in `map.bin`, so the player
+   bumps into it. Setting it to passable in Porymap is enough (tested with a patched ROM).
+6. **Route 116 lost a Terra Cave warp**: the warp at (59, 13) is gone, but `AbnormalWeather_EventScript_PlaceTilesRoute116North`
+   still draws a cave entrance there. While the drought is at that spot, the entrance leads nowhere.
 
 Test baseline: the full `make check` has no failing test. Upstream tests that clash with the rules above are adapted to them, not
 listed as failing: protection moves get more PP with `MovesWithPP`, Exp. tests set `FLAG_IS_CHAMPION` (level cap 100) and expect

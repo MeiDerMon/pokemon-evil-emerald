@@ -169,6 +169,7 @@ static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
     {MAPSEC_ARTISAN_CAVE,               MAPSEC_ROUTE_103},
     {MAPSEC_ABANDONED_SHIP,             MAPSEC_ROUTE_108},
     {MAPSEC_PETALBURG_CANOPY,           MAPSEC_ROUTE_104},
+    {MAPSEC_RUSTURF_RAVINE,             MAPSEC_ROUTE_116},
     {MAPSEC_NONE,                       MAPSEC_NONE}
 };
 
