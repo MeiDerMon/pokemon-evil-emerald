@@ -49,7 +49,7 @@ RusturfRavine_EventScript_RemoveStatic::
 	releaseall
 	end
 
-@ No battle yet: DESIGN.md allows no static without a partner except Gastly, and this ledge has no way in.
+@ No battle yet: level, item and the way onto this ledge are still open (DESIGN.md, Static encounters).
 RusturfRavine_Static_Late::
 	lock
 	faceplayer
