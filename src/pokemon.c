@@ -6863,6 +6863,7 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
     {
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_SEEN);
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_CAUGHT);
+        NuzlockeTrackObtainedSpecies(GetMonData(mon, MON_DATA_SPECIES));
     }
     CalculatePlayerPartyCount();
     return sentToPc;
