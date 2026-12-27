@@ -31,6 +31,7 @@
 #include "util.h"
 #include "wild_encounter.h"
 #include "constants/abilities.h"
+#include "constants/event_objects.h"
 #include "constants/item_effects.h"
 #include "constants/songs.h"
 #include "test/battle.h"
@@ -165,8 +166,13 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
 
     if (!IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
     {
-        CreateWildMon(SPECIES_ZIGZAGOON, 2);
-        gParties[B_TRAINER_OPPONENT_A][1] = gParties[B_TRAINER_OPPONENT_A][0];
+        // The map's objects decide the species, so the battle always matches the overworld scene
+        const struct ObjectEventTemplate *objectEvents = gMapHeader.events->objectEvents;
+
+        CreateWildMon(OW_SPECIES(&objectEvents[LOCALID_ROUTE101_BIRCH_ATTACKER_2 - 1]), 2);
+        struct Pokemon secondAttacker = gParties[B_TRAINER_OPPONENT_A][0];
+        CreateWildMon(OW_SPECIES(&objectEvents[LOCALID_ROUTE101_BIRCH_ATTACKER_1 - 1]), 2);
+        gParties[B_TRAINER_OPPONENT_A][1] = secondAttacker;
     }
 }
 
