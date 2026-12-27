@@ -1745,3 +1745,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/bxpy.inc" 
 
 	.include "data/maps/PetalburgCanopy/scripts.inc"
+
+	.include "data/maps/RusturfRavine/scripts.inc"

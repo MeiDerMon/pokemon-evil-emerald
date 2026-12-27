@@ -1,0 +1,79 @@
+{
+  "id": "MAP_RUSTURF_RAVINE",
+  "name": "RusturfRavine",
+  "layout": "LAYOUT_RUSTURF_RAVINE",
+  "music": "MUS_PETALBURG_WOODS",
+  "region_map_section": "MAPSEC_RUSTURF_TUNNEL",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_HEATRAN",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HEATRAN)",
+      "x": 26,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RusturfRavine_Static_Late",
+      "flag": "FLAG_HIDE_STATIC_RUSTURF_RAVINE"
+    },
+    {
+      "local_id": "LOCALID_HEATRAN",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGBY)",
+      "x": 10,
+      "y": 17,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RusturfRavine_Static",
+      "flag": "FLAG_HIDE_STATIC_RUSTURF_RAVINE"
+    },
+    {
+      "local_id": "LOCALID_HEATRAN",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ELEKID)",
+      "x": 10,
+      "y": 18,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RusturfRavine_Static",
+      "flag": "FLAG_HIDE_STATIC_RUSTURF_RAVINE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 18,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_RUSTURF_TUNNEL",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 21,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_RUSTURF_TUNNEL",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "region": "REGION_HOENN"
+}

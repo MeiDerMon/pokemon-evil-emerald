@@ -9355,6 +9355,17 @@
       "border_filepath": "data/layouts/PetalburgCity_WallysHouse/border.bin",
       "blockdata_filepath": "data/layouts/PetalburgCity_WallysHouse/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTURF_RAVINE",
+      "name": "RusturfRavine_Layout",
+      "width": 36,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/RusturfRavine/border.bin",
+      "blockdata_filepath": "data/layouts/RusturfRavine/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

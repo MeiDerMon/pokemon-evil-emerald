@@ -472,7 +472,8 @@
     "TerraCave_End",
     "AlteringCave",
     "MeteorFalls_StevensCave",
-    "PetalburgCanopy"
+    "PetalburgCanopy",
+    "RusturfRavine"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",
