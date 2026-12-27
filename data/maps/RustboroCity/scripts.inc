@@ -1329,6 +1329,7 @@ RustboroCity_EventScript_CynthiaSkip::
 	end
 
 RustboroCity_Movement_PlayerBackAwayFromGym:
+	face_up
 	lock_facing_direction
 	walk_down
 	unlock_facing_direction
