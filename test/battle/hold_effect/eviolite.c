@@ -37,6 +37,8 @@ SINGLE_BATTLE_TEST("Eviolite does not boost Defense or Sp. Def for evolved Pokem
     enum Move move;
     enum Item item;
 
+    // Raichu can still become Alolan Raichu with the Alola Stone, which is not a new stage
+    ASSUME(GetSpeciesEvolutions(SPECIES_RAICHU) != NULL);
     PARAMETRIZE { move = MOVE_SCRATCH;   item = ITEM_EVIOLITE; }
     PARAMETRIZE { move = MOVE_SCRATCH;   item = ITEM_NONE; }
     PARAMETRIZE { move = MOVE_WATER_GUN; item = ITEM_EVIOLITE; }

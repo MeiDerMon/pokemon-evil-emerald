@@ -2131,3 +2131,15 @@ const u16 gItemIconPalette_StatusPowder[] = INCGFX_U16("graphics/items/icon_pale
 
 const u32 gItemIcon_EvolutionBooster[] = INCGFX_U32("graphics/items/icons/evolution_booster.png", ".4bpp.smol"); 
 const u16 gItemIconPalette_EvolutionBooster[] = INCGFX_U16("graphics/items/icon_palettes/evolution_booster.pal", ".gbapal"); 
+
+const u32 gItemIcon_AlolaStone[] = INCGFX_U32("graphics/items/icons/alola_stone.png", ".4bpp.smol");
+const u16 gItemIconPalette_AlolaStone[] = INCGFX_U16("graphics/items/icon_palettes/alola_stone.pal", ".gbapal");
+
+const u32 gItemIcon_GalarStone[] = INCGFX_U32("graphics/items/icons/galar_stone.png", ".4bpp.smol");
+const u16 gItemIconPalette_GalarStone[] = INCGFX_U16("graphics/items/icon_palettes/galar_stone.pal", ".gbapal");
+
+const u32 gItemIcon_HisuiStone[] = INCGFX_U32("graphics/items/icons/hisui_stone.png", ".4bpp.smol");
+const u16 gItemIconPalette_HisuiStone[] = INCGFX_U16("graphics/items/icon_palettes/hisui_stone.pal", ".gbapal");
+
+const u32 gItemIcon_PaldeaStone[] = INCGFX_U32("graphics/items/icons/paldea_stone.png", ".4bpp.smol");
+const u16 gItemIconPalette_PaldeaStone[] = INCGFX_U16("graphics/items/icon_palettes/paldea_stone.pal", ".gbapal");

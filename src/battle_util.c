@@ -7196,7 +7196,8 @@ static bool32 CanEvolve(enum Species species)
         for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         {
             if (evolutions[i].method
-             && SanitizeSpeciesId(evolutions[i].targetSpecies) != SPECIES_NONE)
+             && SanitizeSpeciesId(evolutions[i].targetSpecies) != SPECIES_NONE
+             && !IsRegionalStoneEvolution(species, evolutions[i].targetSpecies))
                 return TRUE;
         }
     }
