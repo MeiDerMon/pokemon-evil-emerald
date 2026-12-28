@@ -16210,6 +16210,78 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_EvolutionBooster,
         .iconPalette = gItemIconPalette_EvolutionBooster,
     },
+
+    [ITEM_ALOLA_STONE] =
+    {
+        .name = ITEM_NAME("Alola Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Turns certain\n"
+            "Pokémon into their\n"
+            "Alolan form."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_STONE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .flingPower = 30,
+        .iconPic = gItemIcon_AlolaStone,
+        .iconPalette = gItemIconPalette_AlolaStone,
+    },
+
+    [ITEM_GALAR_STONE] =
+    {
+        .name = ITEM_NAME("Galar Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Turns certain\n"
+            "Pokémon into their\n"
+            "Galarian form."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_STONE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .flingPower = 30,
+        .iconPic = gItemIcon_GalarStone,
+        .iconPalette = gItemIconPalette_GalarStone,
+    },
+
+    [ITEM_HISUI_STONE] =
+    {
+        .name = ITEM_NAME("Hisui Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Turns certain\n"
+            "Pokémon into their\n"
+            "Hisuian form."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_STONE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .flingPower = 30,
+        .iconPic = gItemIcon_HisuiStone,
+        .iconPalette = gItemIconPalette_HisuiStone,
+    },
+
+    [ITEM_PALDEA_STONE] =
+    {
+        .name = ITEM_NAME("Paldea Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Turns certain\n"
+            "Pokémon into their\n"
+            "Paldean form."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_STONE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .flingPower = 30,
+        .iconPic = gItemIcon_PaldeaStone,
+        .iconPalette = gItemIconPalette_PaldeaStone,
+    },
 };
 
 #undef ITEM_NAME

@@ -3453,5 +3453,13 @@ extern const u32 gItemIcon_StatusPowder[];
 extern const u16 gItemIconPalette_StatusPowder[];
 extern const u32 gItemIcon_EvolutionBooster[];
 extern const u16 gItemIconPalette_EvolutionBooster[];
+extern const u32 gItemIcon_AlolaStone[];
+extern const u16 gItemIconPalette_AlolaStone[];
+extern const u32 gItemIcon_GalarStone[];
+extern const u16 gItemIconPalette_GalarStone[];
+extern const u32 gItemIcon_HisuiStone[];
+extern const u16 gItemIconPalette_HisuiStone[];
+extern const u32 gItemIcon_PaldeaStone[];
+extern const u16 gItemIconPalette_PaldeaStone[];
 
 #endif //GUARD_GRAPHICS_H

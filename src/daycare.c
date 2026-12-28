@@ -491,7 +491,7 @@ enum Species GetEggSpecies(enum Species species)
                 continue;
             for (k = 0; evolutions[k].method != EVOLUTIONS_END; k++)
             {
-                if (SanitizeSpeciesId(evolutions[k].targetSpecies) == species)
+                if (SanitizeSpeciesId(evolutions[k].targetSpecies) == species && !IsRegionalStoneEvolution(j, species))
                 {
                     species = j;
                     found = TRUE;

@@ -505,6 +505,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .levelUpLearnset = sTyphlosionLevelUpLearnset,
         .teachableLearnset = sTyphlosionTeachableLearnset,
         .formSpeciesIdTable = sTyphlosionFormSpeciesIdTable,
+    #if P_HISUIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_HISUI_STONE, SPECIES_TYPHLOSION_HISUI}),
+    #endif
     },
 
 #if P_HISUIAN_FORMS
@@ -5196,6 +5199,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .teachableLearnset = sQwilfishTeachableLearnset,
         .eggMoveLearnset = sQwilfishEggMoveLearnset,
         .formSpeciesIdTable = sQwilfishFormSpeciesIdTable,
+    #if P_HISUIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_HISUI_STONE, SPECIES_QWILFISH_HISUI}),
+    #endif
     },
 
 #if P_HISUIAN_FORMS
@@ -6671,6 +6677,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .teachableLearnset = sCorsolaTeachableLearnset,
         .eggMoveLearnset = sCorsolaEggMoveLearnset,
         .formSpeciesIdTable = sCorsolaFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_CORSOLA_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS

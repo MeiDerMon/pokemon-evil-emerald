@@ -54,9 +54,28 @@ TEST("Nuzlocke: a regional form is a line of its own, but its evolutions are dup
     PARAMETRIZE { caught = SPECIES_LINOONE;         wild = SPECIES_ZIGZAGOON_GALAR; isDupe = FALSE; }
     PARAMETRIZE { caught = SPECIES_MEOWTH_ALOLA;    wild = SPECIES_MEOWTH_GALAR;    isDupe = FALSE; }
     PARAMETRIZE { caught = SPECIES_PIKACHU;         wild = SPECIES_RAICHU_ALOLA;    isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_FARFETCHD;       wild = SPECIES_SIRFETCHD;       isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_CURSOLA;         wild = SPECIES_CORSOLA;         isDupe = TRUE; }
+    PARAMETRIZE { caught = SPECIES_TAUROS;          wild = SPECIES_TAUROS_PALDEA_AQUA; isDupe = TRUE; }
 
     CatchOnly(caught);
     EXPECT_EQ(IsNuzlockeDupe(wild), isDupe);
+}
+
+static bool32 CanEvolveInto(enum Species species, enum Species target)
+{
+    const struct Evolution *evolutions = GetSpeciesEvolutions(species);
+
+    if (species == target)
+        return TRUE;
+
+    for (u32 i = 0; evolutions != NULL && evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        if (CanEvolveInto(SanitizeSpeciesId(evolutions[i].targetSpecies), target))
+            return TRUE;
+    }
+
+    return FALSE;
 }
 
 // Fails if a regional form is added without its line in sFormLines.
@@ -75,7 +94,7 @@ TEST("Nuzlocke: every regional form is a dupe of the original only if it evolves
         if (species == SPECIES_DARMANITAN_GALAR_ZEN) // Exists only during a battle
             continue;
 
-        bool32 isSameLine = GetEggSpecies(species) == GetEggSpecies(forms[0]);
+        bool32 isSameLine = CanEvolveInto(GetEggSpecies(forms[0]), species);
 
         CatchOnly(species);
         EXPECT_EQ(IsNuzlockeDupe(species), TRUE);

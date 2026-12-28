@@ -6656,6 +6656,13 @@ enum PokemonCry GetCryIdBySpecies(enum Species species)
     return gSpeciesInfo[species].cryId;
 }
 
+// The regional stones turn a Pokémon into another form of the same species. That is an evolution in the data, but not a
+// new stage: the original is not a pre-evolution, and a fully evolved Pokémon stays fully evolved.
+bool32 IsRegionalStoneEvolution(enum Species species, enum Species targetSpecies)
+{
+    return SpeciesToNationalPokedexNum(species) == SpeciesToNationalPokedexNum(targetSpecies);
+}
+
 enum Species GetSpeciesPreEvolution(enum Species species)
 {
     int i, j;
@@ -6671,7 +6678,8 @@ enum Species GetSpeciesPreEvolution(enum Species species)
 
         for (j = 0; evolutions[j].method != EVOLUTIONS_END; j++)
         {
-            if (IsSpeciesEnabled(evolutions[j].targetSpecies) && SanitizeSpeciesId(evolutions[j].targetSpecies) == species)
+            if (IsSpeciesEnabled(evolutions[j].targetSpecies) && SanitizeSpeciesId(evolutions[j].targetSpecies) == species
+             && !IsRegionalStoneEvolution(i, species))
                 return i;
         }
     }

@@ -962,6 +962,7 @@ u8 CalculatePartyCountOfSide(enum BattlerId battler);
 enum Species SanitizeSpeciesId(enum Species species);
 bool32 IsSpeciesEnabled(enum Species species);
 enum PokemonCry GetCryIdBySpecies(enum Species species);
+bool32 IsRegionalStoneEvolution(enum Species species, enum Species targetSpecies);
 enum Species GetSpeciesPreEvolution(enum Species species);
 void HealPokemon(struct Pokemon *mon);
 void HealBoxPokemon(struct BoxPokemon *boxMon);

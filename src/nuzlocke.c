@@ -33,6 +33,8 @@ static EWRAM_DATA bool8 sIsGraveyardUpToDate = FALSE;
 // Regional forms count as evolution lines of their own, but share the Pokédex entry of the original Pokémon. The first
 // stage of every line that shares an entry with another line is listed here, and catching one is saved as a bit.
 // Forms that only evolve from an original Pokémon (such as Alolan Raichu) belong to its line and are not listed.
+// Forms that a regional stone makes from an unevolved original (such as Galarian Corsola) count as the original's line
+// (see GetFirstStage), so their own bits are unused.
 // The position is the bit in the save: add new lines at the end.
 static const enum Species sFormLines[] =
 {
@@ -148,10 +150,28 @@ static u32 GetFormLineId(enum Species firstStage)
     return i;
 }
 
+static enum Species GetFirstStage(enum Species species)
+{
+    enum Species firstStage = GetEggSpecies(species);
+    enum Species original = GetBaseSpecies(firstStage);
+    const struct Evolution *evolutions = GetSpeciesEvolutions(original);
+
+    if (evolutions == NULL)
+        return firstStage;
+
+    for (u32 i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        if (IsRegionalStoneEvolution(original, evolutions[i].targetSpecies))
+            return original;
+    }
+
+    return firstStage;
+}
+
 // Call it wherever the player gets a Pokémon.
 void NuzlockeTrackObtainedSpecies(enum Species species)
 {
-    u32 formLine = GetFormLineId(GetEggSpecies(species));
+    u32 formLine = GetFormLineId(GetFirstStage(species));
 
     if (formLine < ARRAY_COUNT(sFormLines))
         gSaveBlock1Ptr->nuzlockeCaughtFormLines[formLine / 8] |= 1 << (formLine % 8);
@@ -159,7 +179,7 @@ void NuzlockeTrackObtainedSpecies(enum Species species)
 
 bool32 IsNuzlockeDupe(enum Species species)
 {
-    enum Species firstStage = GetEggSpecies(species);
+    enum Species firstStage = GetFirstStage(species);
     u32 formLine = GetFormLineId(firstStage);
 
     if (formLine < ARRAY_COUNT(sFormLines))

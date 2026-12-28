@@ -4148,6 +4148,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sRaichuTeachableLearnset,
         .formSpeciesIdTable = sRaichuFormSpeciesIdTable,
         .formChangeTable = sRaichuFormChangeTable,
+    #if P_ALOLAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_ALOLA_STONE, SPECIES_RAICHU_ALOLA}),
+    #endif
     },
 
 #if P_ALOLAN_FORMS
@@ -11321,6 +11324,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sFarfetchdTeachableLearnset,
         .eggMoveLearnset = sFarfetchdEggMoveLearnset,
         .formSpeciesIdTable = sFarfetchdFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_FARFETCHD_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS
@@ -11390,7 +11396,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sFarfetchdGalarTeachableLearnset,
         .eggMoveLearnset = sFarfetchdGalarEggMoveLearnset,
         .formSpeciesIdTable = sFarfetchdFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_BATTLE_END, 0, SPECIES_SIRFETCHD, CONDITIONS({IF_CRITICAL_HITS_GE, 3})}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_SIRFETCHD}),
     },
 
     [SPECIES_SIRFETCHD] =
@@ -13657,6 +13663,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sExeggutorLevelUpLearnset,
         .teachableLearnset = sExeggutorTeachableLearnset,
         .formSpeciesIdTable = sExeggutorFormSpeciesIdTable,
+    #if P_ALOLAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_ALOLA_STONE, SPECIES_EXEGGUTOR_ALOLA}),
+    #endif
     },
 
 #if P_ALOLAN_FORMS
@@ -13884,6 +13893,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMarowakLevelUpLearnset,
         .teachableLearnset = sMarowakTeachableLearnset,
         .formSpeciesIdTable = sMarowakFormSpeciesIdTable,
+    #if P_ALOLAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_ALOLA_STONE, SPECIES_MAROWAK_ALOLA}),
+    #endif
     },
 
 #if P_ALOLAN_FORMS
@@ -14625,6 +14637,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sWeezingLevelUpLearnset,
         .teachableLearnset = sWeezingTeachableLearnset,
         .formSpeciesIdTable = sWeezingFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_WEEZING_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS
@@ -16277,6 +16292,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMrMimeTeachableLearnset,
         .eggMoveLearnset = sMrMimeEggMoveLearnset,
         .formSpeciesIdTable = sMrMimeFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_MR_MIME_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS
@@ -17577,6 +17595,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sTaurosLevelUpLearnset,
         .teachableLearnset = sTaurosTeachableLearnset,
         .formSpeciesIdTable = sTaurosFormSpeciesIdTable,
+    #if P_PALDEAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_PALDEA_STONE, SPECIES_TAUROS_PALDEA_COMBAT}),
+    #endif
     },
 
 #if P_PALDEAN_FORMS
@@ -17644,6 +17665,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sTaurosPaldeaCombatTeachableLearnset,
         .eggMoveLearnset = sTaurosPaldeaCombatEggMoveLearnset,
         .formSpeciesIdTable = sTaurosFormSpeciesIdTable,
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_WATER_STONE, SPECIES_TAUROS_PALDEA_AQUA},
+                                {EVO_ITEM, ITEM_FIRE_STONE, SPECIES_TAUROS_PALDEA_BLAZE}),
     },
 
     [SPECIES_TAUROS_PALDEA_BLAZE] =
@@ -19998,6 +20021,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sArticunoLevelUpLearnset,
         .teachableLearnset = sArticunoTeachableLearnset,
         .formSpeciesIdTable = sArticunoFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_ARTICUNO_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS
@@ -20151,6 +20177,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sZapdosLevelUpLearnset,
         .teachableLearnset = sZapdosTeachableLearnset,
         .formSpeciesIdTable = sZapdosFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_ZAPDOS_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS
@@ -20328,6 +20357,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMoltresLevelUpLearnset,
         .teachableLearnset = sMoltresTeachableLearnset,
         .formSpeciesIdTable = sMoltresFormSpeciesIdTable,
+    #if P_GALARIAN_FORMS
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_GALAR_STONE, SPECIES_MOLTRES_GALAR}),
+    #endif
     },
 
 #if P_GALARIAN_FORMS
