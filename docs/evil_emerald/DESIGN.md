@@ -198,7 +198,6 @@ that the starter duos (405 until Lv55) stay competitive. An ability that left a 
 | Line (sprint) | Change | Why |
 |---|---|---|
 | Sunkern (1) | Sunkern 45/30/45/55/45/30 (HP/Atk/Def/SpA/SpD/Spe), BST 250. Evolves at 18 / 23 instead of by Sun Stone. Sunflora 85/75/70/110/85/30, BST 455, learns Follow Me on evolution | BST 180, and the first Sun Stone is in Mossdeep |
-| Farfetch'd (1) | Evolves into Sirfetch'd at 30 / 39. Stats unchanged | Good before Roxanne, useless later |
 | Burmy (1) | Evolves at 12 / 14. Wormadam (all cloaks) has Overcoat, Mothim Tinted Lens | Nearly defenceless until Lv25 |
 | Kricketot (1) | Kricketune 77/100/51/55/51/85, BST 419, Technician | Low damage |
 | Wurmple (1) | Beautifly 60/70/50/100/60/85, BST 425, Tailwind at 27 / 34. Dustox 70/50/70/80/90/65, BST 425, Rage Powder at 27 / 34 | Butterfree did everything better |

@@ -54,8 +54,6 @@ TEST("Nuzlocke: a regional form is a line of its own, but its evolutions are dup
     PARAMETRIZE { caught = SPECIES_LINOONE;         wild = SPECIES_ZIGZAGOON_GALAR; isDupe = FALSE; }
     PARAMETRIZE { caught = SPECIES_MEOWTH_ALOLA;    wild = SPECIES_MEOWTH_GALAR;    isDupe = FALSE; }
     PARAMETRIZE { caught = SPECIES_PIKACHU;         wild = SPECIES_RAICHU_ALOLA;    isDupe = TRUE; }
-    PARAMETRIZE { caught = SPECIES_FARFETCHD;       wild = SPECIES_SIRFETCHD;       isDupe = TRUE; }
-    PARAMETRIZE { caught = SPECIES_FARFETCHD;       wild = SPECIES_FARFETCHD_GALAR; isDupe = FALSE; }
 
     CatchOnly(caught);
     EXPECT_EQ(IsNuzlockeDupe(wild), isDupe);
